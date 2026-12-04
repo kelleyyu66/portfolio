@@ -98,7 +98,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px calc(10 * var(--s)) 5px 6px;
+  padding: 5px max(12px, calc(15 * var(--s))) 5px max(7px, calc(9 * var(--s)));
   border-radius: 999px;
   background: rgb(255 255 255 / 0.72);
   backdrop-filter: blur(8px);

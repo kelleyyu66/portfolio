@@ -224,9 +224,15 @@
  * measure as fractions rather than fixed widths — so as the window narrows the
  * gap gives way first, down to 4px, and the writing stays on its lines.
  */
+/*
+ * The first two fields hold a role and a date, so they are given exactly the
+ * width of what they say; the last two hold prose and share everything left
+ * over. Fixed shares had it backwards — the date drew the widest column and
+ * the contributions the narrowest, so the writing ran down in a ribbon.
+ */
 .meta {
   display: grid;
-  grid-template-columns: 206fr 267fr 162fr 209fr;
+  grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr);
   column-gap: max(4px, calc(40 * var(--s)));
   row-gap: calc(24 * var(--s));
   margin: 0;

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import HeroTravelBlend from './HeroTravelBlend'
+import PlantBasedScene from './PlantBasedScene'
 import playbookHero from '../assets/playbook/hero-animation.mp4'
 import playbookHeroPoster from '../assets/playbook/hero-animation-poster.webp'
 import type { Project } from '../data/projects'
@@ -86,6 +87,8 @@ export default function ProjectCard({ project, tone = 'water' }: Props) {
           <div className={styles.heroCrop}>
             <HeroTravelBlend />
           </div>
+        ) : project.cardMedia === 'plant-based' ? (
+          <PlantBasedScene />
         ) : project.cardMedia === 'playbook' ? (
           <>
             <CardLoop src={playbookHero} poster={playbookHeroPoster} style={crop} />
@@ -101,9 +104,11 @@ export default function ProjectCard({ project, tone = 'water' }: Props) {
         )}
         {/* the company signs the corner of its own picture */}
         <p className={styles.company}>
-          <span className={styles.logo}>
-            {project.logo && <img src={project.logo} alt="" width={40} height={40} loading="lazy" />}
-          </span>
+          {project.logo && (
+            <span className={styles.logo}>
+              <img src={project.logo} alt="" width={40} height={40} loading="lazy" />
+            </span>
+          )}
           {project.companyName ?? project.company}
         </p>
       </div>

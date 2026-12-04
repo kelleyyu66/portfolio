@@ -25,7 +25,7 @@ export type Project = {
   /** card thumbnail; without one the card shows the grey block from the design */
   image?: string
   /** artwork stands in for the thumbnail — a live hero, or a looping recording */
-  cardMedia?: 'travel-blend' | 'playbook'
+  cardMedia?: 'travel-blend' | 'playbook' | 'plant-based'
   /** card image proportions, from the Figma grid (width / height) */
   imageAspect: string
   /*
@@ -155,7 +155,7 @@ export const featuredProjects: Project[] = [
     imageAspect: '3 / 2',
     // in on the platform, but not past the edges of the monitor it sits in;
     // the pedestal below it falls outside the frame
-    cardCrop: { zoom: 1.56, focus: '50% 21%' },
+    cardCrop: { zoom: 1.68, focus: '50% 17%' },
     description: 'Designing an AI tool to help investors get deals done faster.',
     cardTags: ['Dashboard design', 'Shipped', 'B2B'],
     ...placeholderStudy,
@@ -174,6 +174,21 @@ export const featuredProjects: Project[] = [
     description:
       'Designing a compelling narrative around an overlooked climate problem.',
     cardTags: ['Content strategy', 'Brand Identity', 'Shipped'],
+    ...placeholderStudy,
+  },
+  {
+    slug: 'plant-based-challenge',
+    // no client behind this one: it was run for the author's own cohort
+    company: 'Personal project',
+    tags: ['AI Prototyping', 'Gamification', 'Behavioral Design'],
+    title: '7-Day Plant-Based Challenge',
+    cardTitle: '7-Day Plant-Based Challenge',
+    // the prototype runs inside a phone stood on the green wash
+    cardMedia: 'plant-based',
+    imageAspect: '3 / 2',
+    description:
+      "A weeklong challenge for my cohort to try plant-based eating in order to combat AI's environmental footprint.",
+    cardTags: ['AI prototyping', 'Gamification', 'Behavioral Design', 'Shipped'],
     ...placeholderStudy,
   },
 ]

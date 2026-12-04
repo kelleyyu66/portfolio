@@ -1,16 +1,18 @@
 /*
- * The case study's own contents, standing in the left margin beside the 1030
- * column. Fixed rather than sticky, so it keeps its place in the window while
- * the piece scrolls past it, and set off the left edge of that column so it
- * tracks the measure rather than the window.
+ * The case study's own contents, standing near the left edge of the window.
+ * Fixed rather than sticky, so it keeps its place while the piece scrolls
+ * past it.
+ *
+ * Held to the edge rather than to the column: measured off the column, it
+ * drifted inward on a wide monitor — 273px in at 1920 — and crowded the
+ * writing instead of leaving it room.
  */
 .nav {
   position: fixed;
   z-index: 20;
   top: max(104px, calc(168 * var(--s)));
-  /* in the gutter: the column's left edge, less the list's own width and air */
-  left: max(20px, calc((100% - var(--wide)) / 2 - 172px));
-  width: 148px;
+  left: max(20px, calc(36 * var(--s)));
+  width: 124px;
   transition: opacity 280ms var(--ease-ripple);
 }
 
@@ -36,9 +38,8 @@
   padding: 2px 0 2px 16px;
   border: 0;
   background: none;
-  font: 600 12px / 1.25 var(--font-text);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  /* proper case: the tracking that opened up the capitals goes with them */
+  font: 600 12px / 1.3 var(--font-text);
   color: var(--stone);
   text-align: left;
   cursor: pointer;

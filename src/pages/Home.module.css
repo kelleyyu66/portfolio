@@ -239,20 +239,13 @@
   }
 }
 
-/* the work: its own section on sand, below the water */
+/* the work: its own section on sand, running wider than the reading measure */
 .projects {
-  width: min(100% - 40px, calc(1235 * var(--s)));
+  width: min(100% - 40px, calc(1340 * var(--s)));
   margin: 0 auto;
-  padding: max(40px, calc(72 * var(--s))) 0 max(56px, calc(104 * var(--s)));
-}
-
-.heading {
-  /* the nav's "work" link anchors here, so leave it some air off the top */
+  padding: max(20px, calc(32 * var(--s))) 0 max(56px, calc(104 * var(--s)));
+  /* the nav's "work" link lands here, so leave it some air off the top */
   scroll-margin-top: max(24px, calc(48 * var(--s)));
-  font: var(--type-display-md);
-  text-align: center;
-  letter-spacing: var(--tracking-display);
-  color: var(--deep-teal);
 }
 
 /* Figma 397:295 — one column of cards the full 1235px, 52px apart. */
@@ -261,7 +254,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: calc(29 * var(--s));
-  margin-top: max(32px, calc(53 * var(--s)));
 }
 
 .column {

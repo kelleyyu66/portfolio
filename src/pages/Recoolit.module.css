@@ -7,9 +7,8 @@
 
 /* four fields; contributions and impact are the two that run long */
 .meta {
-  grid-template-columns: 190fr 150fr 290fr 310fr;
-  /* four fields rather than Playbook's four short ones, so the gap gives way
-     first and the writing keeps its lines */
+  /* the columns come from the base now; this one just closes the gap a little,
+     because its last two fields are the longest on the site */
   column-gap: max(4px, calc(28 * var(--s)));
 }
 

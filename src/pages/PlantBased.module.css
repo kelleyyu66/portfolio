@@ -1,0 +1,19 @@
+/*
+ * The artwork under the head. The scene fills whatever box it is given, so the
+ * box is what sets its proportions — the same 3:2 the home cards use.
+ */
+.heroArt {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-top: max(32px, calc(56 * var(--s)));
+  border-radius: 12px;
+  overflow: clip;
+}
+
+/* the rest of the write-up is still to come */
+.comingSoon {
+  margin-top: max(32px, calc(64 * var(--s)));
+  font: var(--type-section);
+  color: var(--stone);
+  text-align: center;
+}

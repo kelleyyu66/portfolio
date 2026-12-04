@@ -1,0 +1,61 @@
+/*
+ * The phone standing on the green wash. Everything is sized off the box the
+ * scene is given, so the same artwork serves the home card and the case
+ * study's hero without either one being redrawn.
+ */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Measured against the scene's height rather than its width, so the phone
+ * keeps the same presence whatever proportions the box happens to have.
+ */
+.phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 86%;
+  aspect-ratio: 418 / 850;
+  transform: translate(-50%, -50%);
+  /* so the screen's corner round can be given as a share of the phone's width */
+  container-type: inline-size;
+  filter: drop-shadow(0 calc(10 * var(--s)) calc(28 * var(--s)) rgb(50 70 40 / 0.22));
+}
+
+/* the hole in the frame's artwork, taken from its alpha channel */
+.screen {
+  position: absolute;
+  left: 5.263%;
+  top: 2.235%;
+  width: 89.234%;
+  height: 95.294%;
+  overflow: hidden;
+  /* 50 of the frame's 418 pixels across */
+  border-radius: 11.96cqw;
+}
+
+.screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the frame itself, over the recording */
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

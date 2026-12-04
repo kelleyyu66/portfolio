@@ -6,6 +6,7 @@ import CaseStudy from './pages/CaseStudy'
 import RoadTripJam from './pages/RoadTripJam'
 import Playbook from './pages/Playbook'
 import Recoolit from './pages/Recoolit'
+import PlantBased from './pages/PlantBased'
 import About from './pages/About'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         />
         <Route path="work/playbook" element={<Playbook />} />
         <Route path="work/recoolit" element={<Recoolit />} />
+        <Route path="work/plant-based-challenge" element={<PlantBased />} />
         <Route path="work/:slug" element={<CaseStudy />} />
         <Route path="playground" element={<Placeholder title="playground" />} />
         <Route path="about" element={<About />} />

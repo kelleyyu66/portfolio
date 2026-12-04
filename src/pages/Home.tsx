@@ -83,10 +83,11 @@ export default function Home() {
        * The work, on sand. It used to float on the water, in white; the water
        * is too pale to carry white type now, so the cards came ashore.
        */}
-      <section className={styles.projects} aria-labelledby="featured-projects">
-        <h2 id="featured-projects" className={styles.heading}>
-          featured projects
-        </h2>
+      {/*
+       * No visible heading any more, so the section carries the name itself —
+       * and keeps the id, because the nav's "work" link points at it.
+       */}
+      <section id="featured-projects" className={styles.projects} aria-label="Featured projects">
         <div className={styles.grid}>
           {columns.map((column, i) => (
             <div key={i} className={styles.column}>
