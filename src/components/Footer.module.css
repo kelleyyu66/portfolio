@@ -29,7 +29,8 @@
 
 .tagline strong {
   font-weight: inherit;
-  color: var(--ember);
+  /* --ember is 2.9:1 on sand; --ember-deep is the orange that carries text */
+  color: var(--ember-deep);
 }
 
 .email {

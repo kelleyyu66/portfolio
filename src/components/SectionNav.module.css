@@ -1,0 +1,96 @@
+/*
+ * The case study's own contents, standing in the left margin beside the 1030
+ * column. Fixed rather than sticky, so it keeps its place in the window while
+ * the piece scrolls past it, and set off the left edge of that column so it
+ * tracks the measure rather than the window.
+ */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: max(104px, calc(168 * var(--s)));
+  /* in the gutter: the column's left edge, less the list's own width and air */
+  left: max(20px, calc((100% - var(--wide)) / 2 - 172px));
+  width: 148px;
+  transition: opacity 280ms var(--ease-ripple);
+}
+
+/* nothing left to steer by once the article is behind you */
+.nav[data-past='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: max(12px, calc(16 * var(--s)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 2px 0 2px 16px;
+  border: 0;
+  background: none;
+  font: 600 12px / 1.25 var(--font-text);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--stone);
+  text-align: left;
+  cursor: pointer;
+  transition: color 180ms var(--ease-ripple);
+}
+
+.item:hover,
+.item:focus-visible {
+  color: var(--charcoal);
+}
+
+.item[aria-current='true'] {
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+/* the ember the progress line used to be, now marking where you are */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ember);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 180ms var(--ease-ripple),
+    transform 180ms var(--ease-ripple);
+}
+
+.item[aria-current='true']::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/*
+ * Below about 1200px the margin beside the column is gone, and the list would
+ * either overlap the writing or be pushed off the window.
+ */
+@media (max-width: 1199px) {
+  .nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .item,
+  .item::before {
+    transition: none;
+  }
+}

@@ -5,13 +5,15 @@ import styles from './Frog.module.css'
 
 type Props = {
   className?: string
+  /** told when the pointer arrives and leaves, so the page can answer */
+  onHoverChange?: (hovering: boolean) => void
 }
 
 const BLINK_MS = 140
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
 // Frog on its lily pad: blinks every few seconds (sometimes twice) and always blinks on hover.
-export default function Frog({ className = '' }: Props) {
+export default function Frog({ className = '', onHoverChange }: Props) {
   const [blinking, setBlinking] = useState(false)
   const timers = useRef<number[]>([])
 
@@ -45,7 +47,11 @@ export default function Frog({ className = '' }: Props) {
   return (
     <div
       className={`${styles.frog} ${blinking ? styles.blinking : ''} ${className}`}
-      onPointerEnter={() => blink()}
+      onPointerEnter={() => {
+        blink()
+        onHoverChange?.(true)
+      }}
+      onPointerLeave={() => onHoverChange?.(false)}
     >
       <img className={styles.open} src={frogOpen} alt="" />
       <img className={styles.closed} src={frogBlink} alt="" />

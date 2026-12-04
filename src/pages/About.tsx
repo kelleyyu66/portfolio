@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import Lightbox from '../components/Lightbox'
 import lily from '../assets/Lily_Right.png'
 import profile from '../assets/about/profile-park.webp'
@@ -75,9 +76,7 @@ const PHOTOS = [
 ]
 
 export default function About() {
-  useEffect(() => {
-    document.title = 'About — Kelley Yu'
-  }, [])
+  useDocumentTitle('About — Kelley Yu')
 
   return (
     <div className={styles.page}>

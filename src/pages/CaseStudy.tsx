@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
 import { Navigate, useParams } from 'react-router'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import ProjectCard from '../components/ProjectCard'
 import Waterline from '../components/Waterline'
 import { findProject, nextProject } from '../data/projects'
@@ -12,14 +12,8 @@ export default function CaseStudy() {
   const { slug } = useParams()
   const project = findProject(slug)
 
-  useEffect(() => {
-    if (!project) return
-    const previous = document.title
-    document.title = `${project.title} — Kelley Yu`
-    return () => {
-      document.title = previous
-    }
-  }, [project])
+  // the hook has to run on every render, so an unknown slug names the site
+  useDocumentTitle(project ? `${project.title} — Kelley Yu` : 'Kelley Yu — Product Designer')
 
   if (!project) return <Navigate to="/" replace />
 

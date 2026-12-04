@@ -104,7 +104,7 @@ export default function IdeaMatrix() {
       <div className={styles.card}>
         <p className={styles.title}>Idea Prioritization Matrix</p>
         <p className={styles.caption}>
-          Hover over <ArrowUpRight /> to see our explorations and why we let them go.
+          Select <ArrowUpRight /> to see our explorations and why we let them go.
         </p>
 
         <svg className={styles.axes} viewBox={`0 0 ${CARD_W} ${CARD_H}`} aria-hidden="true">
@@ -124,10 +124,13 @@ export default function IdeaMatrix() {
           const style = { left: pos(chip.x), top: pos(chip.y) }
           const className = `${styles.chip} ${chip.pursued ? styles.pursued : styles.dropped}`
 
+          const outcome = chip.pursued ? 'pursued' : 'not pursued'
+
           if (!chip.exploration) {
             return (
               <span key={chip.label} className={className} style={style}>
                 {chip.label}
+                <span className="visually-hidden">{`, ${outcome}`}</span>
               </span>
             )
           }
@@ -153,6 +156,7 @@ export default function IdeaMatrix() {
                 onFocus={() => setOpen(chip.exploration!)}
               >
                 {chip.label}
+                <span className="visually-hidden">{`, ${outcome}`}</span>
                 <ArrowUpRight />
               </button>
               {/* anchored to the right of the chip; the 12px gap is inside the

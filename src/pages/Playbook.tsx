@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import Lightbox from '../components/Lightbox'
-import ReadingProgress from '../components/ReadingProgress'
-import type { ProgressSection } from '../components/ReadingProgress'
+import SectionNav from '../components/SectionNav'
+import type { NavSection } from '../components/SectionNav'
 import { Callout, LoopVideo, NextProject, PullQuote, SectionHead } from '../components/CaseStudyParts'
 import journeyMap from '../assets/playbook/journey-map.webp'
 import matrix from '../assets/playbook/prioritization-matrix.webp'
@@ -28,7 +29,7 @@ import styles from './Playbook.module.css'
  * The beats run background → research → process → finals → reflections. The
  * explorations are the story here, so they come before the finished screens.
  */
-const SECTIONS: ProgressSection[] = [
+const SECTIONS: NavSection[] = [
   { id: 'background', label: 'Background' },
   { id: 'research', label: 'Research' },
   { id: 'design-process', label: 'Design process' },
@@ -37,14 +38,13 @@ const SECTIONS: ProgressSection[] = [
 ]
 
 export default function Playbook() {
+  useDocumentTitle('Meeting Investors Where They Already Work — Kelley Yu')
+
   useEffect(() => {
-    const previous = document.title
-    document.title = 'Meeting Investors Where They Already Work — Kelley Yu'
     /* this case study reads on plain white rather than the sand everything
        else is drawn on; the token carries the footer and the rail with it */
     document.body.dataset.ground = 'white'
     return () => {
-      document.title = previous
       delete document.body.dataset.ground
     }
   }, [])
@@ -162,7 +162,7 @@ export default function Playbook() {
             </li>
             <li className={base.insight}>
               <p>
-                <strong>Privacy concerns:%</strong> Participants questioned how AI would handle sensitive deal documents.
+                <strong>Privacy concerns:</strong> Participants questioned how AI would handle sensitive deal documents.
               </p>
             </li>
             <li className={base.insight}>
@@ -365,7 +365,7 @@ export default function Playbook() {
         />
       </div>
 
-      <ReadingProgress sections={SECTIONS} />
+      <SectionNav sections={SECTIONS} />
       <Lightbox />
     </article>
   )

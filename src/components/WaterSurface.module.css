@@ -1,0 +1,16 @@
+/*
+ * The water fills its band from the waterline down. It sits at the bottom of
+ * the pond's stacking order: the decorations (z-index 2) and the frog's bubble
+ * (z-index 3) are drawn over it, and it never takes the pointer — the parent
+ * listens for that on its behalf.
+ */
+.water {
+  position: absolute;
+  top: var(--water-start, 0px);
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% - var(--water-start, 0px));
+  pointer-events: none;
+}

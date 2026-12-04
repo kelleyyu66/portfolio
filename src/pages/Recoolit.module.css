@@ -238,6 +238,20 @@
   height: auto;
 }
 
+/*
+ * The picture is thousands of pixels tall and the frame clips it, so a focus
+ * ring drawn round the picture itself is cut off and a keyboard reader gets no
+ * sign of where they are. Draw it round the frame instead.
+ */
+.fidelityFrame img:focus-visible {
+  outline: none;
+}
+
+.fidelityFrame:has(img:focus-visible) {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
 .fidelityFrame::after {
   content: '';
   position: absolute;

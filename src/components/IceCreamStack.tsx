@@ -147,9 +147,16 @@ export default function IceCreamStack() {
                 />
                 {/* one caption for the whole stack, cross-fading as each piece lands */}
                 {i === 0 && (
-                  <p className={styles.caption} aria-live="polite">
+                  /*
+                   * Decoration: this one caption cross-fades between the three
+                   * as you scroll, so it can only ever show the row you happen
+                   * to be level with — and as a live region it announced each
+                   * change over whatever the reader was reading. Each row's own
+                   * caption below carries the text instead.
+                   */
+                  <p className={styles.caption} aria-hidden="true">
                     {rows.map((candidate, j) => (
-                      <span key={candidate.key} className={styles.captionLine} aria-hidden={j !== active} data-on={j === active}>
+                      <span key={candidate.key} className={styles.captionLine} data-on={j === active}>
                         {candidate.caption[0]}
                         <br />
                         {candidate.caption[1]}

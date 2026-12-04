@@ -5,7 +5,7 @@ import { featuredProjects } from '../data/projects'
 import styles from './Nav.module.css'
 
 const RESUME_URL =
-  'https://drive.google.com/file/d/1xXBOXbhZ7xwkL7sBv-D5ZCoZyk6Ob9sH/view?usp=sharing'
+  'https://drive.google.com/file/d/1nAUOFdNHJ859fF2NxYqOY3nnJfflBar5/view?usp=sharing'
 
 type NavItem = {
   label: string
@@ -82,8 +82,14 @@ export default function Nav() {
                     className={styles.link}
                     to={to}
                     aria-current={current ? 'page' : undefined}
+                    /*
+                     * aria-expanded alone: aria-haspopup="true" would promise a
+                     * menu widget, and a screen reader would tell its reader to
+                     * drive this with the arrow keys. What is underneath is a
+                     * plain list of links, so the honest announcement is a
+                     * link that expands.
+                     */
                     aria-expanded={openWork}
-                    aria-haspopup="true"
                   >
                     {label}
                   </Link>

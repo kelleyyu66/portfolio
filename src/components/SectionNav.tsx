@@ -1,19 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
-import styles from './ReadingProgress.module.css'
+import styles from './SectionNav.module.css'
 
-export type ProgressSection = { id: string; label: string }
+export type NavSection = { id: string; label: string }
 
 /*
- * A hairline across the bottom of the window that says how far into a long case
- * study you are, and lets you jump between its parts. Every section is named all
- * the way along; the one you are reading is the one set in bold.
+ * The parts of a case study, listed down the left margin: where you are in the
+ * piece, and a way to jump to any other part of it. The one you are reading is
+ * the one set in bold, marked by the same ember the reading line used to be.
  *
- * The fill is measured in sections rather than in pixels, so it meets a tick
- * exactly as you cross into the next part however long that part happens to run.
+ * It steps out of the way once the article is behind you, so it never floats
+ * over the footer.
  */
-export default function ReadingProgress({ sections }: { sections: ProgressSection[] }) {
+export default function SectionNav({ sections }: { sections: NavSection[] }) {
   const [active, setActive] = useState(0)
-  const [within, setWithin] = useState(0)
   const [past, setPast] = useState(false)
 
   useEffect(() => {
@@ -36,21 +35,13 @@ export default function ReadingProgress({ sections }: { sections: ProgressSectio
       // current one when you are looking at it, not when its first pixel appears
       const line = window.scrollY + window.innerHeight * 0.3
 
-      // the line can never reach the foot of the article, so the last section
-      // finishes where the article does — the moment the footer comes into view
-      const finish = end - window.innerHeight * 0.7
-
       let i = 0
       tops.forEach((top, n) => {
         if (line >= top) i = n
       })
 
-      const from = tops[i]
-      const to = i + 1 < tops.length ? tops[i + 1] : finish
-
       setActive(i)
-      setWithin(to > from ? Math.min(1, Math.max(0, (line - from) / (to - from))) : 1)
-      setPast(line >= finish)
+      setPast(line >= end - window.innerHeight * 0.7)
     }
 
     const onScroll = () => {
@@ -60,8 +51,19 @@ export default function ReadingProgress({ sections }: { sections: ProgressSectio
     measure()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+
+    /*
+     * Half the artwork on these pages loads lazily, so the sections keep moving
+     * down the document well after the first measure. Watching the body's own
+     * height picks that up: without it the list can sit on the wrong section
+     * until the reader happens to scroll again.
+     */
+    const grew = new ResizeObserver(onScroll)
+    grew.observe(document.body)
+
     return () => {
       if (frame) cancelAnimationFrame(frame)
+      grew.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
@@ -75,7 +77,7 @@ export default function ReadingProgress({ sections }: { sections: ProgressSectio
   }, [])
 
   return (
-    <nav className={styles.bar} aria-label="Case study sections" data-past={past}>
+    <nav className={styles.nav} aria-label="Case study sections" data-past={past}>
       <ol className={styles.items}>
         {sections.map((section, i) => (
           <li key={section.id}>
@@ -90,21 +92,6 @@ export default function ReadingProgress({ sections }: { sections: ProgressSectio
           </li>
         ))}
       </ol>
-
-      <div className={styles.track} aria-hidden="true">
-        <span className={styles.rail} />
-        <span
-          className={styles.fill}
-          style={{ width: `${(((active + within) / sections.length) * 100).toFixed(2)}%` }}
-        />
-        {sections.slice(1).map((section, i) => (
-          <span
-            key={section.id}
-            className={styles.tick}
-            style={{ left: `${(((i + 1) / sections.length) * 100).toFixed(2)}%` }}
-          />
-        ))}
-      </div>
     </nav>
   )
 }

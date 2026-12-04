@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import Lightbox from '../components/Lightbox'
-import ReadingProgress from '../components/ReadingProgress'
-import type { ProgressSection } from '../components/ReadingProgress'
+import SectionNav from '../components/SectionNav'
+import type { NavSection } from '../components/SectionNav'
 import { LoopVideo, NextProject, PullQuote, SectionHead } from '../components/CaseStudyParts'
 import hero from '../assets/recoolit/hero.webp'
 import oldSite from '../assets/recoolit/old-site.webp'
@@ -43,7 +44,7 @@ import styles from './Recoolit.module.css'
  * reflections. The old site is shown early, straight under the overview, so the
  * problem is visible before it is described.
  */
-const SECTIONS: ProgressSection[] = [
+const SECTIONS: NavSection[] = [
   { id: 'background', label: 'Background' },
   { id: 'research', label: 'Research' },
   { id: 'design-process', label: 'Design process' },
@@ -81,14 +82,13 @@ const FIDELITY = [
 ]
 
 export default function Recoolit() {
+  useDocumentTitle('Crafting a Compelling Narrative with Recoolit — Kelley Yu')
+
   useEffect(() => {
-    const previous = document.title
-    document.title = 'Crafting a Compelling Narrative with Recoolit — Kelley Yu'
     /* like Playbook, this case study reads on plain white rather than the sand
        everything else is drawn on; the token carries the footer and the rail */
     document.body.dataset.ground = 'white'
     return () => {
-      document.title = previous
       delete document.body.dataset.ground
     }
   }, [])
@@ -271,7 +271,7 @@ export default function Recoolit() {
             <SectionHead eyebrow="Design process" heading="Telling a clear and compelling narrative" />
             <p className={base.copy}>
               To tell a more coherent story, I consolidated and condensed information about
-              what Recoolit did <strong> from four separate pages to one explainer page </strong>. I used copywriting
+              what Recoolit did <strong>from four separate pages to one explainer page</strong>. I used copywriting
               strategies and findings from competitive research to craft a explainer page narrative
               using story frames. This helped communicate page priority and flow early in the
               project.
@@ -302,8 +302,8 @@ export default function Recoolit() {
             <p className={base.copy}>
               Crafting copy that struck the perfect balance between being informative and concise was
               a big focus and challenge. I prioritized refining the explainer page within a Google
-              Doc, where I actively sought and incorporated feedback from two groups: <strong> potential customers </strong>
-              who were newcomers to the industry, and <strong> expert stakeholders </strong> with deep industry knowledge. 
+              Doc, where I actively sought and incorporated feedback from two groups: <strong>potential customers</strong> who
+              were newcomers to the industry, and <strong>expert stakeholders</strong> with deep industry knowledge.
             </p>
             <p className={base.copy}>
               This approach allowed me to ensure the message was accurate yet easy to understand for
@@ -701,7 +701,7 @@ export default function Recoolit() {
         />
       </div>
 
-      <ReadingProgress sections={SECTIONS} />
+      <SectionNav sections={SECTIONS} />
       <Lightbox />
     </article>
   )

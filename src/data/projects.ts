@@ -28,8 +28,16 @@ export type Project = {
   cardMedia?: 'travel-blend' | 'playbook'
   /** card image proportions, from the Figma grid (width / height) */
   imageAspect: string
+  /*
+   * How the artwork is framed inside the card. `zoom` enlarges it against the
+   * frame, which crops it, and `focus` is the point of the artwork the zoom
+   * holds still — so a picture can be pushed in on and steered at once.
+   */
+  cardCrop?: { zoom: number; focus?: string }
   /** one or two sentences for the home page card */
   description: string
+  /** the few words under the card that say what kind of work this was */
+  cardTags?: string[]
   /** one plain line naming the result, shown under the case study title */
   outcome: string
   meta: { label: string; value: string }[]
@@ -130,6 +138,7 @@ export const featuredProjects: Project[] = [
     cardMedia: 'travel-blend',
     imageAspect: '3 / 2',
     description: 'Helping friend groups collaborate on the road with Gemini.',
+    cardTags: ['Designing with AI', 'Mobile', 'Consumer experience'],
     ...placeholderStudy,
   },
   {
@@ -144,7 +153,11 @@ export const featuredProjects: Project[] = [
     // little off the top and bottom of the recording's own proportions
     cardMedia: 'playbook',
     imageAspect: '3 / 2',
+    // in on the platform, but not past the edges of the monitor it sits in;
+    // the pedestal below it falls outside the frame
+    cardCrop: { zoom: 1.56, focus: '50% 21%' },
     description: 'Designing an AI tool to help investors get deals done faster.',
+    cardTags: ['Dashboard design', 'Shipped', 'B2B'],
     ...placeholderStudy,
   },
   {
@@ -156,8 +169,11 @@ export const featuredProjects: Project[] = [
     cardTitle: 'Recoolit Redesign',
     image: recoolitHero,
     imageAspect: '3 / 2',
+    // in on the spread, and over to the right where the explainer pages are
+    cardCrop: { zoom: 1.22, focus: '73% 50%' },
     description:
       'Designing a compelling narrative around an overlooked climate problem.',
+    cardTags: ['Content strategy', 'Brand Identity', 'Shipped'],
     ...placeholderStudy,
   },
 ]

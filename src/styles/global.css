@@ -24,6 +24,29 @@ a { color: inherit; text-decoration: none; }
   border-radius: 4px;
 }
 
+/*
+ * The first thing in the tab order on every page, drawn only once it has focus:
+ * it jumps past the nav and its work menu straight to the page's own content.
+ */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 50%;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  background: var(--sand);
+  color: var(--ember-deep);
+  font: var(--type-label);
+  /* off the top of the window until it is focused */
+  transform: translate(-50%, -120%);
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;

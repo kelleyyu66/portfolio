@@ -1,13 +1,13 @@
-import { useEffect } from 'react'
 import type { ReactNode } from 'react'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import HeroTravelBlend from '../components/HeroTravelBlend'
 import IceCreamStack from '../components/IceCreamStack'
 import IdeaMatrix from '../components/IdeaMatrix'
 import Waterline from '../components/Waterline'
-import ReadingProgress from '../components/ReadingProgress'
+import SectionNav from '../components/SectionNav'
 import { NextProject } from '../components/CaseStudyParts'
 import playbookHeroPoster from '../assets/playbook/hero-animation-poster.webp'
-import type { ProgressSection } from '../components/ReadingProgress'
+import type { NavSection } from '../components/SectionNav'
 import navEveryday from '../assets/rtj/nav-everyday.webp'
 import navRoadTrip from '../assets/rtj/nav-roadtrip.webp'
 import problemCar from '../assets/rtj/problem-car.webp'
@@ -30,7 +30,7 @@ import googleTeam from '../assets/rtj/google-team.webp'
 import styles from './RoadTripJam.module.css'
 
 /* the five beats the bottom rail steps through, in page order */
-const SECTIONS: ProgressSection[] = [
+const SECTIONS: NavSection[] = [
   { id: 'background', label: 'Background' },
   { id: 'research', label: 'Research' },
   { id: 'final-designs', label: 'Final designs' },
@@ -41,13 +41,7 @@ const SECTIONS: ProgressSection[] = [
 // Figma 380:43. One-off page: the shared CaseStudy template still serves the
 // other three projects.
 export default function RoadTripJam() {
-  useEffect(() => {
-    const previous = document.title
-    document.title = 'Making Road Trips Magical with Google Maps — Kelley Yu'
-    return () => {
-      document.title = previous
-    }
-  }, [])
+  useDocumentTitle('Making Road Trips Magical with Google Maps — Kelley Yu')
 
   return (
     <article className={styles.page}>
@@ -452,7 +446,7 @@ export default function RoadTripJam() {
         />
       </div>
 
-      <ReadingProgress sections={SECTIONS} />
+      <SectionNav sections={SECTIONS} />
     </article>
   )
 }

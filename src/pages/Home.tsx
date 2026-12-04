@@ -1,4 +1,7 @@
+import { useState } from 'react'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import Frog from '../components/Frog'
+import WaterSurface from '../components/WaterSurface'
 import ProjectCard from '../components/ProjectCard'
 import { featuredProjects } from '../data/projects'
 import lilyLeft from '../assets/Lily_Left_Group.png'
@@ -10,11 +13,7 @@ import lilyStem from '../assets/Lily_Stem.png'
 import speechBubble from '../assets/speech-bubble.webp'
 import styles from './Home.module.css'
 
-/*
- * What the frog says. The ask lives in two places — in the bubble, and on its
- * own under the tagline once the screen is too narrow for the bubble — so it
- * is written once here.
- */
+/* What the frog says when you hover it. */
 const GREETING = (
   <>
     oh, hi!
@@ -22,10 +21,10 @@ const GREETING = (
     thanks for hopping by.
   </>
 )
-const ASK =
-  'want to work together? i\u2019m seeking a product design role with a mission-driven team in NYC.'
-
 export default function Home() {
+  useDocumentTitle('Kelley Yu — Product Designer')
+  const [frogHovered, setFrogHovered] = useState(false)
+
   // the two-column grid stacks projects down the columns: even left, odd right
   const columns = [
     featuredProjects.filter((_, i) => i % 2 === 0),
@@ -44,17 +43,17 @@ export default function Home() {
             and the curiosity to dive deep.
           </p>
         </div>
-        {/*
-         * Under 1024px there is no room beside the frog for the bubble, so the
-         * ask stands on its own here instead. Exactly one of the two is ever
-         * displayed, so a screen reader never meets the sentence twice.
-         */}
-        <p className={styles.status}>{ASK}</p>
       </section>
 
-      <section className={styles.pond} aria-labelledby="featured-projects">
-        <div className={styles.stage} aria-hidden="true">
-          <Frog className={`${styles.decor} ${styles.frog}`} />
+      {/*
+       * The pond is a band of water and nothing else now: the surface, the
+       * things floating on it, and the frog's hello. Nothing here is content,
+       * so the whole band is kept out of the accessibility tree.
+       */}
+      <section className={styles.pond} aria-hidden="true">
+        <WaterSurface />
+        <div className={styles.stage}>
+          <Frog className={`${styles.decor} ${styles.frog}`} onHoverChange={setFrogHovered} />
           <img className={`${styles.decor} ${styles.lilyLeft}`} src={lilyLeft} alt="" />
           <div className={`${styles.decor} ${styles.koi}`}>
             <img src={koiRipple} alt="" />
@@ -66,36 +65,36 @@ export default function Home() {
         </div>
 
         {/*
-         * The frog's aside, on its own layer over the same 1440 frame as the
-         * decorations but outside the aria-hidden one: the second line is now
-         * the only place on the page that says Kelley is looking for work, so
-         * it has to reach a screen reader. Both lines stay in the document and
-         * only their opacity moves, so both are read, in order, whatever the
-         * animation happens to be showing.
+         * The frog's hello, on its own layer over the same 1440 frame as the
+         * decorations: it is drawn only while the pointer is on the frog. That
+         * makes it decoration rather than content — there is no way to reach it
+         * without a pointer — so it is kept out of the accessibility tree and
+         * says nothing the page doesn't say elsewhere.
          */}
-        <div className={styles.speech}>
+        <div className={styles.speech} data-show={frogHovered || undefined}>
           <div className={styles.bubble}>
             <img className={styles.bubbleArt} src={speechBubble} alt="" />
-            <p className={styles.lines}>
-              <span className={`${styles.line} ${styles.lineFirst}`}>{GREETING}</span>
-              <span className={`${styles.line} ${styles.lineSecond}`}>{ASK}</span>
-            </p>
+            <p className={styles.lines}>{GREETING}</p>
           </div>
         </div>
+      </section>
 
-        <div className={styles.content}>
-          <h2 id="featured-projects" className={styles.heading}>
-            featured projects
-          </h2>
-          <div className={styles.projects}>
-            {columns.map((column, i) => (
-              <div key={i} className={styles.column}>
-                {column.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))}
-              </div>
-            ))}
-          </div>
+      {/*
+       * The work, on sand. It used to float on the water, in white; the water
+       * is too pale to carry white type now, so the cards came ashore.
+       */}
+      <section className={styles.projects} aria-labelledby="featured-projects">
+        <h2 id="featured-projects" className={styles.heading}>
+          featured projects
+        </h2>
+        <div className={styles.grid}>
+          {columns.map((column, i) => (
+            <div key={i} className={styles.column}>
+              {column.map((project) => (
+                <ProjectCard key={project.slug} project={project} tone="sand" />
+              ))}
+            </div>
+          ))}
         </div>
       </section>
     </>

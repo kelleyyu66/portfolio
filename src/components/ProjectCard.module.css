@@ -2,12 +2,18 @@
  * Figma 627:2195 — a card the full 1235px of the column: the work, then the
  * company signing it, the name of the project and a sentence about it.
  *
- * The whole thing sits in a pane of white laid over the pond. It is kept light
- * on purpose: white type is what the card is set in, and every point of white
- * added underneath lifts the ground towards the type and costs contrast. The
- * water behind the cards is rgb(60 105 164), which carries white at 5.6:1.
+ * The card comes in two tones, because it stands on two different grounds.
+ *
+ * water — the case study's "swim to the next project" band. A pane of white
+ * laid over deep water, set in white type. It is kept light on purpose: every
+ * point of white added underneath lifts the ground towards the type and costs
+ * contrast. The water there is rgb(60 105 164), which carries white at 5.6:1.
  * Measured off the rendered page: 0.08 leaves 4.58:1, 0.1 drops to 4.43 and
  * 0.15 to 4.07. So 0.08 is the most white the type can afford, not a taste.
+ *
+ * sand — the home page. There is no card at all there: the work sits on the
+ * page itself, in dark type, with nothing drawn behind it. The water is too
+ * pale to carry white type, which is why it came ashore in the first place.
  */
 .card {
   position: relative;
@@ -19,6 +25,18 @@
   border-radius: 18px;
   background: rgb(255 255 255 / 0.08);
   color: #fff;
+}
+
+.card[data-tone='sand'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--charcoal);
+}
+
+.card[data-tone='sand'] .description {
+  color: var(--body-dark);
 }
 
 .frame {
@@ -65,13 +83,30 @@
   pointer-events: none;
 }
 
-/* ---------- the writing under the work ---------- */
-/* the mark and the company name, 8px apart, on the card's first line */
+/* ---------- the writing ---------- */
+/*
+ * The company signs the top right of its own picture. White at 0.72 with the
+ * picture blurred behind it: translucent enough to belong to the artwork, and
+ * still 7.3:1 for charcoal even where the picture behind it is black, which is
+ * the worst a photograph can do to it.
+ */
 .company {
+  position: absolute;
+  z-index: 2;
+  top: max(12px, calc(20 * var(--s)));
+  right: max(12px, calc(20 * var(--s)));
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 500 var(--size-body) / 1.348 var(--font-text);
+  gap: 6px;
+  padding: 5px calc(10 * var(--s)) 5px 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: var(--type-label);
+  color: var(--charcoal);
+  /* the title's link covers the whole card; this must not intercept it */
+  pointer-events: none;
 }
 
 /*
@@ -82,8 +117,8 @@
 .logo {
   flex-shrink: 0;
   display: block;
-  width: calc(28 * var(--s));
-  min-width: 22px;
+  width: calc(20 * var(--s));
+  min-width: 17px;
   aspect-ratio: 1;
 }
 
@@ -101,11 +136,35 @@
 
 .title {
   margin: 0;
-  font: italic 600 max(22px, calc(36 * var(--s))) / 1.1 var(--font-display);
+  /* Instrument Sans is loaded upright only, so the slant went with the serif */
+  font: 500 max(20px, calc(28 * var(--s))) / 1.3 var(--font-text);
 }
 
 .description {
   font: 400 var(--size-body) / 1.6 var(--font-text);
+}
+
+/* what kind of work it was: Body 3, the size the type guide gives card tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: calc(2 * var(--s)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px calc(10 * var(--s));
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.14);
+  font: var(--type-label);
+  color: inherit;
+}
+
+.card[data-tone='sand'] .tags li {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* the title link covers the whole card, so the card is one click target */
@@ -121,9 +180,14 @@
   outline: none;
 }
 
+/* the ring has to be visible against whichever ground the card is on */
 .link:focus-visible::after {
   outline: 2px solid var(--sand);
   outline-offset: 6px;
+}
+
+.card[data-tone='sand'] .link:focus-visible::after {
+  outline-color: var(--ember-deep);
 }
 
 .card:hover .title {

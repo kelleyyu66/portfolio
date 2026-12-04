@@ -19,15 +19,16 @@
   --blush:       #F3CFC9;
   --clay:        #C58E53;
 
-  /* pond */
-  --water-top:   #B0CDEB;
-  --water:       #307CC2;
+  /* pond — the three tones the water shader ramps between, waterline to floor */
+  --water-top:   #B0CDEB;   /* the waterline, and the shader's mid tone */
+  --water-light: #DCE9F0;   /* where the light gathers */
+  --water-deep:  #93B3CC;   /* the far end of the band */
   --deep-teal:   #09303C;   /* "featured projects" */
 
   /* case study surfaces — Figma 380:43 */
-  --green:       #577F0F;   /* section eyebrows */
+  --green:       #53790E;   /* section eyebrows; #577F0F fell to 4.26:1 on the callout */
   --green-deep:  #456B27;   /* insight icons */
-  --stone:       #74746F;   /* quiet captions */
+  --stone:       #6D6D68;   /* quiet captions; #74746F fell to 4.24:1 on the callout */
   --border:      #E7E4DF;
   --amber-wash:  #FFF6EA;   /* "intentional AI" callouts */
   --amber-rule:  #F0A868;   /* their edge — ember-deep goes muddy at 1px */

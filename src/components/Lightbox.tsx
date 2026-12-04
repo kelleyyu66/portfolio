@@ -25,7 +25,6 @@ export default function Lightbox() {
     setShot(null)
     setZoomed(false)
     setOrigin('50% 50%')
-    opener.current?.focus()
   }, [])
 
   /* open on a click, or on Enter/Space for anyone on a keyboard */
@@ -77,7 +76,17 @@ export default function Lightbox() {
     })
   }, [])
 
-  /* escape closes it, and the page underneath holds still while it is open */
+  /*
+   * Escape closes it, and the page underneath holds still while it is open.
+   *
+   * It also goes inert: this calls itself a modal, and without that the rest of
+   * the page stays both tabbable and readable behind the overlay, so a screen
+   * reader would walk straight out of the picture it had just opened and on
+   * into a page it can't see. The overlay itself is portalled onto <body>,
+   * outside #root, so it stays live. On the way out the attribute comes off
+   * before the opener is focused, or the focus would land nowhere and the
+   * reader would be dropped back at the top of the page.
+   */
   useEffect(() => {
     if (!shot) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -86,10 +95,15 @@ export default function Lightbox() {
     document.addEventListener('keydown', onKeyDown)
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const page = document.getElementById('root')
+    page?.setAttribute('inert', '')
     closeButton.current?.focus()
+    const opening = opener.current
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = previous
+      page?.removeAttribute('inert')
+      opening?.focus()
     }
   }, [shot, close])
 
