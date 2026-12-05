@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import HeroTravelBlend from './HeroTravelBlend'
@@ -12,7 +12,24 @@ type Props = {
   project: Project
   /** which ground the card is standing on; it sets the type colour */
   tone?: 'water' | 'sand'
+  /**
+   * How many places down the surfacing order this card sits, so a row comes up
+   * left first and then right. It is the column it is in, not its place in the
+   * list: below 1023px the columns dissolve and the delay is dropped anyway.
+   */
+  delayStep?: number
 }
+
+/** how far apart two cards in the same row break the surface */
+const SURFACE_STAGGER_MS = 90
+
+/*
+ * A beat of stillness after the card is reached, before it starts up. Scrolling
+ * is itself motion, and a card that begins rising inside that motion is read as
+ * part of the scroll rather than as something of its own. The pause lets the
+ * page come to rest first, so the rise is the only thing moving when it starts.
+ */
+const SURFACE_HOLD_MS = 260
 
 /*
  * A recording standing in for the thumbnail. It runs while the card is on
@@ -72,36 +89,100 @@ function CardLoop({
  * done for, then the name of the project, a line about it, and the few words
  * that say what kind of work it was.
  */
-export default function ProjectCard({ project, tone = 'water' }: Props) {
+export default function ProjectCard({ project, tone = 'water', delayStep = 0 }: Props) {
   /* the frame clips, so a zoom here simply crops the artwork into it */
   const crop: CSSProperties | undefined = project.cardCrop && {
     transform: `scale(${project.cardCrop.zoom})`,
     transformOrigin: project.cardCrop.focus ?? '50% 50%',
   }
 
+  const card = useRef<HTMLElement>(null)
+  const [surfaced, setSurfaced] = useState(false)
+
+  /*
+   * The card breaks the surface once, when it comes into view, and stays up.
+   * Watching each card on its own rather than the grid as a whole keeps it
+   * right at every width: below 1023px the two columns dissolve into one and a
+   * card's place in the list no longer says when it should be reached.
+   *
+   * The stagger is a timer rather than a transition-delay in the stylesheet,
+   * because that delay would apply to every later transform too — the card
+   * would hang for a moment before settling back when the pointer left it.
+   *
+   * Nothing here is gated on reduced motion: the stylesheet simply never
+   * declares the hidden state for those readers, so there is nothing to undo.
+   */
+  useEffect(() => {
+    const el = card.current
+    if (!el) return
+
+    let timer = 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        /*
+         * Read at the moment it matters rather than watched: below 1024px the
+         * grid is one column and the cards are far enough apart that no two
+         * are ever up together, so there is no row left to order.
+         */
+        const rows = window.matchMedia('(min-width: 1024px)').matches
+        const wait = SURFACE_HOLD_MS + (rows ? delayStep * SURFACE_STAGGER_MS : 0)
+        timer = window.setTimeout(() => setSurfaced(true), wait)
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      clearTimeout(timer)
+    }
+  }, [delayStep])
+
   return (
-    <article className={styles.card} data-tone={tone}>
+    <article
+      ref={card}
+      className={styles.card}
+      data-tone={tone}
+      data-surfaced={surfaced || undefined}
+    >
       <div className={styles.frame} style={{ aspectRatio: project.imageAspect }}>
-        {project.cardMedia === 'travel-blend' ? (
-          // it brings its own tint with it
-          <div className={styles.heroCrop}>
-            <HeroTravelBlend />
-          </div>
-        ) : project.cardMedia === 'plant-based' ? (
-          <PlantBasedScene />
-        ) : project.cardMedia === 'playbook' ? (
-          <>
-            <CardLoop src={playbookHero} poster={playbookHeroPoster} style={crop} />
-            <span className={styles.scrim} aria-hidden="true" />
-          </>
-        ) : project.image ? (
-          <>
-            <img className={styles.image} src={project.image} alt="" loading="lazy" style={crop} />
-            <span className={styles.scrim} aria-hidden="true" />
-          </>
-        ) : (
-          <div className={styles.image} />
-        )}
+        {/*
+         * Everything the card is a picture of, and nothing else. The hover
+         * drift is a scale on this box, which leaves the artwork's own
+         * transforms — a crop's zoom, the live hero's centring — to compose
+         * with it rather than be overwritten by it. The company's pill is
+         * deliberately outside, so the writing holds still while the picture
+         * moves behind it.
+         */}
+        <div className={styles.media}>
+          {project.cardMedia === 'travel-blend' ? (
+            // it brings its own tint with it
+            <div className={styles.heroCrop}>
+              <HeroTravelBlend />
+            </div>
+          ) : project.cardMedia === 'plant-based' ? (
+            <PlantBasedScene />
+          ) : project.cardMedia === 'playbook' ? (
+            <>
+              <CardLoop src={playbookHero} poster={playbookHeroPoster} style={crop} />
+              <span className={styles.scrim} aria-hidden="true" />
+            </>
+          ) : project.image ? (
+            <>
+              <img
+                className={styles.image}
+                src={project.image}
+                alt=""
+                loading="lazy"
+                style={crop}
+              />
+              <span className={styles.scrim} aria-hidden="true" />
+            </>
+          ) : (
+            <div className={styles.image} />
+          )}
+        </div>
         {/* the company signs the corner of its own picture */}
         <p className={styles.company}>
           {project.logo && (

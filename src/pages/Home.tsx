@@ -91,8 +91,10 @@ export default function Home() {
         <div className={styles.grid}>
           {columns.map((column, i) => (
             <div key={i} className={styles.column}>
+              {/* delayStep is the column, not the card's place in the list, so
+                  a row surfaces left first and then right */}
               {column.map((project) => (
-                <ProjectCard key={project.slug} project={project} tone="sand" />
+                <ProjectCard key={project.slug} project={project} tone="sand" delayStep={i} />
               ))}
             </div>
           ))}

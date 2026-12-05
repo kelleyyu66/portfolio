@@ -52,6 +52,12 @@
   --rule:        #54545426;
   --shadow-warm: 0 2px 20px rgba(84, 67, 40, 0.07);
   --shadow-card: 0 3px 8px rgba(31, 75, 69, 0.2);
+  /*
+   * The same hue lifted off the page. The blur has to run well ahead of the
+   * offset or the shadow reads as a dark edge drawn under the card instead of
+   * as the air beneath one — hence 24px against a 4px lift, at lighter weight.
+   */
+  --shadow-lift: 0 10px 24px rgba(31, 75, 69, 0.14);
 
   /* type — see TYPE_STYLE_GUIDE.md */
   --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
@@ -59,6 +65,16 @@
 
   /* motion */
   --ease-ripple: cubic-bezier(0.22, 1, 0.36, 1);
+  /*
+   * The same curve, given buoyancy: it carries past the resting point and
+   * drifts back down onto it, the way something floating settles. The control
+   * point is high because the second one is still pinned at 1, which pulls
+   * most of the overshoot back out — at 1.18 the travel was a tenth of a pixel
+   * and nobody could see it.
+   *
+   * Only for transforms. On opacity the overshoot is clipped at 1 and wasted.
+   */
+  --ease-buoy: cubic-bezier(0.22, 1.5, 0.36, 1);
 
   /*
    * Figma scale unit. The home frame is drawn at 1440px wide, so

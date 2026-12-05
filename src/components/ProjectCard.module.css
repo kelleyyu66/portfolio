@@ -22,7 +22,7 @@
   gap: calc(20 * var(--s));
   padding: calc(16 * var(--s));
   border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 18px;
+  border-radius: 12px;
   background: rgb(255 255 255 / 0.08);
   color: #fff;
 }
@@ -42,8 +42,20 @@
 .frame {
   position: relative;
   width: 100%;
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: clip;
+}
+
+/*
+ * The box the picture lives in, between the frame and the artwork. It exists
+ * so the hover drift has somewhere of its own to go: a scale written here
+ * multiplies whatever transform the artwork is already carrying — a crop's
+ * zoom, the live hero's centring — instead of replacing it, and it leaves the
+ * company's pill, which is the frame's own child, standing still.
+ */
+.media {
+  position: absolute;
+  inset: 0;
 }
 
 /*
@@ -173,7 +185,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: 18px;
+  border-radius: 12px;
 }
 
 .link:focus-visible {
@@ -190,16 +202,148 @@
   outline-color: var(--ember-deep);
 }
 
-.card:hover .title {
+/* ---------- motion ---------- */
+/*
+ * Two things happen to a card, and both of them are meant to read as water
+ * rather than as a card: it surfaces when you reach it, and it floats when you
+ * point at it.
+ *
+ * Everything below answers to :focus-within as well as :hover. Tabbing through
+ * the grid used to give a keyboard reader nothing at all — the underline was
+ * on :hover alone — so the lift fixes that in passing.
+ */
+
+.card {
+  /* how far the card rises, and how far its hit area grows to follow it */
+  --lift: 4px;
+}
+
+.card:hover .title,
+.card:focus-within .title {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/*
+ * Air opens under the picture. The shadow is the house's own tinted one, not
+ * neutral black, so it belongs to the page it is cast on.
+ *
+ * It must be a box-shadow and never a filter: drop-shadow — a filter on an
+ * ancestor makes a backdrop root, which would flatten the frosted pill above
+ * it in every browser.
+ *
+ * Sand only. The water-tone card already has a panel and a border saying
+ * where its edges are, and a dark teal shadow on deep blue is just mud.
+ */
+.card[data-tone='sand'] .frame {
+  box-shadow: 0 0 0 rgb(31 75 69 / 0);
+  transition: box-shadow 240ms var(--ease-ripple);
+}
+
+.card[data-tone='sand']:hover .frame,
+.card[data-tone='sand']:focus-within .frame {
+  box-shadow: var(--shadow-lift);
+}
+
+/*
+ * The surfacing, and the lift. Both are movement, so both are declared only
+ * where movement is welcome.
+ *
+ * The global rule in global.css cuts every duration to 0.01ms but leaves an
+ * opacity of 0 standing, so a card written outside this query would snap into
+ * view rather than simply being there. Inside it the hidden state never
+ * exists at all — the way the frog and the koi solve the same problem over in
+ * Home.module.css. A reader who asked for less motion still gets the shadow
+ * and the underline above, which say the same thing without moving.
+ *
+ * The stagger is not here. It is a timer in ProjectCard.tsx, because a
+ * transition-delay would also delay the card settling back when the pointer
+ * leaves, and a hover has to let go the instant you do.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    opacity: 0;
+    /*
+     * A short rise, not a long one. Distance is what makes a movement loud:
+     * the card only has to travel far enough to be seen arriving, and past
+     * that it stops looking like it is floating and starts looking like it is
+     * being thrown.
+     */
+    transform: translateY(9px);
+    /*
+     * Slow on purpose, and the slowest thing on the site that is not an idle
+     * loop. Water does not snap, and at the house's usual reveal speed the
+     * rise was over before it was read as a rise at all.
+     *
+     * The opacity finishes well first. The card is solid for most of the
+     * climb, so what you watch is something coming up to the surface rather
+     * than something fading in.
+     */
+    transition:
+      opacity 620ms ease-out,
+      transform 1150ms var(--ease-buoy);
+  }
+
+  .card[data-surfaced] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * Up, and quickly — the house's 240ms, the same as the nav logo's tilt.
+   * Only once it is surfaced, so a card cannot be hovered mid-rise and fight
+   * its own entrance.
+   */
+  .card[data-surfaced]:hover,
+  .card[data-surfaced]:focus-within {
+    transform: translateY(calc(-1 * var(--lift)));
+    transition:
+      opacity 620ms ease-out,
+      transform 240ms var(--ease-ripple);
+  }
+
+  /*
+   * A pointer resting in the card's bottom few pixels would otherwise start a
+   * loop: the card lifts out from under it, the hover drops, the card falls
+   * back, and the pointer is inside again. Growing the stretched hit area
+   * downwards by the height of the lift means the pointer never leaves it.
+   *
+   * On hover only. The same pseudo-element carries the focus ring, and
+   * growing it at rest would drop the ring 4px on the bottom edge alone.
+   */
+  .card[data-surfaced]:hover .link::after {
+    bottom: calc(-1 * var(--lift));
+  }
+
+  /*
+   * The picture drifts larger, and keeps drifting after the card itself has
+   * settled. That lag is the whole effect: at the card's own 240ms this would
+   * read as an ordinary hover state; at this length it reads as something
+   * moving under water. The frame clips, so it crops rather than overflows.
+   */
+  .media {
+    transition: transform 560ms var(--ease-ripple);
+  }
+
+  .card[data-surfaced]:hover .media,
+  .card[data-surfaced]:focus-within .media {
+    transform: scale(1.03);
+  }
+}
+
+/* nothing scrolls on paper, so nothing would ever be told to surface */
+@media print {
+  .card {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 767px) {
   .card {
     gap: 16px;
     padding: 12px;
-    border-radius: 14px;
+    border-radius: 10px;
   }
 
   .text {
@@ -207,6 +351,6 @@
   }
 
   .link::after {
-    border-radius: 14px;
+    border-radius: 10px;
   }
 }
