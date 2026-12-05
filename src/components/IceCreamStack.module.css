@@ -17,13 +17,26 @@
   --pin: clamp(96px, 20vh, 200px);
   --u: calc(1cqw / 6.8);
 
+  /*
+   * The copy and the panels take the stage's whole 680px measure, centred on
+   * the page like every other section, and the ice cream hangs in the left
+   * margin beside them (Figma 787:116). The negative margin pulls the grid out
+   * of the centred column by the rail's 196px plus the air beside it, so the
+   * rail never takes any of the column's width.
+   *
+   * The air is Figma's 52px at 1440 and closes towards 24px as the window
+   * narrows, so the pieces keep clear of the section nav's labels in the same
+   * margin. Below 1160px there is no margin left to hang in; see the end.
+   */
+  --rail-air: clamp(24px, 47.5vw - 628px, 52px);
+
   display: grid;
-  grid-template-columns: 28.824% 67.647%;
+  grid-template-columns: 196px minmax(0, 1fr);
   /* explicit rows, so a rail's `grid-row: n / -1` really does reach the last one */
   grid-template-rows: auto auto auto;
-  column-gap: 3.529%;
+  column-gap: var(--rail-air);
   row-gap: calc(80 * var(--u));
-  justify-content: center;
+  margin-left: calc(-196px - var(--rail-air));
 }
 
 .rail {
@@ -40,6 +53,26 @@
 .body1 { grid-row: 1; }
 .body2 { grid-row: 2; }
 .body3 { grid-row: 3; }
+
+/*
+ * An interlude between the first and second rows gets a row of its own in the
+ * copy column, and everything below it moves down one. The rails still run
+ * from their own row to the foot of the grid, so the cone stays pinned across
+ * the interlude and only lets go when the second row arrives.
+ */
+.rows[data-interlude] {
+  grid-template-rows: auto auto auto auto;
+}
+
+.rows[data-interlude] .rail2 { grid-row: 3 / -1; }
+.rows[data-interlude] .rail3 { grid-row: 4 / -1; }
+.rows[data-interlude] .body2 { grid-row: 3; }
+.rows[data-interlude] .body3 { grid-row: 4; }
+
+.interlude {
+  grid-column: 2;
+  grid-row: 2;
+}
 
 /* ---------- the stack ---------- */
 /*
@@ -158,12 +191,17 @@
   box-shadow: 0 3px 16px rgb(0 0 0 / 0.12);
 }
 
-@media (max-width: 680px) {
-  /* one column: each piece sits above its own row with its own caption */
+/*
+ * Too narrow for the rail to hang beside the column. Rather than squeeze it
+ * back into the column's width, each piece sits above its own row with its own
+ * caption, and the copy and panels keep the full measure.
+ */
+@media (max-width: 1159px) {
   .rows {
     display: flex;
     flex-direction: column;
     gap: 48px;
+    margin-left: 0;
   }
 
   .rail {
@@ -208,7 +246,9 @@
   .body {
     gap: 24px;
   }
+}
 
+@media (max-width: 680px) {
   .panel {
     height: auto;
     padding: 32px 20px;

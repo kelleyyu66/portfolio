@@ -79,10 +79,12 @@
 }
 
 /*
- * Below about 1200px the margin beside the column is gone, and the list would
- * either overlap the writing or be pushed off the window.
+ * Below 1360px the margin beside the column is too narrow to hold both this
+ * list and the Road Trip Jam ice cream that hangs in it, and below about 1200
+ * the list would overlap the writing on any page. One breakpoint for every
+ * case study, so the list doesn't come and go between them.
  */
-@media (max-width: 1199px) {
+@media (max-width: 1359px) {
   .nav {
     display: none;
   }

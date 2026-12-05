@@ -88,14 +88,6 @@
   font-weight: 600;
 }
 
-.arrow {
-  flex: none;
-  width: calc(32 * var(--s));
-  min-width: 20px;
-  height: auto;
-  color: var(--charcoal);
-}
-
 .figure {
   display: flex;
   flex-direction: column;
@@ -113,23 +105,6 @@
   font: var(--type-label);
   color: var(--ink);
   text-align: center;
-}
-
-.callout {
-  display: flex;
-  flex-direction: column;
-  gap: calc(4 * var(--s));
-  padding: calc(16 * var(--s));
-  border: 1px solid var(--amber-rule);
-  border-radius: 12px;
-  background: var(--amber-wash);
-}
-
-.calloutLabel {
-  font: var(--type-eyebrow-sm);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--amber-ink);
 }
 
 .quote {
@@ -336,41 +311,6 @@
   font-weight: 600;
 }
 
-/* ---------- intentional AI shift ---------- */
-.shift {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(40 * var(--s));
-}
-
-.shiftBefore,
-.shiftAfter {
-  display: flex;
-  flex-direction: column;
-  gap: calc(8 * var(--s));
-}
-
-.shiftBefore {
-  color: var(--stone);
-}
-
-.shiftAfter {
-  flex: 1;
-  color: var(--charcoal);
-}
-
-.shiftTitle {
-  font: 500 var(--size-body) / 1.28 var(--font-text);
-}
-
-.shiftBody {
-  font: var(--type-label);
-}
-
-.shift .arrow {
-  margin-top: calc(10 * var(--s));
-}
-
 /* ---------- the framework: heading, quote and the ice cream model ---------- */
 .framework,
 .finals,
@@ -477,149 +417,48 @@
   text-align: center;
 }
 
-/* ---------- the blue band ---------- */
-.deepDives {
-  position: relative;
-  width: 100%;
+/* ---------- final designs ---------- */
+/*
+ * The stack below holds a fixed 680px rather than scaling with the page, so
+ * its head does too — otherwise the heading would sit inset from the panels
+ * it introduces everywhere between 720px and 1440px of window.
+ */
+.finalsHead {
+  width: min(100% - 40px, 680px);
+  margin-inline: auto;
 }
 
-.waveTop,
-.waveBottom {
-  height: max(40px, calc(80 * var(--s)));
-  fill: var(--water-top);
-}
-
-.deepDivesInner {
-  position: relative;
+/*
+ * Figma 787:2018 — the quiz attempts, between the stack's first two rows. No
+ * frame of its own: it reads as part of the column, and the screens run the
+ * full 680px like the panels above and below it. Drawn in the stack's fixed
+ * pixels rather than --s, since it shares the panels' measure.
+ */
+.iterationsCard {
   display: flex;
   flex-direction: column;
-  gap: calc(80 * var(--s));
-  padding: calc(80 * var(--s)) 0;
-  background: var(--water-top);
+  gap: 24px;
 }
 
-.deepDive {
+.iterationsBlocks {
   display: flex;
   flex-direction: column;
-  gap: calc(30 * var(--s));
+  gap: 40px;
 }
 
-.frog {
-  position: absolute;
-  top: calc(66 * var(--s));
-  left: 50%;
-  width: calc(141 * var(--s));
-  min-width: 80px;
-  height: auto;
-  margin-left: calc(406 * var(--s));
-  pointer-events: none;
-}
-
-.deepDiveHead {
+.iterationsBlock {
   display: flex;
   flex-direction: column;
-  gap: calc(20 * var(--s));
-  max-width: calc(680 * var(--s));
+  gap: 12px;
 }
 
-.panel {
-  padding: calc(40 * var(--s));
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card-blue);
-  box-shadow: 0 2.6px 3px rgb(0 0 0 / 0.12);
-}
-
-/* Figma 633:3426 — the iterations panel alone is 30 deep rather than 40 */
-.panelSnug {
-  padding-block: calc(30 * var(--s));
-}
-
-.panelLabel {
-  font: var(--type-graph);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--charcoal);
-}
-
-.versions,
-.iterations {
-  display: flex;
-  /* the columns start on one line however long each caption runs */
-  align-items: stretch;
-  justify-content: center;
-  gap: calc(40 * var(--s));
-}
-
-.versions > .arrow,
-.iterations > .arrow {
-  align-self: center;
-}
-
-/* three columns and two arrows sitting on 948px of panel: the leftover air
-   divides itself rather than being spelled out */
-.iterations {
-  justify-content: space-between;
-}
-
-.version,
-.iteration {
-  display: flex;
-  flex-direction: column;
-  gap: calc(24 * var(--s));
-}
-
-.version {
-  flex: 1;
-}
-
-.iteration {
-  width: calc(200 * var(--s));
-}
-
-.version img,
-.iteration img {
+/* the three screens are one picture, so they keep their own spacing at any
+   width; the extra margin takes heading-to-copy's 12 up to copy-to-screens' 24 */
+.iterationsShot {
+  display: block;
   width: 100%;
   height: auto;
-}
-
-.optIn {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(83 * var(--s));
-  margin-top: calc(24 * var(--s));
-}
-
-.optInMain,
-.optInAside {
-  display: flex;
-  flex-direction: column;
-  gap: calc(24 * var(--s));
-}
-
-.optInMain { flex: 1; }
-.optInAside { width: calc(182 * var(--s)); }
-
-.labelled {
-  display: flex;
-  flex-direction: column;
-  gap: calc(12 * var(--s));
-  margin: 0;
-}
-
-.imageLabel {
-  font: var(--type-label);
-  color: var(--charcoal);
-}
-
-.optInMain img { width: 100%; height: auto; }
-.optInAside img { width: 100%; height: auto; }
-
-.plus {
-  align-self: flex-start;
-  margin-top: calc(223 * var(--s));
-  font: 400 calc(28 * var(--s)) / 1 var(--font-text);
-  color: var(--charcoal);
+  margin-top: 12px;
 }
 
 /* ---------- learnings ---------- */
@@ -640,11 +479,6 @@
   margin-inline: auto;
 }
 
-.thanks {
-  font: var(--type-quote);
-  color: var(--stone);
-}
-
 /* ---------- small screens ---------- */
 @media (max-width: 899px) {
   .meta {
@@ -656,22 +490,11 @@
     gap: 32px;
   }
 
-  .funFinding,
-  .shift,
-  .optIn,
-  .versions,
-  .iterations {
+  .funFinding {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .optIn {
     gap: 24px;
-  }
-
-  .funFinding {
     padding: 24px 20px;
-    gap: 24px;
   }
 
   .posters {
@@ -686,46 +509,11 @@
   .insights {
     grid-template-columns: 1fr;
   }
-
-  .shift .arrow,
-  .versions .arrow,
-  .iterations .arrow,
-  .plus {
-    align-self: center;
-    margin: 0;
-    transform: rotate(90deg);
-  }
-
-  .plus {
-    transform: none;
-    font-size: 28px;
-  }
-
-
-  .panel {
-    padding: 24px 20px;
-  }
-
-  .iteration,
-  .optInAside {
-    width: 100%;
-  }
-
-  .optInAside img {
-    width: min(186px, 50%);
-  }
-
-  .frog {
-    width: 96px;
-    margin-left: 0;
-    left: auto;
-    right: 16px;
-    top: 24px;
-  }
 }
 
 /* ---------- below the 680px reading column ---------- */
 @media (max-width: 680px) {
+
   /* the model's labelled callouts stack under the illustration */
   .modelBody {
     display: flex;

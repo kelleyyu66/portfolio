@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import coneImg from '../assets/rtj/cone.webp'
 import scoopImg from '../assets/rtj/scoop.webp'
 import sprinklesImg from '../assets/rtj/sprinkles.webp'
@@ -57,7 +58,17 @@ const rows = [
   },
 ] as const
 
-export default function IceCreamStack() {
+type Props = {
+  /*
+   * Something that belongs between the first and second rows, in the copy
+   * column: the onboarding iterations that led to the Travel Blend. It gets a
+   * row of its own rather than being tacked onto the first row's body, so the
+   * stack's rails still span whole rows and the cone stays pinned across it.
+   */
+  interlude?: ReactNode
+}
+
+export default function IceCreamStack({ interlude }: Props) {
   const railRefs = useRef<(HTMLDivElement | null)[]>([])
   const coneRef = useRef<HTMLImageElement>(null)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
@@ -130,7 +141,7 @@ export default function IceCreamStack() {
 
   return (
     <div className={styles.stage}>
-      <div className={styles.rows}>
+      <div className={styles.rows} data-interlude={interlude ? '' : undefined}>
         {rows.map((row, i) => (
           // flat children: each rail spans from its own row to the end of the grid,
           // which is what lets the pieces pin one after another and release together
@@ -194,6 +205,8 @@ export default function IceCreamStack() {
               />
             </div>
           </div>
+
+          {i === 0 && interlude && <div className={styles.interlude}>{interlude}</div>}
         </Fragment>
         ))}
       </div>

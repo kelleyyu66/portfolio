@@ -3,7 +3,6 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import HeroTravelBlend from '../components/HeroTravelBlend'
 import IceCreamStack from '../components/IceCreamStack'
 import IdeaMatrix from '../components/IdeaMatrix'
-import Waterline from '../components/Waterline'
 import SectionNav from '../components/SectionNav'
 import { NextProject } from '../components/CaseStudyParts'
 import playbookHeroPoster from '../assets/playbook/hero-animation-poster.webp'
@@ -18,25 +17,64 @@ import iconTrust from '../assets/rtj/icon-trust.webp'
 import iconSpontaneous from '../assets/rtj/icon-spontaneous.webp'
 import iconMagic from '../assets/rtj/icon-magic.webp'
 import iceCreamModel from '../assets/rtj/ice-cream-model.webp'
-import frogPond from '../assets/rtj/frog-pond.webp'
 import dd1Ver1 from '../assets/rtj/dd1-ver1.webp'
 import dd1Ver2 from '../assets/rtj/dd1-ver2.webp'
-import dd1Final from '../assets/rtj/dd1-final.webp'
-import dd1Passport from '../assets/rtj/dd1-passport.webp'
-import dd2One from '../assets/rtj/dd2-01.webp'
-import dd2Two from '../assets/rtj/dd2-02.webp'
-import dd2Three from '../assets/rtj/dd2-03.webp'
 import googleTeam from '../assets/rtj/google-team.webp'
 import styles from './RoadTripJam.module.css'
 
-/* the five beats the bottom rail steps through, in page order */
+/* the four beats the bottom rail steps through, in page order */
 const SECTIONS: NavSection[] = [
   { id: 'background', label: 'Background' },
   { id: 'research', label: 'Research' },
   { id: 'final-designs', label: 'Final designs' },
-  { id: 'design-process', label: 'Design process' },
   { id: 'reflections', label: 'Reflections' },
 ]
+
+/*
+ * Figma 787:2018. The two quiz attempts that came before the Travel Blend, as a
+ * card between the first and second rows of the final designs — the onboarding
+ * is what the first row opens with, so the iterations belong next to it rather
+ * than in a design-process section of their own.
+ */
+const ONBOARDING_ITERATIONS = (
+  <section className={styles.iterationsCard}>
+    <h3 className={styles.eyebrow}>Iterations for onboarding</h3>
+    <div className={styles.iterationsBlocks}>
+      <div className={styles.iterationsBlock}>
+        <h4 className={styles.subheading}>Ver 1 – Personality Quiz</h4>
+        <p className={styles.copy}>
+          In order to help friend groups make better decisions on the road, I originally thought of a fun
+          personality quiz as a way to enter the jam. However, a participant found the 10-screen quiz too long
+          and the answers too limiting.
+        </p>
+        <img
+          className={styles.iterationsShot}
+          src={dd1Ver1}
+          alt="Three quiz screens: what makes you pull over, how long you can sit in the car, and the crew passport they add up to"
+          width={854}
+          height={594}
+          loading="lazy"
+        />
+      </div>
+      <div className={styles.iterationsBlock}>
+        <h4 className={styles.subheading}>Ver 2 – Slider Quiz</h4>
+        <p className={styles.copy}>
+          I used Cursor to quickly mock up the same quiz but using sliders instead. These added nuance, but
+          still required too much effort to complete. I decided to replace the quiz altogether with an opt-in
+          flow in which Gemini uses existing travel history to personalize recommendations for the group.
+        </p>
+        <img
+          className={styles.iterationsShot}
+          src={dd1Ver2}
+          alt="Three slider screens: travel style, basic needs, and the Road Trip Passport they produce"
+          width={838}
+          height={580}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+)
 
 // Figma 380:43. One-off page: the shared CaseStudy template still serves the
 // other three projects.
@@ -92,10 +130,10 @@ export default function RoadTripJam() {
       <div className={styles.sections}>
         <section className={`${styles.col} ${styles.intro}`}>
           <p className={styles.lede}>
-            In a world competing for our attention, road trips invite us to slow down and be present. In partnership with Google Maps, our team explored how Gemini could help Gen Z friends find "<strong>magic</strong>" on road trips—an unexplored space for the company. 
+            In a world competing for our attention, road trips invite us to slow down and be present. In partnership with Google Maps, our team explored how Gemini could help Gen Z friends find "<strong>magic</strong>" on road trips—an unexplored area for the company. 
             <br />
             <br />
-            We focused on <strong>young adults aged 18-24</strong>, as their evolving brand preferences were an opportunity for Google Maps to build early loyalty.
+            We focused on <strong>young adults aged 18-24</strong>, as their evolving brand preferences were an opportunity to help Google Maps to build early loyalty.
           </p>
         </section>
 
@@ -256,114 +294,12 @@ export default function RoadTripJam() {
         </section>
 
         <section id="final-designs" className={`${styles.finals} ${styles.anchor}`}>
-          <div className={styles.col}>
+          {/* the head is on the stack's own measure, not the page's reading column,
+              so the heading and the panels below it share a left edge */}
+          <div className={styles.finalsHead}>
             <SectionHead eyebrow="Final designs" heading="Road Trip Jam: Planning and Discovering Together" />
           </div>
-          <IceCreamStack />
-        </section>
-
-        {/* ---------- the blue band ---------- */}
-        <section id="design-process" className={`${styles.deepDives} ${styles.anchor}`} aria-label="Design deep dives">
-          <Waterline className={styles.waveTop} />
-          <div className={styles.deepDivesInner}>
-            <img className={styles.frog} src={frogPond} alt="" width={141} height={157} />
-            <div className={`${styles.wide} ${styles.deepDive}`}>
-              <div className={styles.deepDiveHead}>
-                <SectionHead eyebrow="Design deep dive #1" heading="Reducing effort to entry" dark />
-                <p className={styles.copy}>
-                  I explored some fun onboarding concepts that could help Gemini give better recommendations to
-                  travelers. I then used AI to rapidly create designs for testing.
-                </p>
-              </div>
-
-              <div className={styles.panel}>
-                <div className={styles.versions}>
-                  <div className={styles.version}>
-                    <p className={styles.panelLabel}>Ver 1</p>
-                    <figure className={styles.labelled}>
-                      <figcaption className={styles.imageLabel}>Initial Quiz</figcaption>
-                      <img src={dd1Ver1} alt="Three quiz screens asking what makes you pull over" width={427} height={297} />
-                    </figure>
-                    <p className={styles.small}>A participant found the 10-screen quiz too long and the answers too limiting.</p>
-                  </div>
-                  <Arrow />
-                  <div className={styles.version}>
-                    <p className={styles.panelLabel}>Ver 2</p>
-                    <figure className={styles.labelled}>
-                      <figcaption className={styles.imageLabel}>Revized Sliders</figcaption>
-                      <img src={dd1Ver2} alt="Three screens of preference sliders" width={419} height={290} />
-                    </figure>
-                    <p className={styles.small}>Sliders added nuance, but still required too much effort.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.panel}>
-                <p className={styles.panelLabel}>Final Designs</p>
-                <div className={styles.optIn}>
-                  <div className={styles.optInMain}>
-                    <figure className={styles.labelled}>
-                      <figcaption className={styles.imageLabel}>Automatic Opt-In Personalization</figcaption>
-                      <img src={dd1Final} alt="Three screens building a Travel Blend for the group" width={587} height={414} />
-                    </figure>
-                    <p className={styles.small}>
-                      I replaced the quiz with an <strong>opt-in flow</strong> where Gemini uses existing travel
-                      history to personalize recommendations for the group.
-                    </p>
-               
-                  </div>
-                  <span className={styles.plus} aria-hidden="true">
-                    +
-                  </span>
-                  <div className={styles.optInAside}>
-                    <figure className={styles.labelled}>
-                      <figcaption className={styles.imageLabel}>Road Trip Passport</figcaption>
-                      <img src={dd1Passport} alt="A trip passport screen listing travel preferences" width={186} height={402} />
-                    </figure>
-                    <p className={styles.small}>
-                      <strong>Trip Passport</strong> became a separate feature within one’s profile where
-                      travelers can review and edit their preferences.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            <div className={`${styles.wide} ${styles.deepDive}`}>
-              <div className={styles.deepDiveHead}>
-                <SectionHead eyebrow="Design deep dive #2" heading="Making the shared itinerary easier to scan" dark />
-                <p className={styles.copy}>
-                  Early iterations created with AI were extremely information-dense and visually cluttered. We
-                  simplified the hierarchy and UI within Figma so that travelers could quickly see upcoming stops
-                  without getting overwhelmed.
-                </p>
-              </div>
-
-              <div className={`${styles.panel} ${styles.panelSnug}`}>
-                <div className={styles.iterations}>
-                  <div className={styles.iteration}>
-                    <p className={styles.panelLabel}>01 — Initial</p>
-                    <img src={dd2One} alt="The first itinerary: a dense list over the map" width={208} height={442} />
-                    <p className={styles.small}>Comprehensive, but too much information.</p>
-                  </div>
-                  <Arrow />
-                  <div className={styles.iteration}>
-                    <p className={styles.panelLabel}>02 — Revised</p>
-                    <img src={dd2Two} alt="The revised itinerary: a cleaner map with a sheet" width={218} height={451} />
-                    <p className={styles.small}>Much less cluttered, but itinerary isn’t clear on map.</p>
-                  </div>
-                  <Arrow />
-                  <div className={styles.iteration}>
-                    <p className={styles.panelLabel}>03 — Final</p>
-                    <img src={dd2Three} alt="The final itinerary: route and stops legible together" width={218} height={451} />
-                    <p className={styles.small}>Shows the most necessary information on the map and the sheet.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <Waterline className={styles.waveBottom} flip />
+          <IceCreamStack interlude={ONBOARDING_ITERATIONS} />
         </section>
 
         <section id="reflections" className={`${styles.col} ${styles.block} ${styles.anchor}`}>
@@ -468,20 +404,5 @@ function PullQuote({
       <blockquote style={width ? { maxWidth: `calc(${width} * var(--s))` } : undefined}>{children}</blockquote>
       <figcaption>{attribution}</figcaption>
     </figure>
-  )
-}
-
-function Arrow() {
-  return (
-    <svg className={styles.arrow} viewBox="0 0 32 12" width="32" height="12" aria-hidden="true">
-      <path
-        d="M0 6h30m-5.5-4.5L30 6l-5.5 4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   )
 }
