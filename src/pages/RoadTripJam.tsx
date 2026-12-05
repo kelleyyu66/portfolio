@@ -49,7 +49,7 @@ export default function RoadTripJam() {
         <div className={styles.heroText}>
           <h1 className={styles.title}>Making Road Trips Magical with Google Maps</h1>
           <p className={styles.subtitle}>
-            Integrating Gemini into Google Maps for a collaborative road trip experience.
+            Working with Google Maps to integrate Gemini into the platform for a collaborative road trip experience.
           </p>
         </div>
         <hr className={styles.rule} />
@@ -80,7 +80,10 @@ export default function RoadTripJam() {
           </div>
           <div>
             <dt>My Contributions</dt>
-            <dd>Figma, Cursor, Gemini</dd>
+            <dd>Feature prioritization
+               <br /> Concept testing
+               <br /> Prototyping
+               <br /> Motion design</dd>
           </div>
         </dl>
         <HeroTravelBlend />
@@ -89,11 +92,11 @@ export default function RoadTripJam() {
       <div className={styles.sections}>
         <section className={`${styles.col} ${styles.intro}`}>
           <p className={styles.lede}>
-            In partnership with Google Maps, our team explored how Gemini could help Gen Z friends coordinate road trips—an untapped opportunity for the company.
+            In a world competing for our attention, road trips invite us to slow down and be present. In partnership with Google Maps, our team explored how Gemini could help Gen Z friends find "<strong>magic</strong>" on road trips—an unexplored space for the company. 
+            <br />
+            <br />
+            We focused on <strong>young adults aged 18-24</strong>, as their evolving brand preferences were an opportunity for Google Maps to build early loyalty.
           </p>
-          <Callout label="Guiding AI principle">
-            Use AI where it adds meaningful value to road trips, with care for people and the planet.
-          </Callout>
         </section>
 
         <section className={`${styles.col} ${styles.block}`}>
@@ -117,14 +120,11 @@ export default function RoadTripJam() {
               <figcaption>Road Trip Navigation</figcaption>
             </figure>
           </div>
-          <p className={styles.copy}>
-            We focused on <strong>young adults aged 18-24 traveling with friends.</strong> Their evolving brand
-            preferences were an opportunity for Google Maps to build early loyalty.
-          </p>
+
         </section>
 
         <section className={`${styles.col} ${styles.block}`}>
-          <SectionHead eyebrow="The problem" heading="Road trips are collaborative and fluid, but the tools are not." />
+          <SectionHead eyebrow="The problem" heading="Road trips are collaborative and fluid, but the tools are not, making decision-making on the road slow and challenging." />
           <p className={styles.copy}>
             Road trippers are juggling apps across multiple phones, coordinating different preferences, and
             constantly negotiating what to do next while trying not to miss an exit.
@@ -158,6 +158,8 @@ export default function RoadTripJam() {
 
         <section className={`${styles.col} ${styles.block} ${styles.tight}`}>
           <p className={styles.eyebrow}>Key insights from interviews</p>
+
+          
           <ul className={styles.insights}>
             <li className={styles.insight}>
               <img src={iconCollaborative} alt="" width={26} height={24} />
@@ -189,29 +191,10 @@ export default function RoadTripJam() {
           </ul>
         </section>
 
-        <PullQuote className={styles.col} attribution="—Interview Participant 3" width={512}>
-          “I trust recommendations from another person, 100 times over AI.”
-        </PullQuote>
-
-        <section className={`${styles.col} ${styles.block}`}>
-          <SectionHead eyebrow="Reframing the approach" heading="AI should make room for magic, not create it." />
-          <p className={styles.copy}>
-            Participants’ skepticism toward AI prompted me to refocus its role on helping group coordination.
-          </p>
-          <Callout label="Intentional AI">
-            <div className={styles.shift}>
-              <div className={styles.shiftBefore}>
-                <p className={styles.shiftTitle}>AI creates the magic</p>
-                <p className={styles.shiftBody}>Starts with AI-generated plans</p>
-              </div>
-              <Arrow />
-              <div className={styles.shiftAfter}>
-                <p className={styles.shiftTitle}>AI makes room for magic</p>
-                <p className={styles.shiftBody}>Starts with the group's preferences</p>
-              </div>
-            </div>
-          </Callout>
-        </section>
+ 
+          <PullQuote className={styles.col} attribution="—Interview Participant 3" width={512}>
+             “I trust recommendations from another person, 100 times over AI.”
+           </PullQuote>
 
         <section className={styles.framework}>
           <div className={`${styles.col} ${styles.block}`}>
@@ -225,7 +208,7 @@ export default function RoadTripJam() {
           </div>
 
           <PullQuote className={styles.col} attribution="—Interview Participant 8">
-            “The memories are great, those specific magical moments. But it’s like... the sprinkles, whereas
+            “Those magical moments are great, but it’s like... the sprinkles, whereas
             the connections are the ice cream.”
           </PullQuote>
 
@@ -327,9 +310,7 @@ export default function RoadTripJam() {
                       I replaced the quiz with an <strong>opt-in flow</strong> where Gemini uses existing travel
                       history to personalize recommendations for the group.
                     </p>
-                    <Callout label="Intentional AI">
-                      Gemini uses existing preferences with consent to reduce setup effort.
-                    </Callout>
+               
                   </div>
                   <span className={styles.plus} aria-hidden="true">
                     +
@@ -436,7 +417,6 @@ export default function RoadTripJam() {
           </div>
         </section>
 
-        <p className={`${styles.col} ${styles.thanks}`}>Thank you for reading!</p>
 
         <NextProject
           className={styles.wide}
@@ -467,15 +447,6 @@ function SectionHead({
     <div className={styles.sectionHead}>
       <p className={`${styles.eyebrow} ${dark ? styles.eyebrowDark : ''}`}>{eyebrow}</p>
       <Heading className={level === 'h2' ? styles.heading : styles.subheading}>{heading}</Heading>
-    </div>
-  )
-}
-
-function Callout({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className={styles.callout}>
-      <p className={styles.calloutLabel}>{label}</p>
-      {typeof children === 'string' ? <p className={styles.copy}>{children}</p> : children}
     </div>
   )
 }
