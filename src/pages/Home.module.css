@@ -15,7 +15,7 @@
    * pond opens with 99 of sand of its own before the waterline, which is where
    * the lily stem's leaf and the frog's bubble rise into.
    */
-  padding: max(40px, calc(120 * var(--s))) 20px max(8px, calc(16 * var(--s)));
+  padding: max(48px, calc(152 * var(--s))) 20px max(8px, calc(16 * var(--s)));
   text-align: center;
 }
 
