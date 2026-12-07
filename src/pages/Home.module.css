@@ -128,11 +128,11 @@
 
 /*
  * The waterline: a slow, uneven swell rather than a ruled edge. The top band
- * of the canvas is masked by a wave drawn across the whole width (a touch of
- * blur keeps it from looking cut out), and everything below it is kept whole.
+ * of the canvas is masked by a wave drawn across the whole width, left crisp
+ * (only anti-aliased), and everything below it is kept whole.
  */
 .pond > canvas {
-  --waterline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'><defs><filter id='b' x='-5%25' y='-50%25' width='110%25' height='200%25'><feGaussianBlur stdDeviation='1.4'/></filter></defs><path filter='url(%23b)' fill='white' d='M-60 24C40 15 120 9 230 13C350 17 420 31 540 30C660 29 720 17 830 15C950 13 1010 27 1130 29C1240 31 1330 18 1500 21V90H-60Z'/></svg>");
+  --waterline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'><path fill='white' d='M-60 24C40 15 120 9 230 13C350 17 420 31 540 30C660 29 720 17 830 15C950 13 1010 27 1130 29C1240 31 1330 18 1500 21V90H-60Z'/></svg>");
   -webkit-mask:
     var(--waterline) 0 0 / 100% var(--wave) no-repeat,
     linear-gradient(#000, #000) 0 var(--wave) / 100% calc(100% - var(--wave)) no-repeat;

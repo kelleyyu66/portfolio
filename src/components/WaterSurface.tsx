@@ -31,11 +31,10 @@ const REST_MS = 160
  */
 const REST_MIN_TRAVEL_PX = 24
 /*
- * Retina doubles every dimension, so a 1440-wide band becomes an 8.3 megapixel
- * buffer redrawn every frame for a picture that is deliberately out of focus.
- * Half a step past 1 is enough to keep the grain from looking chunky.
+ * Render at the screen's own density, up to retina. Anything less is stretched
+ * to fit, and the stretch softens the waterline along the canvas's top edge.
  */
-const MAX_PIXEL_RATIO = 1.5
+const MAX_PIXEL_RATIO = 2
 
 const VERTEX_SHADER = `#version 300 es
 /* one triangle big enough to cover the clip cube: no buffers, no attributes */
