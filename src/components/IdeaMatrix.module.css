@@ -103,11 +103,36 @@
   background: var(--amber-chip);
 }
 
+/*
+ * The chips that open an exploration have to look like they do something: a
+ * heavier orange border than the plain "not pursued" chips (still dashed, so
+ * the legend holds), a soft orange halo, and a lift when the pointer arrives.
+ */
 .chipButton {
   position: relative;
   padding-right: calc(10 * var(--u));
+  border-width: 2px;
   font-family: inherit;
-  cursor: help;
+  box-shadow: 0 2px 8px rgb(246 107 16 / 0.22);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-ripple),
+    box-shadow 160ms var(--ease-ripple);
+}
+
+.chipButton:hover,
+.chipButton:focus-visible,
+.chipButton[aria-expanded='true'] {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgb(246 107 16 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chipButton:hover,
+  .chipButton:focus-visible,
+  .chipButton[aria-expanded='true'] {
+    transform: none;
+  }
 }
 
 .chipArrow {

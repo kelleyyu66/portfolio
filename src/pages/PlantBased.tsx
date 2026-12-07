@@ -12,13 +12,13 @@ import styles from './PlantBased.module.css'
  * sections yet for it to step through.
  */
 export default function PlantBased() {
-  useDocumentTitle('7-Day Plant-Based Challenge — Kelley Yu')
+  useDocumentTitle('Saving 490 kg of emissions by launching a 7-day plant-based challenge — Kelley Yu')
 
   return (
     <article className={base.page}>
       <header className={`${base.wide} ${base.hero}`}>
         <div className={base.heroText}>
-          <h1 className={base.title}>7-Day Plant-Based Challenge</h1>
+          <h1 className={base.title}>Saving 490 kg of emissions by launching a 7-day plant-based challenge</h1>
           <p className={base.subtitle}>
             A weeklong challenge for my cohort to try plant-based eating in order to combat AI’s
             environmental footprint.
@@ -65,7 +65,7 @@ export default function PlantBased() {
       <NextProject
         className={base.wide}
         to="/work/road-trip-jam"
-        title="Making Road Trips Magical with Google Maps"
+        title="Making road trips collaborative with Google Maps"
         image={rtjPoster}
       />
     </article>

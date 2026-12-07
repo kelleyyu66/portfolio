@@ -82,7 +82,7 @@ const FIDELITY = [
 ]
 
 export default function Recoolit() {
-  useDocumentTitle('Crafting a Compelling Narrative with Recoolit — Kelley Yu')
+  useDocumentTitle('Taking a climate startup from survival to growth — Kelley Yu')
 
   useEffect(() => {
     /* like Playbook, this case study reads on plain white rather than the sand
@@ -97,9 +97,7 @@ export default function Recoolit() {
     <article className={base.page}>
       <header id="background" className={`${base.wide} ${base.hero} ${base.anchor}`}>
         <div className={base.heroText}>
-          <h1 className={base.title}>
-            Crafting a compelling narrative around an overlooked climate problem
-          </h1>
+          <h1 className={base.title}>Taking a climate startup from survival to growth</h1>
           <p className={base.subtitle}>
             Recoolit is a climate tech startup that captures and destroys harmful refrigerant waste
             from cooling devices. I helped redesign their website to gain customers and investors.
@@ -696,7 +694,7 @@ export default function Recoolit() {
         <NextProject
           className={base.wide}
           to="/work/road-trip-jam"
-          title="Making Road Trips Magical with Google Maps"
+          title="Making road trips collaborative with Google Maps"
           image={roadTripHero}
         />
       </div>

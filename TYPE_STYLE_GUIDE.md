@@ -23,7 +23,7 @@ Below that they shrink with the viewport, but never below the minimum.
 | — | `--type-display-lg` | Cormorant Garamond Bold Italic | 68 → 44 | 1.15 | −0.01em | The home page hero line |
 | — | `--type-display-md` | Cormorant Garamond Bold Italic | 44 → 32 | 1.2 | −0.01em | "featured projects", footer wordmark |
 | — | `--type-display-sm` | Cormorant Garamond Bold Italic | 60 → 36 | 1.2 | −0.01em | The home and about page hero lines |
-| Header 1 | `--type-headline` | Rethink Sans SemiBold | 60 → 36 | 1.15 | −0.02em | A case study title |
+| Header 1 | `--type-headline` | Rethink Sans SemiBold | 52 → 32 | 1.15 | −0.02em | A case study title |
 | Quote | `--type-quote` | Cormorant Garamond SemiBold Italic | 36 → 26 | 1.1 | — | Pull quotes, sign-offs |
 | Section Header | `--type-section` | Rethink Sans Medium | 28 → 22 | 1.1 | — | Section headings, footer call to action |
 | Subsection Header | `--type-subsection` | Rethink Sans Medium | 20 → 18 | 1.3 | — | Headings inside a section |

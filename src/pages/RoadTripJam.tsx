@@ -30,12 +30,16 @@ const SECTIONS: NavSection[] = [
   { id: 'reflections', label: 'Reflections' },
 ]
 
+
 /*
  * Figma 787:2018. The two quiz attempts that came before the Travel Blend, as a
  * card between the first and second rows of the final designs — the onboarding
  * is what the first row opens with, so the iterations belong next to it rather
  * than in a design-process section of their own.
  */
+/* hidden for now; flip to true to bring the two quiz versions back */
+const SHOW_ONBOARDING_ITERATIONS = false
+
 const ONBOARDING_ITERATIONS = (
   <section className={styles.iterationsCard}>
     <h3 className={styles.eyebrow}>Iterations for onboarding</h3>
@@ -79,7 +83,7 @@ const ONBOARDING_ITERATIONS = (
 // Figma 380:43. One-off page: the shared CaseStudy template still serves the
 // other three projects.
 export default function RoadTripJam() {
-  useDocumentTitle('Making Road Trips Magical with Google Maps — Kelley Yu')
+  useDocumentTitle('Making road trips collaborative with Google Maps — Kelley Yu')
 
   return (
     <article className={styles.page}>
@@ -299,7 +303,7 @@ export default function RoadTripJam() {
           <div className={styles.finalsHead}>
             <SectionHead eyebrow="Final designs" heading="Road Trip Jam: Planning and Discovering Together" />
           </div>
-          <IceCreamStack interlude={ONBOARDING_ITERATIONS} />
+          <IceCreamStack interlude={SHOW_ONBOARDING_ITERATIONS ? ONBOARDING_ITERATIONS : undefined} />
         </section>
 
         <section id="reflections" className={`${styles.col} ${styles.block} ${styles.anchor}`}>
@@ -357,7 +361,7 @@ export default function RoadTripJam() {
         <NextProject
           className={styles.wide}
           to="/work/playbook"
-          title="Meeting Investors Where They Work"
+          title="Designing an AI tool to help investors get deals done faster"
           image={playbookHeroPoster}
         />
       </div>

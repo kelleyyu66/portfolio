@@ -38,7 +38,7 @@ const SECTIONS: NavSection[] = [
 ]
 
 export default function Playbook() {
-  useDocumentTitle('Meeting Investors Where They Already Work — Kelley Yu')
+  useDocumentTitle('Designing an AI tool to help investors get deals done faster — Kelley Yu')
 
   useEffect(() => {
     /* this case study reads on plain white rather than the sand everything
@@ -53,7 +53,7 @@ export default function Playbook() {
     <article className={base.page}>
       <header id="background" className={`${base.wide} ${base.hero} ${base.anchor}`}>
         <div className={base.heroText}>
-          <h1 className={base.title}>Meeting Investors Where They Already Work with Playbook</h1>
+          <h1 className={base.title}>Designing an AI tool to help investors get deals done faster</h1>
           <p className={base.subtitle}>
             Designing an AI tool to help investors get deals done faster.
           </p>
@@ -360,7 +360,7 @@ export default function Playbook() {
         <NextProject
           className={base.wide}
           to="/work/recoolit"
-          title="Designing a Compelling Narrative with Recoolit"
+          title="Taking a climate startup from survival to growth"
           image={recoolitHero}
         />
       </div>
