@@ -302,7 +302,6 @@ export default function Playbook() {
           <div className={base.col}>
             <SectionHead
               eyebrow="Final designs"
-              heading="A web app you can scan, and a plug-in you don’t have to learn"
             />
           </div>
           <figure className={styles.art}>

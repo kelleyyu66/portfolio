@@ -16,14 +16,27 @@ export function SectionHead({
   dark = false,
 }: {
   eyebrow: string
-  heading: string
+  /** optional: without one, the eyebrow stands alone and becomes the heading */
+  heading?: string
   level?: 'h2' | 'h3'
   dark?: boolean
 }) {
   const Heading = level
+  const eyebrowClass = `${styles.eyebrow} ${dark ? styles.eyebrowDark : ''}`
+
+  // the eyebrow on its own still names the section, so it takes the heading's
+  // place in the outline while keeping the eyebrow's look
+  if (!heading) {
+    return (
+      <div className={styles.sectionHead}>
+        <Heading className={eyebrowClass}>{eyebrow}</Heading>
+      </div>
+    )
+  }
+
   return (
     <div className={styles.sectionHead}>
-      <p className={`${styles.eyebrow} ${dark ? styles.eyebrowDark : ''}`}>{eyebrow}</p>
+      <p className={eyebrowClass}>{eyebrow}</p>
       <Heading className={level === 'h2' ? styles.heading : styles.subheading}>{heading}</Heading>
     </div>
   )

@@ -1,15 +1,47 @@
-/* Frog_Group.png and Frog_Blink.png share one 338×325 canvas; only the eyes differ. */
+/*
+ * The frog and its pad, as three separately painted layers placed on the
+ * 338 x 325 canvas of the original Frog_Group painting: the pad, the frog, and
+ * the frog blinking (only the eyes differ). The exports are 4x and cropped to
+ * their own edges, so each is placed by where it sat in the painting. A soft
+ * shadow sits between the pad and the frog.
+ */
 .frog {
   pointer-events: auto;
   aspect-ratio: 338 / 325;
 }
 
+.pad,
+.body,
 .open,
 .closed {
   position: absolute;
+}
+
+/* the frog's whole canvas, as one layer the hop can move */
+.body {
   inset: 0;
+}
+
+/* the frog: 246 x 220 of the canvas, from (40, 0) */
+.open,
+.closed {
+  left: calc(40 / 338 * 100%);
+  top: 0;
+  width: calc(246 / 338 * 100%);
+  height: calc(220 / 325 * 100%);
+}
+
+/* the pad: the full width, 253 tall, from (0, 72) */
+.pad {
+  left: 0;
+  top: calc(72 / 325 * 100%);
   width: 100%;
-  height: 100%;
+  height: calc(253 / 325 * 100%);
+}
+
+.body {
+  /* the frog's feet, where it pushes off and lands */
+  transform-origin: 50% 64%;
 }
 
 /* swap rather than overlay, so the soft shadow never doubles up */
@@ -20,4 +52,66 @@
 
 .blinking .closed {
   visibility: visible;
+}
+
+/*
+ * Where the frog sits: a soft dark oval under its feet at (168, 204), so that
+ * when it leaves the pad there is something to say how high it went. At rest
+ * it is hidden under the frog; in the air it shrinks and pales.
+ */
+.shadow {
+  position: absolute;
+  left: calc(88 / 338 * 100%);
+  top: calc(190 / 325 * 100%);
+  width: calc(160 / 338 * 100%);
+  height: calc(28 / 325 * 100%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(60 90 40 / 0.32), transparent);
+  opacity: 0;
+}
+
+/* the pad dips from its middle, where the frog lands */
+.pad {
+  transform-origin: 50% 55%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog[data-hop] .body   { animation: hop 0.9s linear both; }
+  .frog[data-hop] .pad    { animation: padDip 0.9s linear both; }
+  .frog[data-hop] .shadow { animation: hopShadow 0.9s ease-in-out both; }
+}
+
+/*
+ * Crouch, spring, hang, drop, land. Squash and stretch carry the weight: it
+ * squats before it goes, stretches as it leaves and as it falls, and squashes
+ * when it lands before it settles. Each stretch has its own easing, so it
+ * slows at the top of the arc and speeds into the landing.
+ */
+@keyframes hop {
+  0%   { transform: translateY(0) scale(1, 1); animation-timing-function: ease-in-out; }
+  14%  { transform: translateY(0) scale(1.07, 0.9); animation-timing-function: ease-out; }
+  24%  { transform: translateY(-8%) scale(0.94, 1.09) rotate(-2deg); animation-timing-function: ease-out; }
+  42%  { transform: translateY(-22%) scale(1, 1) rotate(-3deg); animation-timing-function: ease-in; }
+  62%  { transform: translateY(-6%) scale(0.96, 1.06) rotate(-1deg); animation-timing-function: ease-in; }
+  70%  { transform: translateY(0) scale(1.08, 0.9) rotate(0deg); animation-timing-function: ease-out; }
+  82%  { transform: translateY(0) scale(0.98, 1.03); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* the pad sinks a little under the landing and bobs back */
+@keyframes padDip {
+  0%, 66% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  74%     { transform: translateY(1.8%) scale(1.02, 0.97); animation-timing-function: ease-in-out; }
+  86%     { transform: translateY(-0.6%) scale(0.995, 1.01); animation-timing-function: ease-in-out; }
+  100%    { transform: translateY(0) scale(1, 1); }
+}
+
+/* shows as the frog leaves, smallest and palest at the top of the hop */
+@keyframes hopShadow {
+  0%, 16% { opacity: 0; transform: scale(1); }
+  24%     { opacity: 1; transform: scale(0.95); }
+  42%     { opacity: 0.55; transform: scale(0.72); }
+  64%     { opacity: 0.9; transform: scale(0.92); }
+  72%     { opacity: 0; transform: scale(1); }
+  100%    { opacity: 0; transform: scale(1); }
 }

@@ -190,11 +190,27 @@
   aspect-ratio: 526 / 330;
 }
 
-.koi img {
+.koi img,
+.koi .fish,
+.koi .pair {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/*
+ * The koi take the pointer, so they can notice it arriving, but only on their
+ * resting spot. The layers that turn as they swim let it through: sweeping
+ * under a pointer that's holding still, they'd otherwise count as a new hover
+ * and set the lap going again and again.
+ */
+.koi {
+  pointer-events: auto;
+}
+
+.koi > * {
+  pointer-events: none;
 }
 
 .koi .koiLeft  { transform-origin: 26.4% 53.3%; }
@@ -219,6 +235,86 @@
   .lilyStem      { animation: sway 9s ease-in-out -3s infinite; }
   .koi .koiLeft  { animation: bob 9s ease-in-out infinite; }
   .koi .koiRight { animation: bob 11s ease-in-out -4s infinite reverse; }
+}
+
+/*
+ * The koi's lap: the two fish circle each other, clockwise, once.
+ *
+ * Both sit in one full-canvas wrapper (.pair) whose pivot is the midpoint
+ * between their bodies, (262, 142) on the 526 x 330 canvas. Turning the pair a
+ * full turn carries the fish round the same circle, always on opposite sides,
+ * so they move in step and never cross.
+ *
+ * Swimming round that circle, each fish has to face along it, not the way it
+ * was resting. Each one turns onto the tangent (the left fish about 60deg, the
+ * right about 80deg, both anticlockwise, about its own body centre) while the
+ * pair is already moving off, so the turn and the swim are one motion; holds
+ * that heading with a small sway of the body; and turns back to rest as it
+ * glides into place.
+ *
+ * Gentle throughout, with no burst, and only transforms, promoted to their own
+ * layers so the browser composites them without repainting the art.
+ */
+.pair {
+  transform-origin: 49.9% 43.2%;
+}
+
+.pair,
+.koi .koiLeft,
+.koi .koiRight {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.koiRipple {
+  transition: opacity 900ms var(--ease-ripple);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .koi[data-swim] .koiRipple { opacity: 0.3; }
+
+  .koi[data-swim] .pair {
+    /* nearly even pace with soft ends, so the pair is still travelling
+       through both turns instead of pivoting at either end */
+    animation: orbit 4.6s cubic-bezier(0.3, 0.12, 0.7, 0.88) both;
+  }
+
+  .koi[data-swim] .koiLeft {
+    animation: headingLeft 4.6s ease-in-out both;
+  }
+
+  .koi[data-swim] .koiRight {
+    animation: headingRight 4.6s ease-in-out both;
+  }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/*
+ * Turn onto the orbit as the pair sets off, sway softly while swimming, and
+ * turn back to rest over the glide home. The turns are spread across the
+ * opening and closing stretches of the lap, so the fish are always travelling
+ * while they turn rather than pivoting in place.
+ */
+@keyframes headingLeft {
+  0%   { transform: rotate(0deg); }
+  24%  { transform: rotate(-60deg); }
+  42%  { transform: rotate(-56deg); }
+  58%  { transform: rotate(-63deg); }
+  72%  { transform: rotate(-58deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes headingRight {
+  0%   { transform: rotate(0deg); }
+  24%  { transform: rotate(-83deg); }
+  42%  { transform: rotate(-79deg); }
+  58%  { transform: rotate(-86deg); }
+  72%  { transform: rotate(-81deg); }
+  100% { transform: rotate(0deg); }
 }
 
 /* a pad lifting on a slow swell and turning a little as it settles */

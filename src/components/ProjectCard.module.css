@@ -207,20 +207,14 @@
  * rather than as a card: it surfaces when you reach it, and it floats when you
  * point at it.
  *
- * Everything below answers to :focus-within as well as :hover. Tabbing through
- * the grid used to give a keyboard reader nothing at all — the underline was
- * on :hover alone — so the lift fixes that in passing.
+ * Everything below answers to :focus-within as well as :hover, so a keyboard
+ * reader tabbing through the grid sees the same float a pointer does, on top
+ * of the focus ring. The titles are never underlined: the float says it.
  */
 
 .card {
   /* how far the card rises, and how far its hit area grows to follow it */
   --lift: 4px;
-}
-
-.card:hover .title,
-.card:focus-within .title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /*
@@ -253,7 +247,7 @@
  * view rather than simply being there. Inside it the hidden state never
  * exists at all — the way the frog and the koi solve the same problem over in
  * Home.module.css. A reader who asked for less motion still gets the shadow
- * and the underline above, which say the same thing without moving.
+ * above, which says the same thing without moving.
  *
  * The stagger is not here. It is a timer in ProjectCard.tsx, because a
  * transition-delay would also delay the card settling back when the pointer

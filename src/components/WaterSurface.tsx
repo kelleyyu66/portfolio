@@ -12,6 +12,8 @@ import styles from './WaterSurface.module.css'
  */
 
 const MAX_RIPPLES = 12
+/** the event something on the water sends to ask for a ring (the frog's croak) */
+const POND_RING_EVENT = 'pond-ring'
 /** seconds a ring lives before its slot is handed to the next one */
 const RIPPLE_LIFE = 2.6
 /** two rings in the same instant are one ring, not two stacked on each other */
@@ -424,6 +426,17 @@ export default function WaterSurface() {
     parent.addEventListener('pointermove', onMove)
     parent.addEventListener('pointerleave', onLeave)
     parent.addEventListener('pointerdown', onDown)
+
+    /*
+     * Rings asked for by things on the water rather than by the pointer: the
+     * frog sends one from its pad with each croak. The event carries a point
+     * in the window, the same as a pointer would.
+     */
+    const onAsked = (event: Event) => {
+      const { x, y } = (event as CustomEvent<{ x: number; y: number }>).detail
+      ring(x, y, performance.now())
+    }
+    parent.addEventListener(POND_RING_EVENT, onAsked)
     window.addEventListener('scroll', forget, { passive: true })
 
     const onLost = (event: Event) => {
@@ -442,6 +455,7 @@ export default function WaterSurface() {
       parent.removeEventListener('pointermove', onMove)
       parent.removeEventListener('pointerleave', onLeave)
       parent.removeEventListener('pointerdown', onDown)
+      parent.removeEventListener(POND_RING_EVENT, onAsked)
       window.removeEventListener('scroll', forget)
       canvas.removeEventListener('webglcontextlost', onLost)
     }

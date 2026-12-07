@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Frog from '../components/Frog'
@@ -13,6 +13,9 @@ import lilyRight from '../assets/Lily_Right.png'
 import lilyStem from '../assets/Lily_Stem.png'
 import speechBubble from '../assets/speech-bubble.webp'
 import styles from './Home.module.css'
+
+/* The koi's lap round each other, in ms; it matches the CSS. */
+const KOI_SWIM_MS = 4600
 
 /* How long after landing the frog says hello, in ms. */
 const GREETING_DELAY_MS = 2000
@@ -34,6 +37,19 @@ const GREETING = (
 export default function Home() {
   useDocumentTitle('Kelley Yu — Product Designer')
   const [frogHovered, setFrogHovered] = useState(false)
+  /*
+   * The koi's lap, started by the pointer arriving over them. It runs to the
+   * end even if the pointer leaves, and can't restart until both fish are home.
+   */
+  const [swimming, setSwimming] = useState(false)
+  const swimTimer = useRef(0)
+  const startSwim = () => {
+    if (swimming || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setSwimming(true)
+    swimTimer.current = window.setTimeout(() => setSwimming(false), KOI_SWIM_MS)
+  }
+  useEffect(() => () => clearTimeout(swimTimer.current), [])
+
   // the frog speaks up on its own a moment after landing, and stays talking
   const [greeted, setGreeted] = useState(false)
   useEffect(() => {
@@ -108,10 +124,22 @@ export default function Home() {
         <div className={styles.stage}>
           <Frog className={`${styles.decor} ${styles.frog}`} onHoverChange={setFrogHovered} />
           <img className={`${styles.decor} ${styles.lilyLeft}`} src={lilyLeft} alt="" />
-          <div className={`${styles.decor} ${styles.koi}`}>
-            <img src={koiRipple} alt="" />
-            <img className={styles.koiLeft} src={koiLeft} alt="" />
-            <img className={styles.koiRight} src={koiRight} alt="" />
+          {/* the koi notice the pointer and circle each other once */}
+          <div
+            className={`${styles.decor} ${styles.koi}`}
+            data-swim={swimming || undefined}
+            onPointerEnter={startSwim}
+          >
+            <img className={styles.koiRipple} src={koiRipple} alt="" />
+            {/* both fish ride one orbit, so they circle each other in step */}
+            <div className={styles.pair}>
+              <div className={styles.fish}>
+                <img className={styles.koiLeft} src={koiLeft} alt="" />
+              </div>
+              <div className={styles.fish}>
+                <img className={styles.koiRight} src={koiRight} alt="" />
+              </div>
+            </div>
           </div>
           <img className={`${styles.decor} ${styles.lilyRight}`} src={lilyRight} alt="" />
           <img className={`${styles.decor} ${styles.lilyStem}`} src={lilyStem} alt="" />
