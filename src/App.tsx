@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import HomeSplit from './pages/HomeSplit'
 import Placeholder from './pages/Placeholder'
 import CaseStudy from './pages/CaseStudy'
 import RoadTripJam from './pages/RoadTripJam'
@@ -14,6 +15,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="mockup/split-hero" element={<HomeSplit />} />
         <Route path="work" element={<Placeholder title="work" />} />
         {/* written pages; the rest still use the template */}
         <Route path="work/road-trip-jam" element={<RoadTripJam />} />

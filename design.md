@@ -235,18 +235,18 @@ High-contrast, small optical size, genuinely elegant at scale. Confirmed by
 `Portfolio-Soundarya` ("Brand & Visual Designer," "Feel free to say hello") and `websiteinspo`'s
 serif "re" lockup. Free via Google Fonts.
 
-**Text — Instrument Sans**
-Free via Google Fonts, weights 400/500/600. Clean and slightly condensed, which keeps long project
-titles to two lines in the card grid, and quiet enough next to Cormorant's high-contrast serif that
-the two never compete. It carries everything that isn't a headline: body, the hero line, nav, card
-titles and labels.
+**Text — Rethink Sans**
+Free via Google Fonts, weights 400/500/600. It carries everything Cormorant doesn't: body, nav, card
+titles, labels, and — set SemiBold at the Header 1 size — each case study's title.
 
-*Instrument Sans replaced Figtree (2026-10), which had replaced Faro (Atipo, commercially licensed) — see §11.1.*
+*Rethink Sans replaced Rethink Sans (2026-12), which had replaced Figtree (2026-10), which had
+replaced Faro (Atipo, commercially licensed) — see §11.1. The case study titles moved from Cormorant
+to Rethink Sans at the same time.*
 
 ### 3.2 Rules
 
 See [Rules in the guide](TYPE_STYLE_GUIDE.md#rules). In short: at most four sizes per screen,
-Cormorant always bold italic and at least 32px, Instrument Sans for everything else, and weight or
+Cormorant always bold italic and at least 32px, Rethink Sans for everything else, and weight or
 color before a new size.
 
 ### 3.3 Scale
@@ -269,7 +269,7 @@ those tokens. Read them as:
 
 - **Type as image** (`moodboard10`, `websiteinspo`) — one word at 8–11vw, overlapping an illustration or image, slightly cropped by the viewport edge. Reserve for the hero and maybe one other place.
 - **Horizontal word marquee** (`websiteinspo`: *refill · rethink · reduce · recover*) — a slow scrolling band of your keywords in `--ember` at display size. Ties directly to §1.3. Pause on hover; respect `prefers-reduced-motion`.
-- **Serif/sans mid-sentence swap** (`Portfolio-Belle`: "Let's make some *magic* happen") — set one word in Cormorant Italic inside an Instrument Sans line. Once per page, maximum.
+- **Serif/sans mid-sentence swap** (`Portfolio-Belle`: "Let's make some *magic* happen") — set one word in Cormorant Italic inside an Rethink Sans line. Once per page, maximum.
 - **Floating pill tags** (`Portfolio-Belle`, `websiteinspo`) — small `--t-label` capsules scattered around a heading (Research · Branding · Systems). Gives the hero texture without more prose.
 
 ---
@@ -475,7 +475,7 @@ Keeps the "one continuous place" feeling from §1.1.
 
 | Component | Spec |
 |---|---|
-| **Nav** | Top-center or top-left, Body style (Instrument Sans). Transparent over hero, gains `--sand` ground with hairline bottom rule after 80px of scroll. Current page marked with an `--ember` dot, not an underline. |
+| **Nav** | Top-center or top-left, Body style (Rethink Sans). Transparent over hero, gains `--sand` ground with hairline bottom rule after 80px of scroll. Current page marked with an `--ember` dot, not an underline. |
 | **Button — primary** | `--forest` fill, `--sand` label, `999px` radius, `14px 28px`. Hover: `--ember` wipe up. |
 | **Button — secondary** | Transparent, `1px --clay` border, `--ink` label. Hover: `--lichen` fill. |
 | **Tag / chip** | `--t-label`, `--lichen` fill or `1px --clay` border, `999px`, `6px 14px`. |
@@ -542,7 +542,7 @@ What each file contributed, for when you need to go back to the source.
 
 Five things to settle before building:
 
-1. **Text face — settled: Instrument Sans** (for all non-headline text; see `TYPE_STYLE_GUIDE.md`). Free, no licensing step, and condensed enough to keep long project titles tidy in the card grid. Figtree and Faro (Atipo, paid) were the earlier picks. The swap is one token if you revisit it.
+1. **Text face — settled: Rethink Sans** (for all non-headline text; see `TYPE_STYLE_GUIDE.md`). Free, no licensing step, and condensed enough to keep long project titles tidy in the card grid. Figtree and Faro (Atipo, paid) were the earlier picks. The swap is one token if you revisit it.
 2. **How far to push the pond — settled: full commitment on the home page, light touch inside case studies.** The Google Maps case study keeps the sand ground throughout and brings the pond back once, as a full-bleed band of `--water-top` behind the design deep dives, closed top and bottom with the same wave the "swim to the next project" section uses, with the frog resting on a lily pad in the corner. The work leads; the pond frames it.
 3. **Dark mode.** The palette is deeply light-native. Either skip it (defensible — many illustration-led portfolios do) or build a `--forest`-grounded variant, which is a real design project, not a token swap. Recommendation: skip for v1.
 4. **Illustration scope.** You have pond assets. Do case studies get custom illustration too, or only real work screens? Custom illustration throughout is the strongest version and the most work.

@@ -9,7 +9,7 @@ before you add a style.
 | Role | Typeface | Weights | Why |
 |---|---|---|---|
 | **Display** | Cormorant Garamond *Italic* | 600, 700 | The voice. Calligraphic and high-contrast, the opposite of the body face, so the two never compete. |
-| **Text** | Instrument Sans | 400, 500, 600 | Everything that isn't a headline: body, tagline, nav, card titles, labels, data. Clean and slightly condensed, so long card titles fit on two lines. |
+| **Text** | Rethink Sans | 400, 500, 600 | Everything else: case study titles, body, tagline, nav, card titles, labels, data. |
 
 Both are free on Google Fonts and load in one request (`index.html`).
 
@@ -22,17 +22,18 @@ Below that they shrink with the viewport, but never below the minimum.
 |---|---|---|---|---|---|---|
 | — | `--type-display-lg` | Cormorant Garamond Bold Italic | 68 → 44 | 1.15 | −0.01em | The home page hero line |
 | — | `--type-display-md` | Cormorant Garamond Bold Italic | 44 → 32 | 1.2 | −0.01em | "featured projects", footer wordmark |
-| Header 1 | `--type-display-sm` | Cormorant Garamond Bold Italic | 60 → 36 | 1.2 | −0.01em | A case study title |
+| — | `--type-display-sm` | Cormorant Garamond Bold Italic | 60 → 36 | 1.2 | −0.01em | The home and about page hero lines |
+| Header 1 | `--type-headline` | Rethink Sans SemiBold | 60 → 36 | 1.15 | −0.02em | A case study title |
 | Quote | `--type-quote` | Cormorant Garamond SemiBold Italic | 36 → 26 | 1.1 | — | Pull quotes, sign-offs |
-| Section Header | `--type-section` | Instrument Sans Medium | 28 → 22 | 1.1 | — | Section headings, footer call to action |
-| Subsection Header | `--type-subsection` | Instrument Sans Medium | 20 → 18 | 1.3 | — | Headings inside a section |
-| Body 1 Semibold | `--type-title` | Instrument Sans SemiBold | 20 → 18 | 1.348 | — | Project card titles |
-| Graph Headers | `--type-graph` | Instrument Sans Medium | 18 → 16 | 1.348 | 0.02em | Chart titles and axis labels, panel labels |
-| Body 2 | `--type-body` | Instrument Sans | 18 → 16 | 1.348 | — | Running text, nav, links, chips, email |
-| Body 3 | `--type-label` | Instrument Sans | 16 → 14 | 1.3 | — | Captions, tags, meta, status lines |
-| Section Label | `--type-eyebrow` | Instrument Sans SemiBold | 16 → 14 | 1.348 | 0.02em | Section eyebrows, set uppercase |
-| Section Label 2 | `--type-eyebrow-sm` | Instrument Sans SemiBold | 14 → 13 | 1.348 | 0.02em | Callout labels, set uppercase |
-| — | `--type-micro` | Instrument Sans | 14 → 13 | 1.348 | — | Legends, popover copy |
+| Section Header | `--type-section` | Rethink Sans Medium | 28 → 22 | 1.1 | — | Section headings, footer call to action |
+| Subsection Header | `--type-subsection` | Rethink Sans Medium | 20 → 18 | 1.3 | — | Headings inside a section |
+| Body 1 Semibold | `--type-title` | Rethink Sans SemiBold | 20 → 18 | 1.348 | — | Project card titles |
+| Graph Headers | `--type-graph` | Rethink Sans Medium | 18 → 16 | 1.348 | 0.02em | Chart titles and axis labels, panel labels |
+| Body 2 | `--type-body` | Rethink Sans | 18 → 16 | 1.348 | — | Running text, nav, links, chips, email |
+| Body 3 | `--type-label` | Rethink Sans | 16 → 14 | 1.3 | — | Captions, tags, meta, status lines |
+| Section Label | `--type-eyebrow` | Rethink Sans SemiBold | 16 → 14 | 1.348 | 0.02em | Section eyebrows, set uppercase |
+| Section Label 2 | `--type-eyebrow-sm` | Rethink Sans SemiBold | 14 → 13 | 1.348 | 0.02em | Callout labels, set uppercase |
+| — | `--type-micro` | Rethink Sans | 14 → 13 | 1.348 | — | Legends, popover copy |
 
 **Prose leading is page-scoped.** Figma's Body 2 and Body 3 resolve to 1.6 and 1.5625 in the case
 study frame, and to the tighter 1.348 and 1.3 on the home page. Rather than carry two tokens, a case
@@ -56,9 +57,9 @@ themselves — deliberately tighter blocks set against looser prose.
    page (title, quote, section, subsection, prose, caption, label), never to the same block.
 2. **Cormorant is always italic, bold or semibold, and at least 26px.** Below that its thin strokes
    fall apart. Never use it for body, buttons, nav or captions.
-3. **Instrument Sans carries everything that isn't a headline.** No third typeface, not even for
+3. **Rethink Sans carries everything else, case study titles included.** No third typeface, not even for
    labels, data or accents. (The Figma file still has Figtree on the Idea Prioritization Matrix and
-   its popovers, and Google Sans Flex on the project card chip — both substitute to Instrument Sans
+   its popovers, and Google Sans Flex on the project card chip — both substitute to Rethink Sans
    in code.)
 4. **Make hierarchy with weight or color before size.** The footer's "impact" is a color change, not
    a bigger size; eyebrows are weight and tracking, not size.

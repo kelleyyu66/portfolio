@@ -35,7 +35,7 @@ export default function Home() {
     <>
       <section className={styles.hero}>
         <div className={styles.intro}>
-          <h1 className={styles.title}>hi! I’m kelley. </h1>
+          <h1 className={styles.title}>Hi! I’m Kelley. </h1>
           <p className={styles.tagline}>
             {/* the space survives when the break is dropped on a narrow screen */}
             A product designer with a pond full of ideas{' '}

@@ -131,13 +131,12 @@ export const featuredProjects: Project[] = [
     company: 'Google Maps',
     logo: googleMaps,
     tags,
-    title: 'Making Road Trips Magical with Google Maps',
-    cardTitle: 'Road Trip Jam',
+    title: 'Making road trips collaborative with Google Maps',
+    cardTitle: 'Making road trips collaborative with Google Maps',
     // the card runs the case study's own hero rather than a still of it,
     // cropped a little off each side to sit closer to square
     cardMedia: 'travel-blend',
     imageAspect: '3 / 2',
-    description: 'Helping friend groups collaborate on the road with Gemini.',
     cardTags: ['Designing with AI', 'Mobile', 'Consumer experience'],
     ...placeholderStudy,
   },
@@ -147,8 +146,8 @@ export const featuredProjects: Project[] = [
     companyName: 'Playbook M&A',
     logo: playbookMark,
     tags: ['Product Design', 'UX Research', 'AI', 'Early-stage startup'],
-    title: 'Meeting Investors Where They Work',
-    cardTitle: 'Meeting Investors Where They Work',
+    title: 'Designing an AI tool to help investors get deals done faster',
+    cardTitle: 'Designing an AI tool to help investors get deals done faster',
     // the card loops the hero animation while it is on screen, trimmed a
     // little off the top and bottom of the recording's own proportions
     cardMedia: 'playbook',
@@ -156,7 +155,6 @@ export const featuredProjects: Project[] = [
     // in on the platform, but not past the edges of the monitor it sits in;
     // the pedestal below it falls outside the frame
     cardCrop: { zoom: 1.68, focus: '50% 17%' },
-    description: 'Designing an AI tool to help investors get deals done faster.',
     cardTags: ['Dashboard design', 'Shipped', 'B2B'],
     ...placeholderStudy,
   },
@@ -166,14 +164,12 @@ export const featuredProjects: Project[] = [
     logo: recoolitMark,
     tags: ['Web Design', 'UX Writing', 'Branding', 'Climate Tech'],
     title: 'Taking a climate startup from survival to growth',
-    cardTitle: 'Recoolit Redesign',
+    cardTitle: 'Taking a climate startup from survival to growth',
     image: recoolitHero,
     imageAspect: '3 / 2',
     // in on the spread, and over to the right where the explainer pages are
     cardCrop: { zoom: 1.22, focus: '73% 50%' },
-    description:
-      'Designing a compelling narrative around an overlooked climate problem.',
-    cardTags: ['Content strategy', 'Brand Identity', 'Shipped'],
+    cardTags: ['Content strategy', 'Brand Identity', 'High Impact'],
     ...placeholderStudy,
   },
   {
@@ -181,14 +177,12 @@ export const featuredProjects: Project[] = [
     // no client behind this one: it was run for the author's own cohort
     company: 'Personal project',
     tags: ['AI Prototyping', 'Gamification', 'Behavioral Design'],
-    title: '7-Day Plant-Based Challenge',
-    cardTitle: '7-Day Plant-Based Challenge',
+    title: 'Saving 490 kg of emissions by launching a 7-day plant-based challenge',
+    cardTitle: 'Saving 490 kg of emissions by launching a 7-day plant-based challenge',
     // the prototype runs inside a phone stood on the green wash
     cardMedia: 'plant-based',
     imageAspect: '3 / 2',
-    description:
-      "A weeklong challenge for my cohort to try plant-based eating in order to combat AI's environmental footprint.",
-    cardTags: ['AI prototyping', 'Gamification', 'Behavioral Design', 'Shipped'],
+    cardTags: ['AI prototyping', 'Gamification', 'Behavioral Design'],
     ...placeholderStudy,
   },
 ]

@@ -1,0 +1,234 @@
+/*
+ * MOCKUP — split hero. Type, art sizes and motion are Home's; only the layout
+ * and the shape of the water change. N * var(--s) values are pixels at 1440.
+ */
+
+/* ---------- hero: text left, pond right ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 820fr);
+  align-items: center;
+  gap: calc(20 * var(--s));
+  width: min(100% - 40px, calc(1340 * var(--s)));
+  margin: 0 auto;
+  padding: max(32px, calc(72 * var(--s))) 0 max(24px, calc(48 * var(--s)));
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(12px, calc(20 * var(--s)));
+  text-align: left;
+  /* the pond's art reaches left of its box; keep the text above it */
+  position: relative;
+  z-index: 4;
+}
+
+.title {
+  font: var(--type-display-sm);
+  letter-spacing: var(--tracking-display);
+  color: var(--heading);
+}
+
+.tagline {
+  font: var(--type-body);
+  line-height: 1.5;
+  color: var(--body-dark);
+}
+
+@media (max-width: 559px) {
+  .taglineBreak {
+    display: none;
+  }
+}
+
+/* ---------- the pond: an organic pool with diffused edges ---------- */
+/*
+ * The pond is an 820 × 500 frame. The water is masked to a blob that has been
+ * roughened (turbulence) and then blurred, so its edge bleeds into the sand
+ * like a wash of watercolour instead of ending on a line. Only the water is
+ * masked — the stem's leaf, the frog and its bubble stand above the shoreline.
+ */
+.pond {
+  --d: var(--s);
+  --water-start: 0px;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 820 / 500;
+}
+
+.pond::before,
+.pond > canvas {
+  -webkit-mask: var(--pond-shape) center / 100% 100% no-repeat;
+  mask: var(--pond-shape) center / 100% 100% no-repeat;
+}
+
+.pond {
+  --pond-shape: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 500' preserveAspectRatio='none'><defs><filter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'><feTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='3' seed='7'/><feDisplacementMap in='SourceGraphic' scale='46' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='17'/></filter></defs><g filter='url(%23f)'><path transform='translate(49 30) scale(0.88)' fill='white' d='M58 318C38 250 104 196 214 186C318 176 352 124 462 96C590 64 736 74 786 176C830 268 792 392 680 432C572 470 482 420 398 432C298 446 196 462 124 428C80 406 66 360 58 318Z'/></g></svg>");
+}
+
+/* the still water for when there is no WebGL, in the same shape */
+.pond::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(var(--water-light), var(--water-top) 42%, var(--water-deep) 80%);
+}
+
+/* the pond's own 820 × 500 coordinate space for the decorations */
+.stage,
+.speech {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage {
+  z-index: 2;
+}
+
+.decor {
+  position: absolute;
+  height: auto;
+}
+
+/* placed as percentages of the frame so the arrangement scales with it */
+.frog      { left: calc(96 / 820 * 100%);  top: calc(168 / 500 * 100%); width: calc(169 / 820 * 100%); }
+.lilyLeft  { left: calc(268 / 820 * 100%); top: calc(214 / 500 * 100%); width: calc(124 / 820 * 100%); }
+.koi       { left: calc(330 / 820 * 100%); top: calc(150 / 500 * 100%); width: calc(263 / 820 * 100%); }
+.lilyRight { left: calc(548 / 820 * 100%); top: calc(300 / 500 * 100%); width: calc(133 / 820 * 100%); }
+.lilyStem  { left: calc(610 / 820 * 100%); top: calc(-4 / 500 * 100%); width: calc(196 / 820 * 100%); }
+
+.koi {
+  aspect-ratio: 526 / 330;
+}
+
+.koi img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.koi .koiLeft  { transform-origin: 26.4% 53.3%; }
+.koi .koiRight { transform-origin: 73.4% 33%; }
+
+.lilyStem { transform-origin: 47% 68%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog          { animation: drift 13s ease-in-out -4s infinite; }
+  .lilyLeft      { animation: float 10s ease-in-out -2s infinite; }
+  .lilyRight     { animation: float 12s ease-in-out -7s infinite reverse; }
+  .lilyStem      { animation: sway 9s ease-in-out -3s infinite; }
+  .koi .koiLeft  { animation: bob 9s ease-in-out infinite; }
+  .koi .koiRight { animation: bob 11s ease-in-out -4s infinite reverse; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%      { transform: translate(2px, -3px) rotate(1.2deg); }
+  55%      { transform: translate(-1px, -1px) rotate(-0.6deg); }
+  80%      { transform: translate(-2px, 1.5px) rotate(-1.4deg); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  35%      { transform: rotate(1.6deg); }
+  70%      { transform: rotate(-1.2deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(0.6%, -0.4%) rotate(1.5deg); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30%      { transform: translate(3px, -2px) rotate(1deg); }
+  65%      { transform: translate(-2px, 1.5px) rotate(-0.8deg); }
+}
+
+/* ---------- the frog's aside ---------- */
+.speech {
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-ripple);
+}
+
+.speech[data-show] {
+  opacity: 1;
+}
+
+/* tail tip on the frog's head, as on Home: (174, 86) there → (227, 175) here */
+.bubble {
+  position: absolute;
+  left: calc(227 / 820 * 100%);
+  top: calc(175 / 500 * 100%);
+  width: max(170px, calc(174 * var(--d)));
+  aspect-ratio: 324 / 188;
+  transform: translate(-10%, -99%);
+}
+
+.bubbleArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lines {
+  position: absolute;
+  inset: 8% 7% 26%;
+  display: grid;
+  place-items: center;
+  font: var(--type-micro);
+  color: var(--ink);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---------- the work ---------- */
+.projects {
+  width: min(100% - 40px, calc(1340 * var(--s)));
+  margin: 0 auto;
+  padding: max(20px, calc(32 * var(--s))) 0 max(56px, calc(104 * var(--s)));
+  scroll-margin-top: max(24px, calc(48 * var(--s)));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(29 * var(--s));
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: max(40px, calc(52 * var(--s)));
+}
+
+/* narrower screens: the text above, the pond beneath it at full width */
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .column {
+    display: contents;
+  }
+}
+
+@media (max-width: 767px) {
+  .speech {
+    display: none;
+  }
+}

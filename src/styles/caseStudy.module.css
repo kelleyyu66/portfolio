@@ -200,8 +200,11 @@
 }
 
 .title {
-  font: var(--type-display-sm);
-  letter-spacing: var(--tracking-display);
+  font: var(--type-headline);
+  letter-spacing: var(--tracking-headline);
+  /* the sans runs wider than the serif did, so a long title is evened out
+     over its lines rather than leaving one word on the last */
+  text-wrap: balance;
   color: var(--charcoal);
 }
 

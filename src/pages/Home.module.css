@@ -9,7 +9,13 @@
   flex-direction: column;
   align-items: center;
   gap: max(16px, calc(24 * var(--s)));
-  padding: max(56px, calc(224 * var(--s))) 20px max(64px, calc(131 * var(--s)));
+  /*
+   * Tighter than the Figma's 224 / 131, so the water is in sight on landing
+   * rather than below a screen of sand. The bottom can afford to be small: the
+   * pond opens with 99 of sand of its own before the waterline, which is where
+   * the lily stem's leaf and the frog's bubble rise into.
+   */
+  padding: max(48px, calc(160 * var(--s))) 20px max(24px, calc(40 * var(--s)));
   text-align: center;
 }
 
@@ -137,11 +143,39 @@
 .koi .koiLeft  { transform-origin: 26.4% 53.3%; }
 .koi .koiRight { transform-origin: 73.4% 33%; }
 
-/* only the frog's pad and the koi move, and only barely */
+/*
+ * The stem's leaf stands up out of the water, so it sways from where the stem
+ * meets the surface rather than floating: its pivot is that point in the
+ * artwork, 47% across and 68% down, where its shadow sits on the water.
+ */
+.lilyStem { transform-origin: 47% 68%; }
+
+/*
+ * Everything on the water moves, and only barely. Each pad has its own period
+ * and a head start, so no two ever rise or tilt together — in step, they read
+ * as one animation rather than as things floating.
+ */
 @media (prefers-reduced-motion: no-preference) {
   .frog          { animation: drift 13s ease-in-out -4s infinite; }
+  .lilyLeft      { animation: float 10s ease-in-out -2s infinite; }
+  .lilyRight     { animation: float 12s ease-in-out -7s infinite reverse; }
+  .lilyStem      { animation: sway 9s ease-in-out -3s infinite; }
   .koi .koiLeft  { animation: bob 9s ease-in-out infinite; }
   .koi .koiRight { animation: bob 11s ease-in-out -4s infinite reverse; }
+}
+
+/* a pad lifting on a slow swell and turning a little as it settles */
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%      { transform: translate(2px, -3px) rotate(1.2deg); }
+  55%      { transform: translate(-1px, -1px) rotate(-0.6deg); }
+  80%      { transform: translate(-2px, 1.5px) rotate(-1.4deg); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  35%      { transform: rotate(1.6deg); }
+  70%      { transform: rotate(-1.2deg); }
 }
 
 @keyframes bob {

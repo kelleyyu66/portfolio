@@ -5,7 +5,7 @@ import styles from './WaterSurface.module.css'
  * The pond's surface: light moving under water, drawn by a fragment shader.
  *
  * It fills whatever it is placed in and takes the pointer from that same parent,
- * so a reader moving across the pond leaves a ring spreading behind them. The
+ * so a mouse that comes to rest on the pond leaves a ring spreading from it. The
  * water is decoration — it carries no text and nothing depends on seeing it —
  * so when there is no WebGL to draw it with, the canvas takes itself off the
  * page and the parent's own gradient shows through instead.
@@ -14,8 +14,20 @@ import styles from './WaterSurface.module.css'
 const MAX_RIPPLES = 12
 /** seconds a ring lives before its slot is handed to the next one */
 const RIPPLE_LIFE = 2.6
-/** two clicks in the same instant are one ring, not two stacked on each other */
+/** two rings in the same instant are one ring, not two stacked on each other */
 const RIPPLE_MIN_GAP_MS = 90
+/*
+ * How long the mouse has to hold still before it counts as having stopped.
+ * Shorter, and the pauses inside one sweep of the hand each leave a ring; much
+ * longer, and the ring arrives so late it no longer reads as the pointer's.
+ */
+const REST_MS = 160
+/*
+ * How far the mouse has to travel before its next stop rings again. A hand
+ * resting on the mouse still drifts a pixel or two, and each of those would
+ * otherwise drop a ring on top of the last one.
+ */
+const REST_MIN_TRAVEL_PX = 24
 /*
  * Retina doubles every dimension, so a 1440-wide band becomes an 8.3 megapixel
  * buffer redrawn every frame for a picture that is deliberately out of focus.
@@ -354,23 +366,18 @@ export default function WaterSurface() {
       box = null
     }
 
-    /*
-     * A ring on the press, and only on the press. Following the pointer meant
-     * the water was never still, which is the opposite of what this band is
-     * for; a click is a thing the reader chose to do, and it gets one ring.
-     */
     let lastAt = 0
-    const onDown = (event: PointerEvent) => {
-      if (!event.isPrimary) return
-      if (event.timeStamp - lastAt < RIPPLE_MIN_GAP_MS) return
+    /** drop a ring at a point in the window, if that point is on the water */
+    const ring = (clientX: number, clientY: number, timeStamp: number) => {
+      if (timeStamp - lastAt < RIPPLE_MIN_GAP_MS) return false
 
       const r = rect()
-      const x = (event.clientX - r.left) / r.width
-      const y = (event.clientY - r.top) / r.height
+      const x = (clientX - r.left) / r.width
+      const y = (clientY - r.top) / r.height
       // above the waterline the canvas has not started yet: nothing to disturb
-      if (x < 0 || x > 1 || y < 0 || y > 1) return
+      if (x < 0 || x > 1 || y < 0 || y > 1) return false
 
-      lastAt = event.timeStamp
+      lastAt = timeStamp
 
       const slot = nextSlot * 4
       ripples[slot] = x
@@ -380,8 +387,42 @@ export default function WaterSurface() {
       nextSlot = (nextSlot + 1) % MAX_RIPPLES
       rippleCount = Math.min(rippleCount + 1, MAX_RIPPLES)
       wake()
+      return true
     }
 
+    /*
+     * A ring where the mouse comes to rest, the way a pond answers something
+     * settling on it. Not one along the way: following the pointer meant the
+     * water was never still, which is the opposite of what this band is for.
+     * The ring waits for the hand to stop, and then there is one.
+     */
+    let restTimer = 0
+    let restAt: { x: number; y: number } | null = null
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !event.isPrimary) return
+      clearTimeout(restTimer)
+      const { clientX, clientY } = event
+      if (restAt && Math.hypot(clientX - restAt.x, clientY - restAt.y) < REST_MIN_TRAVEL_PX) return
+      restTimer = window.setTimeout(() => {
+        if (ring(clientX, clientY, performance.now())) restAt = { x: clientX, y: clientY }
+      }, REST_MS)
+    }
+    const onLeave = () => {
+      clearTimeout(restTimer)
+      restAt = null
+    }
+
+    /*
+     * A touch screen has no resting pointer to wait for — a finger is only
+     * there when it presses — so a tap still leaves its ring.
+     */
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' || !event.isPrimary) return
+      ring(event.clientX, event.clientY, event.timeStamp)
+    }
+
+    parent.addEventListener('pointermove', onMove)
+    parent.addEventListener('pointerleave', onLeave)
     parent.addEventListener('pointerdown', onDown)
     window.addEventListener('scroll', forget, { passive: true })
 
@@ -397,6 +438,9 @@ export default function WaterSurface() {
       onScreenWatcher.disconnect()
       sized.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
+      clearTimeout(restTimer)
+      parent.removeEventListener('pointermove', onMove)
+      parent.removeEventListener('pointerleave', onLeave)
       parent.removeEventListener('pointerdown', onDown)
       window.removeEventListener('scroll', forget)
       canvas.removeEventListener('webglcontextlost', onLost)

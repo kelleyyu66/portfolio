@@ -85,7 +85,7 @@ export default function RoadTripJam() {
     <article className={styles.page}>
       <header id="background" className={`${styles.wide} ${styles.hero} ${styles.anchor}`}>
         <div className={styles.heroText}>
-          <h1 className={styles.title}>Making Road Trips Magical with Google Maps</h1>
+          <h1 className={styles.title}>Making road trips collaborative with Google Maps</h1>
           <p className={styles.subtitle}>
             Working with Google Maps to integrate Gemini into the platform for a collaborative road trip experience.
           </p>
