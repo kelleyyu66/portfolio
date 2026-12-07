@@ -137,11 +137,11 @@ void main() {
   /*
    * Swells, not clouds. The domain is tilted a little off horizontal and then
    * squashed hard across that tilt — slow variation ALONG each crest, quick
-   * variation ACROSS them — so the noise comes out as long diagonal bands
+   * variation ACROSS them — so the noise comes out as long, nearly level bands
    * rather than round blobs. Round blobs plus heavy warping is what read as
    * refraction; this is the same noise shaped like water seen at a low angle.
    */
-  const float TILT = -0.26;                        // the swells run up to the right
+  const float TILT = -0.07;                        // the swells run almost level, rising only slightly
   mat2 lie = mat2(cos(TILT), -sin(TILT), sin(TILT), cos(TILT));
   vec2 w = lie * q;
   vec2 s = vec2(w.x * 0.55, w.y * 2.7);

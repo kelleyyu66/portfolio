@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Frog from '../components/Frog'
 import WaterSurface from '../components/WaterSurface'
@@ -35,12 +36,41 @@ export default function Home() {
     <>
       <section className={styles.hero}>
         <div className={styles.intro}>
-          <h1 className={styles.title}>Hi! I’m Kelley. </h1>
+          <h1 className={styles.title}>hi! I’m kelley. </h1>
           <p className={styles.tagline}>
             {/* the space survives when the break is dropped on a narrow screen */}
-            A product designer with a pond full of ideas{' '}
-            <br className={styles.taglineBreak} />
-            and the curiosity to dive deep.
+            A product designer with a pond full of ideas and the curiosity to dive deep.
+          </p>
+          <p className={styles.bio}>
+            A recent graduate from{' '}
+            <a
+              className={styles.link}
+              href="https://grad.uw.edu/programs/interdisciplinary-programs/human-computer-interaction-design/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              UW’s Master of Human Computer Interaction + Design
+            </a>
+            .{' '}
+            <br className={styles.bioBreak} />
+            Previously at{' '}
+            <Link className={styles.link} to="/work/playbook">
+              Playbook M&amp;A
+            </Link>
+            ,{' '}
+            <Link className={styles.link} to="/work/recoolit">
+              Recoolit
+            </Link>
+            , and{' '}
+            <a
+              className={styles.link}
+              href="https://www.aboutamazon.com/about-us"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Amazon
+            </a>
+            .
           </p>
         </div>
       </section>

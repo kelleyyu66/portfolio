@@ -201,7 +201,7 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0 }: 
             {project.cardTitle}
           </Link>
         </h3>
-        <p className={styles.description}>{project.description}</p>
+        {project.description && <p className={styles.description}>{project.description}</p>}
         {project.cardTags && (
           <ul className={styles.tags}>
             {project.cardTags.map((tag) => (

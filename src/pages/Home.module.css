@@ -10,12 +10,12 @@
   align-items: center;
   gap: max(16px, calc(24 * var(--s)));
   /*
-   * Tighter than the Figma's 224 / 131, so the water is in sight on landing
-   * rather than below a screen of sand. The bottom can afford to be small: the
+   * Much tighter than the Figma's 224 / 131, so the name, the bio and the
+   * water are all in sight on landing rather than below a screen of sand. The bottom can afford to be small: the
    * pond opens with 99 of sand of its own before the waterline, which is where
    * the lily stem's leaf and the frog's bubble rise into.
    */
-  padding: max(48px, calc(160 * var(--s))) 20px max(24px, calc(40 * var(--s)));
+  padding: max(40px, calc(120 * var(--s))) 20px max(8px, calc(16 * var(--s)));
   text-align: center;
 }
 
@@ -31,6 +31,8 @@
 .title {
   font: var(--type-display-sm);
   letter-spacing: var(--tracking-display);
+  /* a little more air under the name than between the lines below it */
+  margin-bottom: max(4px, calc(8 * var(--s)));
   color: var(--heading);
 }
 
@@ -46,20 +48,54 @@
 }
 
 /*
+ * The longer story under the tagline, in the softer body grey on a narrower
+ * measure than the hero so it reads as a paragraph.
+ */
+.bio {
+  max-width: calc(720 * var(--s) + 120px);
+  /* a step under the tagline in size and tone, so it reads as the aside it is */
+  font: var(--type-label);
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/*
+ * Links in the bio are the names themselves, in orange. --ember-deep rather
+ * than --ember: it is the one orange that holds up as small text on sand. The
+ * underline comes back on hover and focus, so a link still answers the pointer.
+ */
+.link {
+  color: var(--ember-deep);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/*
  * The intro runs on a 979px measure that shrinks with the viewport, and the
  * first half of the tagline needs 315px of it. Below about 560px there isn't
  * that much, and keeping the break would only buy a wrapped line and a stub;
  * the sentence is left to wrap on its own terms instead.
  */
 @media (max-width: 559px) {
-  .taglineBreak {
+  .taglineBreak,
+  .bioBreak {
     display: none;
   }
 }
 
 /* ---------- pond (300:475) ---------- */
 /*
- * A band of water: the sand meets it on a straight line at the top, and at
+ * A band of water: the sand meets it on a gently wandering line at the top, and at
  * the foot it thins back into the page. The height is set by what
  * floats on it — the koi reach 336·--d, the deepest of the five, so 460
  * leaves a stretch of open water under them before the fade takes over.
@@ -69,7 +105,13 @@
  */
 .pond {
   --d: var(--s);
-  --water-start: calc(99 * var(--d));
+  /*
+   * The waterline wanders through a band --wave tall, centred on 99: the
+   * canvas starts at the top of the band and is masked to a wavy edge, and
+   * the sand runs to the bottom of it so the dips show sand, not water.
+   */
+  --wave: calc(44 * var(--d));
+  --water-start: calc(99 * var(--d) - var(--wave) / 2);
 
   position: relative;
   height: calc(460 * var(--d));
@@ -79,9 +121,24 @@
    * the surface is sized to its box exactly and nothing else overhangs.
    */
   background:
-    linear-gradient(var(--sand), var(--sand-warm)) 0 0 / 100% var(--water-start) no-repeat,
+    linear-gradient(var(--sand), var(--sand-warm)) 0 0 / 100% calc(var(--water-start) + var(--wave)) no-repeat,
     linear-gradient(var(--water-light), var(--water-top) 42%, var(--water-deep) 80%)
-      0 var(--water-start) / 100% calc(100% - var(--water-start)) no-repeat;
+      0 calc(var(--water-start) + var(--wave)) / 100% calc(100% - var(--water-start) - var(--wave)) no-repeat;
+}
+
+/*
+ * The waterline: a slow, uneven swell rather than a ruled edge. The top band
+ * of the canvas is masked by a wave drawn across the whole width (a touch of
+ * blur keeps it from looking cut out), and everything below it is kept whole.
+ */
+.pond > canvas {
+  --waterline: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'><defs><filter id='b' x='-5%25' y='-50%25' width='110%25' height='200%25'><feGaussianBlur stdDeviation='1.4'/></filter></defs><path filter='url(%23b)' fill='white' d='M-60 24C40 15 120 9 230 13C350 17 420 31 540 30C660 29 720 17 830 15C950 13 1010 27 1130 29C1240 31 1330 18 1500 21V90H-60Z'/></svg>");
+  -webkit-mask:
+    var(--waterline) 0 0 / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 var(--wave) / 100% calc(100% - var(--wave)) no-repeat;
+  mask:
+    var(--waterline) 0 0 / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 var(--wave) / 100% calc(100% - var(--wave)) no-repeat;
 }
 
 /*
@@ -172,10 +229,11 @@
   80%      { transform: translate(-2px, 1.5px) rotate(-1.4deg); }
 }
 
+/* the tall leaf catches more air than anything lying on the water */
 @keyframes sway {
   0%, 100% { transform: rotate(0deg); }
-  35%      { transform: rotate(1.6deg); }
-  70%      { transform: rotate(-1.2deg); }
+  35%      { transform: rotate(3.6deg); }
+  70%      { transform: rotate(-2.8deg); }
 }
 
 @keyframes bob {

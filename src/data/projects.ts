@@ -35,7 +35,7 @@ export type Project = {
    */
   cardCrop?: { zoom: number; focus?: string }
   /** one or two sentences for the home page card */
-  description: string
+  description?: string
   /** the few words under the card that say what kind of work this was */
   cardTags?: string[]
   /** one plain line naming the result, shown under the case study title */
