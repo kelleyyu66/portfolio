@@ -25,7 +25,8 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  height: 86%;
+  /* a page can stand it taller by setting --phone-height on the scene */
+  height: var(--phone-height, 86%);
   aspect-ratio: 418 / 850;
   transform: translate(-50%, -50%);
   /* so the screen's corner round can be given as a share of the phone's width */

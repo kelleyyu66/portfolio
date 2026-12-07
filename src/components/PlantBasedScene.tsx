@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import backdrop from '../assets/plant-based/backdrop.webp'
 import iphoneFrame from '../assets/plant-based/iphone-frame.webp'
-import recording from '../assets/plant-based/recording.mp4'
-import poster from '../assets/plant-based/recording-poster.webp'
+import defaultRecording from '../assets/plant-based/recording.mp4'
+import defaultPoster from '../assets/plant-based/recording-poster.webp'
 import styles from './PlantBasedScene.module.css'
 
 /*
@@ -13,7 +13,19 @@ import styles from './PlantBasedScene.module.css'
  * The recording runs while it is on screen and holds still when it isn't, the
  * way every other loop on the site does.
  */
-export default function PlantBasedScene({ className = '' }: { className?: string }) {
+/*
+ * The home card plays the short loop; the case study passes its own, longer
+ * walkthrough of the app in through `recording` and `poster`.
+ */
+export default function PlantBasedScene({
+  className = '',
+  recording = defaultRecording,
+  poster = defaultPoster,
+}: {
+  className?: string
+  recording?: string
+  poster?: string
+}) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {

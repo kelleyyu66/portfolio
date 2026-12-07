@@ -1,19 +1,37 @@
 /*
  * The artwork under the head. The scene fills whatever box it is given, so the
- * box is what sets its proportions — the same 3:2 the home cards use.
+ * box is what sets its proportions: a little taller than the home cards' 3:2,
+ * so the phone has more room to stand in.
  */
 .heroArt {
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   margin-top: max(32px, calc(56 * var(--s)));
   border-radius: 12px;
   overflow: clip;
 }
 
-/* the rest of the write-up is still to come */
-.comingSoon {
+/* what happened, in a paragraph */
+.summary {
   margin-top: max(32px, calc(64 * var(--s)));
-  font: var(--type-section);
-  color: var(--stone);
-  text-align: center;
+}
+
+/*
+ * A participant's message, as it arrived in Slack. The screenshot is 2x, so it
+ * is shown at half its width to read at the size Slack set it, and centred
+ * under the paragraph.
+ */
+.feedback {
+  display: block;
+  width: min(100% - 40px, 485px);
+  height: auto;
+  margin: max(40px, calc(72 * var(--s))) auto 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow-warm);
+}
+
+/* the phone stands a little taller in the hero than it does on the home card */
+.scene {
+  --phone-height: 90%;
 }
