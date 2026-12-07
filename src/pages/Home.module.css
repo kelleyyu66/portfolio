@@ -262,9 +262,9 @@
   transform: translateX(-50%);
   pointer-events: none;
   z-index: 3;
-  /* drawn only while the pointer is on the frog */
+  /* drawn a moment after landing (or sooner, if the pointer finds the frog) */
   opacity: 0;
-  transition: opacity 220ms var(--ease-ripple);
+  transition: opacity 400ms var(--ease-ripple);
 }
 
 .speech[data-show] {
@@ -289,9 +289,27 @@
    * don't swim in it. The tail tip stays at (10%, 99%) of the box however it
    * is proportioned, so it keeps pointing at the frog.
    */
-  width: max(170px, calc(174 * var(--d)));
+  width: max(236px, calc(244 * var(--d)));
   aspect-ratio: 324 / 188;
   transform: translate(-10%, -99%);
+  /* a button, but it should look like nothing more than the bubble */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* only takes the pointer once it's showing */
+  pointer-events: none;
+}
+
+.speech[data-show] .bubble {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.speech[data-show] .bubble:hover .nudge {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .bubbleArt {
@@ -317,6 +335,34 @@
   text-align: center;
   /* the greeting breaks where it is written to; this catches a narrow bubble */
   text-wrap: pretty;
+}
+
+/* the second line: where to go next, with an arrow pointing the way */
+.nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrow {
+  width: 0.8em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .speech[data-show] .arrow {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(2px); }
 }
 
 /*

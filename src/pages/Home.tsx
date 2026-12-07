@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Frog from '../components/Frog'
@@ -14,17 +14,40 @@ import lilyStem from '../assets/Lily_Stem.png'
 import speechBubble from '../assets/speech-bubble.webp'
 import styles from './Home.module.css'
 
-/* What the frog says when you hover it. */
+/* How long after landing the frog says hello, in ms. */
+const GREETING_DELAY_MS = 2000
+
+/* What the frog says a moment after you land, pointing you on down the page. */
 const GREETING = (
-  <>
-    oh, hi!
+  <span>
+    Oh hi, thanks for hopping by!
     <br />
-    thanks for hopping by.
-  </>
+    <span className={styles.nudge}>
+      Scroll to see more projects
+      <svg className={styles.arrow} viewBox="0 0 12 14" aria-hidden="true">
+        <path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" />
+      </svg>
+    </span>
+  </span>
 )
+
 export default function Home() {
   useDocumentTitle('Kelley Yu — Product Designer')
   const [frogHovered, setFrogHovered] = useState(false)
+  // the frog speaks up on its own a moment after landing, and stays talking
+  const [greeted, setGreeted] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setGreeted(true), GREETING_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [])
+
+  /* the bubble's nudge: glide down to the work, or jump if motion is unwelcome */
+  const scrollToWork = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document
+      .getElementById('featured-projects')
+      ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }
 
   // the two-column grid stacks projects down the columns: even left, odd right
   const columns = [
@@ -101,11 +124,16 @@ export default function Home() {
          * without a pointer — so it is kept out of the accessibility tree and
          * says nothing the page doesn't say elsewhere.
          */}
-        <div className={styles.speech} data-show={frogHovered || undefined}>
-          <div className={styles.bubble}>
+        <div className={styles.speech} data-show={greeted || frogHovered || undefined}>
+          {/*
+           * The whole bubble is the tap target for "scroll to see more", not
+           * just the words, so it's easy to hit. It stays out of the tab order:
+           * the nav's "work" link already goes to the same place by keyboard.
+           */}
+          <button type="button" className={styles.bubble} tabIndex={-1} onClick={scrollToWork}>
             <img className={styles.bubbleArt} src={speechBubble} alt="" />
-            <p className={styles.lines}>{GREETING}</p>
-          </div>
+            <span className={styles.lines}>{GREETING}</span>
+          </button>
         </div>
       </section>
 

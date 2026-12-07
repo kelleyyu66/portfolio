@@ -169,7 +169,7 @@ export const featuredProjects: Project[] = [
     imageAspect: '3 / 2',
     // in on the spread, and over to the right where the explainer pages are
     cardCrop: { zoom: 1.22, focus: '73% 50%' },
-    cardTags: ['Content strategy', 'Brand Identity', 'High Impact'],
+    cardTags: ['Content strategy', 'Brand identity', 'High impact'],
     ...placeholderStudy,
   },
   {
@@ -182,7 +182,7 @@ export const featuredProjects: Project[] = [
     // the prototype runs inside a phone stood on the green wash
     cardMedia: 'plant-based',
     imageAspect: '3 / 2',
-    cardTags: ['AI prototyping', 'Gamification', 'Behavioral Design'],
+    cardTags: ['AI prototyping', 'Gamification', 'Behavioral design'],
     ...placeholderStudy,
   },
 ]
