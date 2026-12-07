@@ -71,7 +71,8 @@ export default function PlantBased() {
         tracking, social comparison, and a leaderboard to help participants stay motivated. I built the
         app in Claude Code in one week, partnered with a design engineer and an illustrator, and
         recruited 21 participants.
-        <br />
+      </p>
+      <p className={`${base.col} ${base.copy} ${styles.summaryNext}`}>
         Using participants’ reported eating habits before and during the
         challenge, we estimated that their dietary changes avoided 490 kg of CO₂e emissions. 🌱
       </p>
