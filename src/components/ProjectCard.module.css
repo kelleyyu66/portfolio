@@ -178,6 +178,40 @@
   color: var(--ink);
 }
 
+/*
+ * An arrow after the title, in the title's own colour, that shows up on hover
+ * or focus to say the card opens a page of its own. It fades in where motion
+ * is unwelcome, and slides in a little from the left where it is welcome.
+ */
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.3em;
+  vertical-align: -0.05em;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-ripple);
+}
+
+.card:hover .arrow,
+.card:focus-within .arrow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transform: translateX(-4px);
+    transition:
+      opacity 240ms var(--ease-ripple),
+      transform 240ms var(--ease-ripple);
+  }
+
+  .card:hover .arrow,
+  .card:focus-within .arrow {
+    transform: none;
+  }
+}
+
 /* the title link covers the whole card, so the card is one click target */
 .link::after {
   content: '';

@@ -199,6 +199,17 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0 }: 
           {/* the link stretches over the whole card */}
           <Link to={`/work/${project.slug}`} className={styles.link}>
             {project.cardTitle}
+            {/* shown on hover: the card leads to a page of its own */}
+            <svg className={styles.arrow} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </Link>
         </h3>
         {project.description && <p className={styles.description}>{project.description}</p>}
