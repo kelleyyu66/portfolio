@@ -15,7 +15,7 @@
    * pond opens with 99 of sand of its own before the waterline, which is where
    * the lily stem's leaf and the frog's bubble rise into.
    */
-  padding: max(40px, calc(112 * var(--s))) 20px max(12px, calc(16 * var(--s)));
+  padding: max(48px, calc(152 * var(--s))) 20px max(24px, calc(48 * var(--s)));
   text-align: center;
 }
 
@@ -28,13 +28,11 @@
   max-width: calc(979 * var(--s));
 }
 
-/* Fraunces upright and soft: closer to the clover than a calligraphic serif */
 .title {
-  font: 400 max(36px, calc(56 * var(--s))) / 1.1 var(--font-soft);
-  font-variation-settings: 'SOFT' 100, 'WONK' 0;
-  letter-spacing: -0.015em;
-  /* the tagline tucks up under the name, closer than the lines below it */
-  margin-bottom: min(-4px, calc(-8 * var(--s)));
+  font: var(--type-display-sm);
+  letter-spacing: var(--tracking-display);
+  /* a little more air under the name than between the lines below it */
+  margin-bottom: max(4px, calc(8 * var(--s)));
   color: var(--heading);
 }
 
@@ -44,77 +42,15 @@
  * does, so this runs at 1.5 instead of the body default of 1.348.
  */
 .tagline {
-  font: 400 max(20px, calc(26 * var(--s))) / 1.35 var(--font-soft);
-  font-variation-settings: 'SOFT' 100, 'WONK' 0;
-  letter-spacing: -0.01em;
+  /* the display serif set upright, a step down from the name */
+  font: 500 var(--size-heading) / 1.35 var(--font-display);
   color: var(--body-dark);
-  text-wrap: balance;
 }
 
-/* "pond" and "dive deep" in the water's blue, and they wobble like a reflection */
-.pondWord {
-  display: inline-block;
+/* only "pond" and "dive deep" lean, the way the name does */
+.tagline em {
   font-style: italic;
-  white-space: nowrap;
-  color: var(--sky-deep);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pondWord:hover {
-    animation: wobble 1.2s ease-in-out;
-  }
-}
-
-@keyframes wobble {
-  20% { transform: skewX(-8deg) scaleY(0.96); }
-  45% { transform: skewX(6deg) scaleY(1.03); }
-  70% { transform: skewX(-3deg); }
-}
-
-/* the way down to the work */
-.dive {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: max(4px, calc(8 * var(--s)));
-  padding: 10px 18px 10px 20px;
-  border: 1px solid var(--heading);
-  border-radius: 999px;
-  background: transparent;
-  font: 500 15px / 1 var(--font-text);
-  letter-spacing: 0.02em;
-  color: var(--heading);
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.dive svg {
-  width: 11px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.dive:hover,
-.dive:focus-visible {
-  background: var(--heading);
-  color: var(--sand);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dive:hover svg {
-    animation: sink 0.9s ease-in-out infinite;
-  }
-}
-
-@keyframes sink {
-  50% { transform: translateY(3px); }
+  font-weight: 600;
 }
 
 /*
@@ -124,7 +60,8 @@
 .bio {
   max-width: calc(720 * var(--s) + 120px);
   /* a step under the tagline in size and tone, so it reads as the aside it is */
-  font: 400 var(--size-label) / 1.6 var(--font-text);
+  font: var(--type-label);
+  line-height: 1.6;
   color: var(--ink);
   text-wrap: pretty;
 }
@@ -228,9 +165,8 @@
   left: 0;
   z-index: 1;
   /*
-   * A long fade that starts gently. A straight ramp over the last third began
-   * just where the water had finished darkening, and the eye read that turn
-   * as a pale line across the pond.
+   * A long fade that starts gently: a straight ramp over the last third began
+   * just where the water had finished darkening, and read as a pale crease.
    */
   height: 58%;
   background: linear-gradient(
@@ -277,20 +213,6 @@
  */
 .koi {
   aspect-ratio: 526 / 330;
-}
-
-/* the koi drift a little where they rest, as if nosing about in the water */
-@media (prefers-reduced-motion: no-preference) {
-  .koi {
-    animation: koiDrift 11s ease-in-out infinite;
-  }
-}
-
-@keyframes koiDrift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25%      { transform: translate(10px, -5px) rotate(2deg); }
-  50%      { transform: translate(4px, 6px) rotate(-1deg); }
-  75%      { transform: translate(-9px, 2px) rotate(-2.5deg); }
 }
 
 .koi img,
@@ -481,11 +403,34 @@
 .bubble {
   position: absolute;
   left: calc(174 * var(--d));
-  top: calc(92 * var(--d));
-  /* one short line, so the oval is drawn flatter than the artwork's 324 x 280 */
-  width: max(210px, calc(218 * var(--d)));
-  aspect-ratio: 324 / 150;
+  top: calc(86 * var(--d));
+  /*
+   * Sized to the hello it carries: the longest line sets the width, and the
+   * oval is drawn flatter than the artwork's own 324 x 280 so two short lines
+   * don't swim in it. The tail tip stays at (10%, 99%) of the box however it
+   * is proportioned, so it keeps pointing at the frog.
+   */
+  width: max(236px, calc(244 * var(--d)));
+  aspect-ratio: 324 / 188;
   transform: translate(-10%, -99%);
+  /* a button, but it should look like nothing more than the bubble */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* only takes the pointer once it's showing */
+  pointer-events: none;
+}
+
+.speech[data-show] .bubble {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.speech[data-show] .bubble:hover .nudge {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .bubbleArt {
@@ -495,20 +440,57 @@
   height: 100%;
 }
 
-/* the writing sits in the widest part of the oval, clear of the tail below */
+/*
+ * The writing sits in the widest part of the oval, clear of the curve at the
+ * top and of the tail below.
+ */
 .lines {
   position: absolute;
-  inset: 10% 8% 30%;
+  /* the oval's own interior: clear of the curve above and the tail below */
+  inset: 8% 7% 26%;
   display: grid;
   place-items: center;
   font: var(--type-micro);
+  /* lighter than the page's body grey; 7.2:1 on the bubble's cream */
   color: var(--ink);
-  white-space: nowrap;
+  text-align: center;
+  /* the greeting breaks where it is written to; this catches a narrow bubble */
+  text-wrap: pretty;
+}
+
+/* the second line: where to go next, with an arrow pointing the way */
+.nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrow {
+  width: 0.8em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .speech[data-show] .arrow {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(2px); }
 }
 
 /*
- * By about 960px there is no longer room for the bubble between the frog and
- * the tagline, so below that the frog goes quiet.
+ * The bubble is as small as it can go before the writing outgrows it, and by
+ * about 960px there is no longer room for it between the frog and the tagline.
+ * Below that the frog goes quiet. There is nothing to replace, since the ask
+ * it used to carry now lives in the hero at every width.
  */
 @media (max-width: 1023px) {
   .speech {
@@ -516,199 +498,53 @@
   }
 }
 
-/* ---------- the work: two to a row, on an even grid ---------- */
+/* the work: its own section on sand, running wider than the reading measure */
 .projects {
-  width: min(100% - 40px, calc(1240 * var(--s)));
+  width: min(100% - 40px, calc(1340 * var(--s)));
   margin: 0 auto;
-  padding: max(20px, calc(32 * var(--s))) 0 max(56px, calc(96 * var(--s)));
+  padding: max(20px, calc(32 * var(--s))) 0 max(56px, calc(104 * var(--s)));
   /* the nav's "work" link lands here, so leave it some air off the top */
   scroll-margin-top: max(24px, calc(48 * var(--s)));
 }
 
-.sectionTitle {
-  font: 500 max(30px, calc(44 * var(--s))) / 1.05 var(--font-soft);
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
-  letter-spacing: -0.02em;
-  color: var(--heading);
-}
-
+/* Figma 397:295 — one column of cards the full 1235px, 52px apart. */
+/* Figma 397:294 — two 603px columns, 29px apart, cards 52px apart. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  column-gap: max(24px, calc(32 * var(--s)));
-  row-gap: max(40px, calc(56 * var(--s)));
+  grid-template-columns: 1fr 1fr;
+  gap: calc(29 * var(--s));
 }
 
-/* the cards' titles in the soft serif, their tags in outlined pills */
-.projects article h3 {
-  font: 500 max(20px, calc(24 * var(--s))) / 1.25 var(--font-soft);
-  letter-spacing: -0.01em;
-  color: var(--heading);
-}
-
-.projects .grid article[data-tone] ul li {
-  padding: 5px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  font: var(--type-label);
-  color: var(--stone);
-}
-
-/* ---------- how I work ---------- */
-.traits {
-  width: min(100% - 40px, calc(1240 * var(--s)));
-  margin: 0 auto;
-  padding-bottom: max(56px, calc(96 * var(--s)));
-}
-
-/* a quieter heading than a page section: this is an aside after the work */
-.traits .sectionTitle {
-  margin-bottom: max(16px, calc(20 * var(--s)));
-  font-size: max(24px, calc(30 * var(--s)));
-}
-
-.traitGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: max(12px, calc(16 * var(--s)));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.trait {
+.column {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: max(18px, calc(22 * var(--s)));
-  border-radius: 14px;
-  background: var(--sage-wash);
-  transition:
-    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background 0.3s ease;
-}
-
-.trait:hover,
-.trait:focus-visible {
-  transform: translateY(-4px) rotate(-0.6deg);
-  background: var(--lichen);
-}
-
-.trait:nth-child(even):hover,
-.trait:nth-child(even):focus-visible {
-  transform: translateY(-4px) rotate(0.6deg);
-}
-
-.trait:focus-visible {
-  outline: 2px solid var(--ember-deep);
-  outline-offset: 3px;
-}
-
-.traitWord {
-  margin-top: 8px;
-  font: 600 max(18px, calc(20 * var(--s))) / 1.2 var(--font-soft);
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
-  color: var(--heading);
-}
-
-.traitLine {
-  font: 400 var(--size-label) / 1.55 var(--font-text);
-  color: var(--ink);
-}
-
-.glyph {
-  width: 32px;
-  height: 32px;
-  fill: none;
-  stroke: var(--heading);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  overflow: visible;
-}
-
-.glyph * {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    fill 0.3s ease,
-    stroke 0.3s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .trait:hover .glyph_ground circle,
-  .trait:focus-visible .glyph_ground circle {
-    animation: hop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .trait:hover .glyph_heart path,
-  .trait:focus-visible .glyph_heart path {
-    animation: beat 0.9s ease-in-out infinite;
-  }
-
-  .glyph_nodes {
-    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .trait:hover .glyph_nodes,
-  .trait:focus-visible .glyph_nodes {
-    transform: rotate(120deg);
-  }
-
-  .trait:hover .glyph_squiggle path,
-  .trait:focus-visible .glyph_squiggle path {
-    stroke-dasharray: 8 6;
-    animation: march 0.6s linear infinite;
-  }
-}
-
-.trait:hover .glyph_heart path,
-.trait:focus-visible .glyph_heart path {
-  fill: var(--ember);
-  stroke: var(--ember);
-}
-
-.trait:hover .glyph_nodes circle,
-.trait:focus-visible .glyph_nodes circle {
-  fill: var(--moss);
-}
-
-.trait:hover .glyph_squiggle path,
-.trait:focus-visible .glyph_squiggle path {
-  stroke: var(--sky-deep);
-}
-
-@keyframes hop {
-  40% { transform: translateY(-10px) scale(0.9, 1.1); }
-  70% { transform: translateY(2px) scale(1.1, 0.9); }
-}
-
-@keyframes beat {
-  15% { transform: scale(1.18); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.12); }
-}
-
-@keyframes march {
-  to { stroke-dashoffset: -14; }
+  gap: max(40px, calc(52 * var(--s)));
 }
 
 @media (max-width: 1023px) {
   .grid {
     grid-template-columns: 1fr;
-    row-gap: 48px;
+    gap: 40px;
   }
 
-  .traitGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* drop the column wrappers so the cards fall back into their original order */
+  .column {
+    display: contents;
   }
 }
 
-@media (max-width: 559px) {
-  .traitGrid {
-    grid-template-columns: 1fr;
+@media (max-width: 767px) {
+  .pond {
+    --d: 0.5px;
   }
 
+  .koi,
+  .lilyRight {
+    display: none;
+  }
+
+  .lilyStem {
+    left: auto;
+    right: 8px;
+  }
 }

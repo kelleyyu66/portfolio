@@ -4,10 +4,11 @@ import keychainImg from '../assets/rtj/ov-keychain.webp'
 import easterEggsImg from '../assets/rtj/ov-easter-eggs.webp'
 import styles from './IdeaMatrix.module.css'
 
-// Figma 380:43 → 574:7258, an 832×530 card. Chip coordinates are the card's own
-// pixel grid; --u is one of those pixels, so the whole plot scales as a unit.
-const CARD_W = 832
-const CARD_H = 530
+// The 680×521 matrix in Assets/Idea Prioritization Matrix.png. Chip coordinates
+// are that card's own pixel grid (each chip's top-left corner); --u is one of
+// those pixels, so the plot keeps its layout as it scales.
+const CARD_W = 680
+const CARD_H = 521
 
 type Exploration = {
   image: string
@@ -56,17 +57,17 @@ type Chip = {
 }
 
 const chips: Chip[] = [
-  { label: 'Shared Itinerary', x: 313, y: 114, pursued: true },
-  { label: 'Wrapped', x: 124, y: 143, pursued: true },
-  { label: 'Hidden Gems', x: 465, y: 146, pursued: true },
-  { label: 'AR timelapse', x: 595, y: 150 },
-  { label: 'Group Feed', x: 244, y: 187, exploration: 'groupFeed' },
-  { label: 'Smart Itinerary', x: 405, y: 198 },
-  { label: 'Keychain Camera', x: 603, y: 209, exploration: 'keychain', flip: true },
-  { label: 'Road Trip Passport', x: 185, y: 230, pursued: true },
-  { label: 'Short List', x: 444, y: 245 },
-  { label: 'Easter Eggs', x: 586, y: 263, exploration: 'easterEggs', flip: true },
-  { label: 'Magic 8 Ball', x: 139, y: 352 },
+  { label: 'Shared Itinerary', x: 184, y: 115, pursued: true },
+  { label: 'Wrapped', x: 80, y: 140, pursued: true },
+  { label: 'Hidden Gems', x: 340, y: 146, pursued: true },
+  { label: 'AR timelapse', x: 508, y: 150 },
+  { label: 'Group Feed', x: 167, y: 190, exploration: 'groupFeed' },
+  { label: 'Keychain Camera', x: 491, y: 207, exploration: 'keychain', flip: true },
+  { label: 'Smart Itinerary', x: 307, y: 208 },
+  { label: 'Road Trip Passport', x: 104, y: 236, pursued: true },
+  { label: 'Short List', x: 327, y: 258 },
+  { label: 'Easter Eggs', x: 435, y: 281, exploration: 'easterEggs', flip: true },
+  { label: 'Magic 8 Ball', x: 95, y: 352 },
 ]
 
 function ArrowUpRight() {
@@ -104,7 +105,7 @@ export default function IdeaMatrix() {
       <div className={styles.card}>
         <p className={styles.title}>Idea Prioritization Matrix</p>
         <p className={styles.caption}>
-          Select <ArrowUpRight /> to see our explorations and why we let them go.
+          Hover over <ArrowUpRight /> to see our explorations and why we let them go.
         </p>
 
         <svg className={styles.axes} viewBox={`0 0 ${CARD_W} ${CARD_H}`} aria-hidden="true">
@@ -113,11 +114,11 @@ export default function IdeaMatrix() {
               <path d="M0 0.6 5.8 3.5 0 6.4" fill="none" stroke="currentColor" strokeWidth="1.1" />
             </marker>
           </defs>
-          <path d="M89 464V62" markerEnd={`url(#${idBase}-head)`} />
-          <path d="M86 464h695" markerEnd={`url(#${idBase}-head)`} />
+          <path d="M60 463V62" markerEnd={`url(#${idBase}-head)`} />
+          <path d="M58 463h600" markerEnd={`url(#${idBase}-head)`} />
         </svg>
 
-        <p className={`${styles.axisLabel} ${styles.axisY}`}>USEFULNESS + MAGIC</p>
+        <p className={`${styles.axisLabel} ${styles.axisY}`}>USEFULNESS + DELIGHT</p>
         <p className={`${styles.axisLabel} ${styles.axisX}`}>USER EFFORT</p>
 
         {chips.map((chip) => {

@@ -62,9 +62,6 @@
   /* type — see TYPE_STYLE_GUIDE.md */
   --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
   --font-text:    'Rethink Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  /* the home page's two faces: a soft serif for everything, a mono for the small labels */
-  --font-soft:    'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-mono:    'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* motion */
   --ease-ripple: cubic-bezier(0.22, 1, 0.36, 1);
@@ -87,23 +84,31 @@
   --frame: min(100%, 1440px);
 
   /*
-   * Type scale at 1440: 14 · 15 · 17 · 20 · 24 · 38 for reading and case
-   * studies, 44 · 60 · 68 for the display serif.
-   * Body stays 17 (never under 16) at a 1.6 lead on a 680 column, so lines
-   * run about 75 characters: smaller would start to cost readability.
-   * Named after the Figma text styles; see TYPE_STYLE_GUIDE.md.
-   * Sizes shrink with the viewport but never below the first value.
+   * Four sizes for the whole site, and no more (at 1440, shrinking with the
+   * viewport but never below the first value):
+   *
+   *   display  48   page titles: the home and About hello, case study titles
+   *   heading  24   section headings, pull quotes, card and sub titles, tagline
+   *   body     17   reading text (never under 16, ~75 characters to a line)
+   *   small    14   labels, captions, tags, meta, nav menus — never smaller
+   *
+   * The older names below are kept as aliases so every style that used them
+   * lands on one of the four.
    */
-  --size-display-lg: max(44px, calc(68 * var(--s)));
-  --size-display-md: max(32px, calc(44 * var(--s)));
-  --size-display-sm: max(36px, calc(60 * var(--s)));
-  --size-headline:   max(28px, calc(38 * var(--s)));   /* case study titles, a step under the hero */
-  --size-quote:      max(21px, calc(24 * var(--s)));
-  --size-section:    max(21px, calc(24 * var(--s)));
-  --size-title:      max(18px, calc(20 * var(--s)));
-  --size-body:       max(16px, calc(17 * var(--s)));
-  --size-label:      max(14px, calc(15 * var(--s)));
-  --size-micro:      max(13px, calc(14 * var(--s)));
+  --size-display: max(34px, calc(48 * var(--s)));
+  --size-heading: max(21px, calc(24 * var(--s)));
+  --size-body:    max(16px, calc(17 * var(--s)));
+  --size-small:   14px;
+
+  --size-display-lg: var(--size-display);
+  --size-display-md: var(--size-display);
+  --size-display-sm: var(--size-display);
+  --size-headline:   var(--size-display);
+  --size-quote:      var(--size-heading);
+  --size-section:    var(--size-heading);
+  --size-title:      var(--size-heading);
+  --size-label:      var(--size-small);
+  --size-micro:      var(--size-small);
 
   --type-display-lg: italic 700 var(--size-display-lg) / 1.15 var(--font-display);
   --type-display-md: italic 700 var(--size-display-md) / 1.2  var(--font-display);

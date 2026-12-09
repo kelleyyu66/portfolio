@@ -1,20 +1,27 @@
 /*
- * Figma 574:7258. The plot is an 832×530 coordinate space. The card is its own
- * container and --u is one of those Figma pixels, so the labels, chips and
- * legend shrink with the plot instead of overflowing it once the type tokens
- * hit their floor.
+ * The plot is a 680×521 coordinate space (Assets/Idea Prioritization Matrix.png). The card is its own
+ * container and --u is one of those Figma pixels: the chips are placed by it,
+ * but their writing uses the site's type sizes so it never gets too small.
+ */
+/*
+ * The writing stays at the site's small size (14px) however narrow the plot
+ * gets, so below 600px the plot stops shrinking and scrolls sideways instead
+ * of letting the chips pile on top of each other.
  */
 .root {
   width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .card {
-  --u: calc(1cqw / 8.32);
+  --u: calc(1cqw / 6.8);
 
   position: relative;
   container-type: inline-size;
   width: 100%;
-  aspect-ratio: 832 / 530;
+  min-width: 600px;
+  aspect-ratio: 680 / 521;
   margin: 0 auto;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -23,10 +30,10 @@
 
 .title {
   position: absolute;
-  top: calc(24 * var(--u));
+  top: calc(26 * var(--u));
   left: 0;
   width: 100%;
-  font: 500 calc(18 * var(--u)) / 1.348 var(--font-text);
+  font: 500 var(--size-body) / 1.348 var(--font-text);
   letter-spacing: var(--tracking-label);
   color: var(--charcoal);
   text-align: center;
@@ -34,10 +41,10 @@
 
 .caption {
   position: absolute;
-  top: calc(59 * var(--u));
+  top: calc(62 * var(--u));
   left: 0;
   width: 100%;
-  font: 400 calc(16 * var(--u)) / 1.5625 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-text);
   color: var(--charcoal);
   text-align: center;
 }
@@ -56,21 +63,21 @@
 
 .axisLabel {
   position: absolute;
-  font: 500 calc(18 * var(--u)) / 1.348 var(--font-text);
+  font: 500 var(--size-body) / 1.348 var(--font-text);
   letter-spacing: var(--tracking-label);
   color: var(--charcoal);
   white-space: nowrap;
 }
 
 .axisY {
-  top: calc(269 * var(--u));
-  left: calc(60 * var(--u));
+  top: calc(268 * var(--u));
+  left: calc(36 * var(--u));
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .axisX {
-  top: calc(480 * var(--u));
-  left: calc(420 * var(--u));
+  top: calc(482 * var(--u));
+  left: calc(341 * var(--u));
   transform: translateX(-50%);
 }
 
@@ -85,10 +92,10 @@
   display: inline-flex;
   align-items: center;
   gap: calc(6 * var(--u));
-  padding: calc(6 * var(--u)) calc(8 * var(--u));
+  padding: calc(8 * var(--u)) calc(10 * var(--u));
   border: 1px solid transparent;
   border-radius: calc(4 * var(--u));
-  font: 500 calc(16 * var(--u)) / 1.348 var(--font-text);
+  font: 500 var(--size-small) / 1.348 var(--font-text);
   color: var(--charcoal);
   white-space: nowrap;
 }
@@ -151,15 +158,15 @@
 /* ---------- legend ---------- */
 .legend {
   position: absolute;
-  top: calc(378 * var(--u));
-  left: calc(669 * var(--u));
+  top: calc(387 * var(--u));
+  left: calc(548 * var(--u));
   display: flex;
   flex-direction: column;
   gap: calc(6 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 max(12px, calc(14 * var(--u))) / 1.348 var(--font-text);
+  font: 400 var(--size-small) / 1.348 var(--font-text);
   color: var(--charcoal);
 }
 
@@ -204,8 +211,8 @@
   display: flex;
   flex-direction: column;
   gap: calc(10 * var(--u));
-  width: calc(300 * var(--u));
-  padding: calc(16 * var(--u));
+  width: 280px;
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: calc(12 * var(--u));
   background: #fff;
@@ -229,17 +236,17 @@
 }
 
 .overlayTitle {
-  font: 600 calc(16 * var(--u)) / 1.348 var(--font-text);
+  font: 600 var(--size-body) / 1.348 var(--font-text);
   color: var(--charcoal);
 }
 
 .overlayBody {
-  font: 400 max(12px, calc(14 * var(--u))) / 1.348 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-text);
   color: var(--charcoal);
 }
 
 /* the frame sets this in --ember, which only reaches 3:1 on white at 14px */
 .overlayReason {
-  font: 400 max(12px, calc(14 * var(--u))) / 1.348 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-text);
   color: var(--ember-deep);
 }

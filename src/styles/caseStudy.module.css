@@ -238,7 +238,7 @@
 
 .meta dd {
   margin: 4px 0 0;
-  font: 500 max(14px, calc(15 * var(--s))) / 1.45 var(--font-text);
+  font: 500 var(--size-small) / 1.45 var(--font-text);
   color: var(--charcoal);
 }
 
@@ -584,7 +584,7 @@
   height: 2.1cqw;
   border-radius: 50%;
   background: var(--ember);
-  font: 600 1.15cqw / 1 var(--font-text);
+  font: 600 var(--size-small) / 1 var(--font-text);
   color: #fff;
   /* above the rule that runs out of it */
   z-index: 1;
@@ -606,7 +606,7 @@
   position: absolute;
   top: 0;
   width: 23cqw;
-  font: 400 1.4cqw / 1.5 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-text);
   color: var(--charcoal);
   transform: translateY(-50%);
 }
@@ -641,7 +641,7 @@
   .pinDot {
     width: 22px;
     height: 22px;
-    font-size: 12px;
+    font-size: var(--size-small);
   }
 
   .noteList {
@@ -678,7 +678,7 @@
   height: 1.8cqw;
   min-width: 20px;
   min-height: 20px;
-  font-size: max(11px, 0.95cqw);
+  font-size: var(--size-small);
 }
 
 .keyed .noteList {
@@ -709,7 +709,7 @@
   height: 20px;
   border-radius: 50%;
   background: var(--ember);
-  font-size: 12px;
+  font-size: var(--size-small);
   font-weight: 600;
   line-height: 1;
   color: #fff;
