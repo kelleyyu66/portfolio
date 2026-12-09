@@ -183,12 +183,18 @@
  * or focus to say the card opens a page of its own. It fades in where motion
  * is unwelcome, and slides in a little from the left where it is welcome.
  */
+.lastWord {
+  position: relative;
+  white-space: nowrap;
+}
+
 .arrow {
-  display: inline-block;
+  position: absolute;
+  left: 100%;
+  top: 50%;
   width: 0.8em;
   height: 0.8em;
-  margin-left: 0.3em;
-  vertical-align: -0.05em;
+  margin: -0.4em 0 0 0.3em;
   opacity: 0;
   transition: opacity 240ms var(--ease-ripple);
 }

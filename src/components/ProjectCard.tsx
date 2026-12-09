@@ -98,6 +98,11 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0, hi
     transformOrigin: project.cardCrop.focus ?? '50% 50%',
   }
 
+  // the title's last word is kept apart so the hover arrow can hang off it
+  const split = project.cardTitle.lastIndexOf(' ')
+  const titleHead = project.cardTitle.slice(0, split + 1)
+  const titleTail = project.cardTitle.slice(split + 1)
+
   const card = useRef<HTMLElement>(null)
   const [surfaced, setSurfaced] = useState(false)
 
@@ -202,8 +207,14 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0, hi
         <h3 className={styles.title}>
           {/* the link stretches over the whole card */}
           <Link to={`/work/${project.slug}`} className={styles.link}>
-            {project.cardTitle}
-            {/* shown on hover: the card leads to a page of its own */}
+            {titleHead}
+            {/*
+             * The last word carries the arrow, and the arrow takes no room in
+             * the line: it hangs off the word's end, so showing it on hover can
+             * never wrap the title onto another row and push the tags down.
+             */}
+            <span className={styles.lastWord}>
+              {titleTail}
             <svg className={styles.arrow} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path
                 d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"
@@ -214,6 +225,7 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0, hi
                 strokeLinejoin="round"
               />
             </svg>
+            </span>
           </Link>
         </h3>
         {project.description && <p className={styles.description}>{project.description}</p>}

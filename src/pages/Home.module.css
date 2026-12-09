@@ -31,8 +31,8 @@
 .title {
   font: var(--type-display-sm);
   letter-spacing: var(--tracking-display);
-  /* a little more air under the name than between the lines below it */
-  margin-bottom: max(4px, calc(8 * var(--s)));
+  /* the tagline tucks up under the name, closer than the lines below it */
+  margin-bottom: min(-4px, calc(-8 * var(--s)));
   color: var(--heading);
 }
 
