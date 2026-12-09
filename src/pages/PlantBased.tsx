@@ -1,3 +1,4 @@
+import SectionNav from '../components/SectionNav'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import PlantBasedScene from '../components/PlantBasedScene'
 import { NextProject } from '../components/CaseStudyParts'
@@ -87,6 +88,8 @@ export default function PlantBased() {
         title="Making road trips collaborative with Google Maps"
         image={rtjPoster}
       />
+      {/* no sections to list on this one, only the way back home */}
+      <SectionNav sections={[]} />
     </article>
   )
 }

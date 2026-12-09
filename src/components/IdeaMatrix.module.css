@@ -4,20 +4,34 @@
  * but their writing uses the site's type sizes so it never gets too small.
  */
 /*
- * The writing stays at the site's small size (14px) however narrow the plot
- * gets, so below 600px the plot stops shrinking and scrolls sideways instead
- * of letting the chips pile on top of each other.
+ * Nothing clips the plot on a full-size screen, so an exploration's card can
+ * spill past the plot's edges instead of being cut off or scrolled inside it.
  */
 .root {
   width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+}
+
+/*
+ * The writing stays at the site's small size (14px) however narrow the plot
+ * gets, so on a narrow screen the plot stops shrinking at 600px and scrolls
+ * sideways instead of letting the chips pile on top of each other. A scrolling
+ * box clips both ways, so it gets room above and below for the cards.
+ */
+@media (max-width: 679px) {
+  .root {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-block: 120px;
+    margin-block: -120px;
+  }
 }
 
 .card {
   --u: calc(1cqw / 6.8);
 
   position: relative;
+  /* above whatever follows the plot, so a card spilling past it stays on top */
+  z-index: 5;
   container-type: inline-size;
   width: 100%;
   min-width: 600px;
@@ -207,32 +221,38 @@
   display: none;
 }
 
+/*
+ * Landscape: the screen on the left, the words beside it. The screens are tall
+ * phone crops, and stacked above the words they made a card taller than most
+ * windows, so you had to scroll the page to read the reason underneath.
+ */
 .overlay {
   display: flex;
-  flex-direction: column;
-  gap: calc(10 * var(--u));
-  width: 280px;
+  align-items: flex-start;
+  gap: 16px;
+  width: 460px;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: calc(12 * var(--u));
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
 }
 
 .overlayImage {
-  width: 100%;
+  flex: none;
+  width: 170px;
   height: auto;
-  border-radius: calc(8 * var(--u));
+  border-radius: 8px;
 }
 
 .overlayImageSquare {
-  width: calc(152 * var(--u));
+  width: 170px;
 }
 
 .overlayText {
   display: flex;
   flex-direction: column;
-  gap: calc(8 * var(--u));
+  gap: 8px;
 }
 
 .overlayTitle {

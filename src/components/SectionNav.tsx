@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import styles from './SectionNav.module.css'
 
 export type NavSection = { id: string; label: string }
@@ -16,6 +17,8 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
   const [past, setPast] = useState(false)
 
   useEffect(() => {
+    // a page with no sections still shows the way back, and has nothing to track
+    if (!sections.length) return
     let frame = 0
 
     const measure = () => {
@@ -78,6 +81,21 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
 
   return (
     <nav className={styles.nav} aria-label="Case study sections" data-past={past}>
+      {/* the way home, with the same arrow the home page's cards show on hover */}
+      <Link to="/" className={styles.back}>
+        <svg className={styles.backArrow} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path
+            d="M13.5 8h-10M7.5 3.5 3 8l4.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        BACK
+      </Link>
+      {sections.length > 0 && (
       <ol className={styles.items}>
         {sections.map((section, i) => (
           <li key={section.id}>
@@ -92,6 +110,7 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
           </li>
         ))}
       </ol>
+      )}
     </nav>
   )
 }
