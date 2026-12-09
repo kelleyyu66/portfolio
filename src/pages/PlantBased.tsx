@@ -19,22 +19,16 @@ export default function PlantBased() {
 
   return (
     <article className={base.page}>
-      <header className={`${base.wide} ${base.hero}`}>
-        <div className={base.heroText}>
-          <h1 className={base.title}>Saving 490 kg of emissions by launching a 7-day plant-based challenge</h1>
-          <p className={base.subtitle}>
-            A shipped mobile app using gamification techniques for my cohort to try plant-based eating.
-          </p>
-        </div>
-        <hr className={base.rule} />
+      <header className={`${base.col} ${base.hero}`}>
+        <p className={base.kicker}>Personal project · Mobile app · 2026</p>
+        <h1 className={base.title}>Saving 490 kg of emissions by launching a 7‑day plant-based challenge</h1>
+        <p className={base.subtitle}>
+          A shipped mobile app using gamification techniques for my cohort to try plant-based eating.
+        </p>
         <dl className={base.meta}>
           <div>
             <dt>Role</dt>
-            <dd>
-              Project lead
-              <br />
-              Prototype lead
-            </dd>
+            <dd>Project lead, prototype lead</dd>
           </div>
           <div>
             <dt>Timeline</dt>
@@ -88,7 +82,7 @@ export default function PlantBased() {
       />
 
       <NextProject
-        className={base.wide}
+        className={base.col}
         to="/work/road-trip-jam"
         title="Making road trips collaborative with Google Maps"
         image={rtjPoster}

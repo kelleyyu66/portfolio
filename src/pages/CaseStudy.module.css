@@ -201,21 +201,13 @@
 }
 
 /* ---------- pull quote ---------- */
+/* a thin ember rule down the left, with the quote and its source left-aligned */
 .quote {
   width: min(100% - 40px, 46rem);
   margin: max(24px, calc(48 * var(--s))) auto;
-  text-align: center;
-}
-
-/* small ember mark above the quote */
-.quote::before {
-  content: '';
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin: 0 auto max(20px, calc(32 * var(--s)));
-  border-radius: 50%;
-  background: var(--ember);
+  padding-left: max(16px, calc(24 * var(--s)));
+  border-left: 2px solid var(--ember);
+  text-align: left;
 }
 
 .quote blockquote {
@@ -223,7 +215,7 @@
   font: var(--type-display-md);
   letter-spacing: var(--tracking-display);
   color: var(--forest);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .quote figcaption {

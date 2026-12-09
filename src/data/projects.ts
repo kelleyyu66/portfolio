@@ -148,13 +148,10 @@ export const featuredProjects: Project[] = [
     tags: ['Product Design', 'UX Research', 'AI', 'Early-stage startup'],
     title: 'Designing an AI tool to help investors get deals done faster',
     cardTitle: 'Designing an AI tool to help investors get deals done faster',
-    // the card loops the hero animation while it is on screen, trimmed a
-    // little off the top and bottom of the recording's own proportions
+    // the card loops the landing page video while it is on screen; it was
+    // cut from 4:3 to the card's 3:2 when encoded, so it needs no crop here
     cardMedia: 'playbook',
     imageAspect: '3 / 2',
-    // in on the platform, but not past the edges of the monitor it sits in;
-    // the pedestal below it falls outside the frame
-    cardCrop: { zoom: 1.68, focus: '50% 17%' },
     cardTags: ['Dashboard design', 'Shipped', 'B2B'],
     ...placeholderStudy,
   },

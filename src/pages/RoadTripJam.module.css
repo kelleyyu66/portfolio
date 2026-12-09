@@ -107,27 +107,23 @@
   text-align: center;
 }
 
+/* a thin ember rule down the left, with the quote and its source left-aligned */
 .quote {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: calc(16 * var(--s));
   margin: 0;
-  text-align: center;
-}
-
-.quoteMark {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ember);
+  padding-left: max(16px, calc(24 * var(--s)));
+  border-left: 2px solid var(--ember);
+  text-align: left;
 }
 
 .quote blockquote {
   margin: 0;
   font: var(--type-quote);
   color: var(--charcoal);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .quote figcaption {
@@ -136,60 +132,7 @@
 }
 
 /* ---------- hero ---------- */
-.hero {
-  display: flex;
-  flex-direction: column;
-  gap: calc(36 * var(--s));
-  padding-top: max(40px, calc(117 * var(--s)));
-}
-
-.heroText {
-  display: flex;
-  flex-direction: column;
-  gap: calc(24 * var(--s));
-}
-
-.title {
-  font: var(--type-headline);
-  letter-spacing: var(--tracking-headline);
-  /* the sans runs wider than the serif did, so a long title is evened out
-     over its lines rather than leaving one word on the last */
-  text-wrap: balance;
-  color: var(--charcoal);
-}
-
-/* the line under the title runs the full width of the header rather than
-   breaking early, so it reads as one sentence. Body 1, 20px. */
-.subtitle {
-  font: 400 var(--size-title) / 1.4 var(--font-text);
-  color: var(--charcoal);
-}
-
-.rule {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-}
-
-.meta {
-  display: grid;
-  grid-template-columns: calc(206 * var(--s)) calc(267 * var(--s)) calc(162 * var(--s)) calc(209 * var(--s));
-  justify-content: space-between;
-  row-gap: calc(24 * var(--s));
-  margin: 0;
-}
-
-.meta dt {
-  font: var(--type-label);
-  color: var(--ink);
-}
-
-.meta dd {
-  margin: calc(6 * var(--s)) 0 0;
-  font: var(--type-body);
-  color: var(--charcoal);
-}
+/* the header itself is the shared one in styles/caseStudy.module.css */
 
 /* ---------- intro ---------- */
 .intro {
@@ -231,20 +174,20 @@
 }
 
 /* ---------- fun finding ---------- */
+/* on the reading column: the story first, then the two posters side by side */
 .funFinding {
   display: flex;
-  align-items: center;
-  gap: calc(40 * var(--s));
-  padding: calc(20 * var(--s)) calc(40 * var(--s));
+  flex-direction: column;
+  gap: max(20px, calc(28 * var(--s)));
+  padding: max(20px, calc(32 * var(--s)));
   border-radius: 12px;
   background: rgb(241 243 236 / 0.9);
 }
 
 .funFindingText {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: calc(20 * var(--s));
+  gap: calc(16 * var(--s));
 }
 
 .funFindingText .sectionHead {
@@ -253,8 +196,8 @@
 
 .posters {
   display: flex;
-  flex: none;
-  gap: calc(20 * var(--s));
+  justify-content: center;
+  gap: max(16px, calc(24 * var(--s)));
 }
 
 .poster {
@@ -271,8 +214,9 @@
 }
 
 .poster img {
-  width: calc(200 * var(--s));
-  height: calc(283 * var(--s));
+  width: min(200px, 36vw);
+  height: auto;
+  aspect-ratio: 200 / 283;
   object-fit: cover;
   border-radius: 8px;
 }
@@ -330,13 +274,12 @@
 /* Figma 574:7165 — the matrix sits a full section gap below the learnings */
 .learningsSection { gap: var(--gap); }
 
-/* the model and the matrix hold their drawn size as the window narrows and only
-   give way once the viewport itself is smaller — they never squash */
+/* the model and the matrix sit on the reading column, like everything else */
 .model {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(100% - 40px, 832px);
+  width: var(--col);
   margin-inline: auto;
 }
 
@@ -358,23 +301,31 @@
   text-align: center;
 }
 
+/*
+ * A 600 x 300 drawing: the cone on the left, a hairline from each of its three
+ * parts, and that part's label beside the end of its line. --u is one unit of
+ * the drawing; at the column's full width it is about a pixel.
+ *
+ * Each label is placed by its own line's height, so the name of a part always
+ * sits level with the line pointing at it.
+ */
 .modelBody {
-  --u: calc(1cqw / 7.01);
+  --u: calc(1cqw / 6);
 
   position: relative;
   container-type: inline-size;
-  /* 701 of the card's 782px of content, so it keeps its share as the card scales */
-  width: calc(100cqw * 701 / 782);
-  aspect-ratio: 701 / 460;
+  width: min(100%, 600px);
+  aspect-ratio: 600 / 300;
   margin: 0 auto;
 }
 
+/* the illustration is 242 x 460; here 158 x 300 */
 .modelImage {
   position: absolute;
   top: 0;
-  left: 0;
-  width: calc(242 * var(--u));
-  height: calc(460 * var(--u));
+  left: calc(30 * var(--u));
+  width: calc(158 * var(--u));
+  height: calc(300 * var(--u));
 }
 
 .modelRule {
@@ -383,29 +334,36 @@
   background: #b6b6b6;
 }
 
-.modelRule1 { top: calc(101 * var(--u)); left: calc(231 * var(--u)); width: calc(120 * var(--u)); }
-.modelRule2 { top: calc(206 * var(--u)); left: calc(260 * var(--u)); width: calc(91 * var(--u)); }
-.modelRule3 { top: calc(306 * var(--u)); left: calc(214 * var(--u)); width: calc(136 * var(--u)); }
+/* the lines start on each part's edge and all end at 250 */
+.modelRule1 { top: calc(66 * var(--u));  left: calc(181 * var(--u)); width: calc(69 * var(--u)); }
+.modelRule2 { top: calc(134 * var(--u)); left: calc(200 * var(--u)); width: calc(50 * var(--u)); }
+.modelRule3 { top: calc(200 * var(--u)); left: calc(170 * var(--u)); width: calc(80 * var(--u)); }
 
 .modelKey {
   position: absolute;
-  top: calc(90 * var(--u));
-  left: calc(361 * var(--u));
-  display: flex;
-  flex-direction: column;
-  gap: calc(52 * var(--u));
-  width: calc(340 * var(--u));
+  inset: 0;
   margin: 0;
 }
 
+.modelKey > div {
+  position: absolute;
+  left: calc(262 * var(--u));
+  width: calc(338 * var(--u));
+}
+
+/* half a title line above each rule, so the title is centred on it */
+.modelItem1 { top: calc(66 * var(--u) - 0.64 * 17 * var(--u)); }
+.modelItem2 { top: calc(134 * var(--u) - 0.64 * 17 * var(--u)); }
+.modelItem3 { top: calc(200 * var(--u) - 0.64 * 17 * var(--u)); }
+
 .modelKey dt {
-  font: 500 calc(18 * var(--u)) / 1.28 var(--font-text);
+  font: 500 calc(17 * var(--u)) / 1.28 var(--font-text);
   color: var(--charcoal);
 }
 
 .modelKey dd {
-  margin: calc(6 * var(--u)) 0 0;
-  font: 400 calc(16 * var(--u)) / 1.5625 var(--font-text);
+  margin: calc(4 * var(--u)) 0 0;
+  font: 400 calc(15 * var(--u)) / 1.45 var(--font-text);
   color: #5f6368;
 }
 
@@ -478,35 +436,14 @@
 }
 
 .matrix {
-  width: min(100% - 40px, 832px);
+  width: var(--col);
   margin-inline: auto;
 }
 
 /* ---------- small screens ---------- */
 @media (max-width: 899px) {
-  .meta {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 24px;
-  }
-
   .diagrams {
     gap: 32px;
-  }
-
-  .funFinding {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    padding: 24px 20px;
-  }
-
-  .posters {
-    justify-content: center;
-  }
-
-  .poster img {
-    width: min(200px, 40vw);
-    height: auto;
   }
 
   .insights {
@@ -529,9 +466,15 @@
   }
 
   .modelImage,
-  .modelKey {
+  .modelKey,
+  .modelKey > div {
     position: static;
     width: auto;
+  }
+
+  .modelKey {
+    display: flex;
+    flex-direction: column;
   }
 
   .modelImage {

@@ -1,7 +1,8 @@
 /*
- * Three rows on one grid: 196px rail + 24px gutter + 460px of copy (Figma 508:2435).
- * Each rail is placed from its own row to the last one, so the rails overlap and
- * their sticky pieces stack up as you scroll.
+ * Three rows on one grid: a 150px rail + 24px gutter + the copy and panels, all
+ * inside the 680px reading column so nothing hangs out past the text. Each rail
+ * is placed from its own row to the last one, so the rails overlap and their
+ * sticky pieces stack up as you scroll.
  *
  * The stage holds its full 680px measure all the way down to 680px of viewport
  * rather than scaling with the page, so nothing in here crunches on the way;
@@ -16,27 +17,15 @@
 .rows {
   --pin: clamp(96px, 20vh, 200px);
   --u: calc(1cqw / 6.8);
-
-  /*
-   * The copy and the panels take the stage's whole 680px measure, centred on
-   * the page like every other section, and the ice cream hangs in the left
-   * margin beside them (Figma 787:116). The negative margin pulls the grid out
-   * of the centred column by the rail's 196px plus the air beside it, so the
-   * rail never takes any of the column's width.
-   *
-   * The air is Figma's 52px at 1440 and closes towards 24px as the window
-   * narrows, so the pieces keep clear of the section nav's labels in the same
-   * margin. Below 1160px there is no margin left to hang in; see the end.
-   */
-  --rail-air: clamp(24px, 47.5vw - 628px, 52px);
+  /* the cone was drawn for a 196px rail; it is drawn here at 150 */
+  --k: calc(150 / 196);
 
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
+  grid-template-columns: 150px minmax(0, 1fr);
   /* explicit rows, so a rail's `grid-row: n / -1` really does reach the last one */
   grid-template-rows: auto auto auto;
-  column-gap: var(--rail-air);
+  column-gap: 24px;
   row-gap: calc(80 * var(--u));
-  margin-left: calc(-196px - var(--rail-air));
 }
 
 .rail {
@@ -84,7 +73,7 @@
 .pin {
   position: sticky;
   top: var(--pin);
-  height: calc(259.5 * var(--u));
+  height: calc(259.5 * var(--k) * var(--u));
 }
 
 .piece {
@@ -96,24 +85,24 @@
 /* offsets from the shared drawing: scoop and sprinkles share an origin, the cone
    hangs 53.5 below it, so placing them at these tops rebuilds the whole cone */
 .cone {
-  top: calc(53.5 * var(--u));
-  left: calc(38 * var(--u));
-  width: calc(120 * var(--u));
+  top: calc(53.5 * var(--k) * var(--u));
+  left: calc(38 * var(--k) * var(--u));
+  width: calc(120 * var(--k) * var(--u));
 }
 
 .scoop,
 .sprinkles {
   top: 0;
-  left: calc(28 * var(--u));
-  width: calc(140 * var(--u));
+  left: calc(28 * var(--k) * var(--u));
+  width: calc(140 * var(--k) * var(--u));
 }
 
 /* ---------- caption ---------- */
 .caption {
   position: absolute;
-  top: calc(259.5 * var(--u));
-  left: 0;
-  right: 0;
+  top: calc(259.5 * var(--k) * var(--u));
+  left: -12px;
+  right: -12px;
   display: grid;
   font: var(--type-label);
   line-height: 1.5625;
@@ -177,26 +166,24 @@
   /* flex-start, or the recording is stretched to the panel's own height */
   align-items: flex-start;
   justify-content: center;
-  height: calc(640 * var(--u));
-  padding-top: calc(36 * var(--u));
+  padding: calc(32 * var(--u)) 0;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--sky-wash);
 }
 
 .phone {
-  width: calc(260 * var(--u));
+  width: calc(230 * var(--u));
   height: auto;
   border-radius: calc(28 * var(--u));
   box-shadow: 0 3px 16px rgb(0 0 0 / 0.12);
 }
 
 /*
- * Too narrow for the rail to hang beside the column. Rather than squeeze it
- * back into the column's width, each piece sits above its own row with its own
- * caption, and the copy and panels keep the full measure.
+ * Too narrow for the rail beside the copy: each piece sits above its own row
+ * with its own caption, and the copy and panels take the full width.
  */
-@media (max-width: 1159px) {
+@media (max-width: 719px) {
   .rows {
     display: flex;
     flex-direction: column;

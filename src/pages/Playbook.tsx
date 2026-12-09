@@ -3,13 +3,14 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import Lightbox from '../components/Lightbox'
 import SectionNav from '../components/SectionNav'
 import type { NavSection } from '../components/SectionNav'
-import { Callout, LoopVideo, NextProject, PullQuote, SectionHead } from '../components/CaseStudyParts'
+import { LoopVideo, NextProject, PullQuote, SectionHead } from '../components/CaseStudyParts'
 import journeyMap from '../assets/playbook/journey-map.webp'
 import matrix from '../assets/playbook/prioritization-matrix.webp'
 import heroHome from '../assets/playbook/hero-home.webp'
 import heroCompetitors from '../assets/playbook/hero-competitors.webp'
 import modelAnnotated from '../assets/playbook/model-annotated.webp'
-import stepFlow from '../assets/playbook/step-flow.webp'
+import stepFlow from '../assets/playbook/step-flow.mp4'
+import stepFlowPoster from '../assets/playbook/step-flow-poster.webp'
 import modelFinal from '../assets/playbook/model-final.mp4'
 import modelFinalPoster from '../assets/playbook/model-final-poster.webp'
 import privateWorkspace from '../assets/playbook/private-workspace.mp4'
@@ -29,6 +30,9 @@ import styles from './Playbook.module.css'
  * The beats run background → research → process → finals → reflections. The
  * explorations are the story here, so they come before the finished screens.
  */
+/* hidden for now; flip to true to bring "Design exploration #3" back */
+const SHOW_EXPLORATION_3 = false
+
 const SECTIONS: NavSection[] = [
   { id: 'background', label: 'Background' },
   { id: 'research', label: 'Research' },
@@ -51,77 +55,61 @@ export default function Playbook() {
 
   return (
     <article className={base.page}>
-      <header id="background" className={`${base.wide} ${base.hero} ${base.anchor}`}>
-        <div className={base.heroText}>
-          <h1 className={base.title}>Designing an AI tool to help investors get deals done faster</h1>
-          <p className={base.subtitle}>
-            Designing an AI tool to help investors get deals done faster.
-          </p>
-        </div>
-        <hr className={base.rule} />
+      <header id="background" className={`${base.col} ${base.hero} ${base.anchor}`}>
+        <p className={base.kicker}>Playbook M&amp;A · B2B SaaS · 2023–2024</p>
+        <h1 className={base.title}>Designing an AI tool to help investors get deals done 50% faster</h1>
+        <p className={base.subtitle}>
+          Closing deals is hard. M&amp;A professionals spend 80+ hours a week on manual tasks.
+          Playbook is an early-stage B2B startup using AI to streamline company evaluation and deal
+          execution for investors.
+        </p>
         <dl className={base.meta}>
           <div>
             <dt>Role</dt>
-            <dd>
-              Product designer
-              
-            </dd>
+            <dd>Founding product designer (contract)</dd>
           </div>
           <div>
-            <dt>Context</dt>
-            <dd>
-              Playbook M&A (contract role)
-              <br />
-              Aug 2023–March 2024
-            </dd>
+            <dt>Timeline</dt>
+            <dd>Aug 2023–Mar 2024</dd>
           </div>
           <div>
             <dt>Team</dt>
-            <dd>
-              Founder
-              <br />
-              Product Manager
-              <br />
-              Engineer
-              <br />
-              Designer
-            </dd>
+            <dd>Founder, PM, engineer, designer</dd>
           </div>
           <div>
-            <dt>Tools</dt>
-            <dd>Figma</dd>
+            <dt>Focus</dt>
+            <dd>Strategy, research, UX/UI</dd>
           </div>
         </dl>
       </header>
 
-      <div className={`${base.xwide} ${styles.heroArt}`}>
-        <p className={`${styles.pair} ${styles.heroPair}`}>
+      {/* the before-and-after, together on one quiet panel at the imagery width */}
+      <div className={`${base.wide} ${base.heroMedia} ${styles.heroPanel}`}>
+        <p className={`${styles.pair} ${styles.heroPair} ${styles.heroLabels}`}>
           <span>Before</span>
           <span>After</span>
         </p>
-        <img className={styles.heroShot} data-zoom src={heroHome} alt="The company profile before, on a dark sidebar with dense running text, and after, laid out in cards" width={2060} height={1007} />
-        <img className={styles.heroShot} data-zoom src={heroCompetitors} alt="The competitive landscape before, a ruled table on a gradient, and after, on a grey scale with filters and zebra rows" width={2060} height={745} loading="lazy" />
+        <img className={styles.heroShot} data-zoom src={heroHome} alt="The company profile before, on a dark sidebar with dense running text, and after, laid out in cards with a capital-raised chart and recent news" width={2400} height={629} />
+        <img className={styles.heroShot} data-zoom src={heroCompetitors} alt="The competitor research before, a page of bar charts and long text, and after, a competitive landscape table with filters and similarity scores" width={2400} height={629} loading="lazy" />
       </div>
 
       <div className={base.sections}>
         <section className={`${base.col} ${base.intro}`}>
-          <p className={base.lede}>
-            Closing deals is hard. M&amp;A professionals spend <strong>80+ hours a week</strong> on
-            manual tasks. Playbook is an early-stage software startup using AI to streamline company
-            evaluation and deal execution for investors.
-          </p>
-          <Callout label="What I did">
+          <div className={styles.whatIDid}>
+            <p className={base.eyebrow}>What I did</p>
             <ul className={styles.contributions}>
-              <li>Ran research that identified workflow and adoption barriers</li>
-              <li>
-                Helped shape product direction that set Playbook apart from
-                its competitors
-              </li>
+              <li>Led user research that identified workflow and adoption barriers</li>
               <li>
                 Redesigned the web app's information architecture and interface
               </li>
+              <li>
+              Shaped product direction to set Playbook apart from competitors
+              </li>
+              <li>
+                Designed and partnered with engineer to ship Playbook AI chat bot
+              </li>
             </ul>
-          </Callout>
+          </div>
         </section>
 
         <section className={`${base.wide} ${styles.spaced}`}>
@@ -137,20 +125,20 @@ export default function Playbook() {
               <strong>clunky and hard to scan</strong>.
             </p>
           </div>
-          <figure className={`${base.figure} ${styles.mid}`}>
-            <img className={base.figureImage} data-zoom src={journeyMap} alt="A customer journey map across pre-deal, deal is live and valuation, with rows for user actions, goals, tools, pain points and opportunities" width={1600} height={1134} loading="lazy" />
-            <figcaption>
-              I mapped the deal process end to end so the team could zoom out and see where else the
-              work broke down.
-            </figcaption>
-          </figure>
-          <figure className={`${base.figure} ${styles.mid}`}>
-            <img className={base.figureImage} data-zoom src={matrix} alt="A two-by-two of opportunities plotted by effort against value, sorted into do now, do next, do later and don’t do" width={1600} height={1129} loading="lazy" />
-            <figcaption>
-              Then a prioritization matrix, to advise the founder on which openings to take first.
-            </figcaption>
-          </figure>
         </section>
+
+        {/* the journey map and the matrix side by side, as wide as the before-and-after screens */}
+        <figure className={`${base.figure} ${base.xwide} ${styles.mapPair}`}>
+          <div className={styles.mapPairImages}>
+            <img className={base.figureImage} data-zoom src={journeyMap} alt="A customer journey map across pre-deal, deal is live and valuation, with rows for user actions, goals, tools, pain points and opportunities" width={1600} height={1134} loading="lazy" />
+            <img className={base.figureImage} data-zoom src={matrix} alt="A two-by-two of opportunities plotted by effort against value, sorted into do now, do next, do later and don’t do" width={1600} height={1129} loading="lazy" />
+          </div>
+          <figcaption>
+            I mapped the deal process end to end so the team could zoom out and identify the main
+            points of friction. I then used a prioritization matrix to advise the founder on which
+            openings to take first.
+          </figcaption>
+        </figure>
 
         <section id="research" className={`${base.col} ${base.block} ${base.tight} ${base.anchor}`}>
           <p className={base.eyebrow}>What the research said</p>
@@ -173,9 +161,8 @@ export default function Playbook() {
           </ul>
         </section>
 
-        <PullQuote className={base.col} attribution="—Interview participant" width={560}>
-          “This might have a bit more than Pitchbook or Crunchbase. I’m not sure how much I’d pay
-          given I have information on a lot of this already.”
+        <PullQuote className={base.col} attribution="—Associate, venture capital firm">
+          “The interface is a bit hard to scan, and doesn't add much more than Crunchbase or Pitchbook.”
         </PullQuote>
 
         {/* ---------- the explorations ---------- */}
@@ -183,29 +170,42 @@ export default function Playbook() {
           <div className={`${base.col} ${base.block}`}>
             <SectionHead
               eyebrow="Design exploration #1"
-              heading="Integrating the workflow into Excel"
+              heading="Designing a seamless modeling workflow"
             />
             <p className={base.copy}>
               Our hypothesis was that users needed something to automate their Excel models that would
-              save them hours. Testing showed that users wanted the automation, but preferred to stay in Excel.
+              save them hours. I designed a tool within Playbook's platform to test our hypothesis.
             </p>
           </div>
 
           <figure className={styles.art}>
             <p className={styles.artLabel}>Ver 1—Import and export</p>
-            <img className={base.figureImage} data-zoom src={modelAnnotated} alt="The transaction model output, annotated: the export button users never reached, an unclear input flow, and tables that scrolled sideways" width={2480} height={1543} loading="lazy" />
+            <img className={base.figureImage} data-zoom src={modelAnnotated} alt="The transaction model, annotated: the Export to Excel button users dropped off before reaching, ownership pie charts that made changes hard to compare between investors, and an input flow that left users unsure where to start" width={2480} height={1446} loading="lazy" />
           </figure>
 
-          <figure className={styles.art}>
+          <p className={`${base.col} ${base.copy}`}>
+            For the second iteration, I decided to simplify the complex user flow by testing a
+            step-flow approach, segmenting it into smaller, more manageable steps. I hypothesized
+            that the use of progressive disclosure would help reduce cognitive load.
+          </p>
+
+          <figure className={`${styles.art} ${styles.mid} ${styles.framed}`}>
             <p className={styles.artLabel}>Ver 2—Step flow</p>
-            <img className={base.figureImage} data-zoom src={stepFlow} alt="The same model broken into a long sequence of smaller screens" width={2600} height={730} loading="lazy" />
-            <figcaption className={styles.artNote}>
-              Progressive disclosure cut the cognitive load, but users abandoned the long process
-              halfway through — and still reached for Excel.
-            </figcaption>
+            <LoopVideo
+              src={stepFlow}
+              poster={stepFlowPoster}
+              label="The same model broken into six steps, from reading the cap table through transaction type, entry assumptions, investment detail and exit assumptions, before the model is built"
+              width={1590}
+              height={900}
+            />
           </figure>
 
-          <figure className={`${styles.art} ${styles.large} ${styles.beat}`}>
+          <p className={`${base.col} ${base.copy}`}>
+            Progressive disclosure cut the cognitive load, but users abandoned the long process
+            halfway through and still reached for Excel, the tool they were more familiar with.
+          </p>
+
+          <figure className={`${styles.art} ${styles.mid} ${styles.beat} ${styles.framed}`}>
             <p className={styles.artLabel}>Final—Excel plug-in</p>
             <LoopVideo
               src={modelFinal}
@@ -214,26 +214,25 @@ export default function Playbook() {
               width={1280}
               height={686}
             />
-            <figcaption className={styles.artNote}>
-              Rather than moving users off Excel, I proposed meeting them inside it. Despite the UI
-              constraints of the plug-in format, the flow mirrors the web app, so data transfers
-              without relearning anything.
-            </figcaption>
           </figure>
 
-          <div className={base.col}>
-            <Callout label="The breakthrough">
-              Users didn’t want to leave Excel. They wanted the new tool to make the Excel they
-              already had faster.
-            </Callout>
-          </div>
+          <p className={`${base.col} ${base.copy}`}>
+            Rather than moving users off Excel, I proposed meeting them inside it, with an
+            AI-powered Excel plug-in.
+          </p>
+
+          <PullQuote className={base.col} attribution="—Associate, private equity firm">
+            “This is super helpful for sense checking my work and for when I need to know
+            distributions quickly. I do think we need more automated
+            spreadsheets—it doesn’t make sense how manual a lot of this is!”
+          </PullQuote>
         </section>
 
         <section className={styles.exploration}>
           <div className={`${base.col} ${base.block}`}>
             <SectionHead
               eyebrow="Design exploration #2"
-              heading="Addressing trust in Document AI"
+              heading="Integrating an AI chat bot for quick but reliable answers"
             />
             <p className={base.copy}>
               While we could have changed the underlying technology to use on-premise software or
@@ -264,39 +263,43 @@ export default function Playbook() {
           </div>
         </section>
 
-        <section className={styles.exploration}>
-          <div className={`${base.col} ${base.block}`}>
-            <SectionHead
-              eyebrow="Design exploration #3"
-              heading="Making company data easier to scan"
-            />
-            <p className={base.copy}>
-              I started with gradient backgrounds and a glassmorphism effect to suit the AI
-              features. Users called it “cool, but slightly distracting”. I opted for simpler UI,
-              keeping the gradient and pops of color in areas like the data visualizations, logos,
-              AI features, and buttons.
-            </p>
-          </div>
+        {/* hidden for now: the UI and logo redesign (gradient, competitive landscape,
+            logo before-and-after). Flip SHOW_EXPLORATION_3 to true to bring it back. */}
+        {SHOW_EXPLORATION_3 && (
+          <section className={styles.exploration}>
+            <div className={`${base.col} ${base.block}`}>
+              <SectionHead
+                eyebrow="Design exploration #3"
+                heading="Making company data easier to scan"
+              />
+              <p className={base.copy}>
+                I started with gradient backgrounds and a glassmorphism effect to suit the AI
+                features. Users called it “cool, but slightly distracting”. I opted for simpler UI,
+                keeping the gradient and pops of color in areas like the data visualizations, logos,
+                AI features, and buttons.
+              </p>
+            </div>
 
-          <figure className={styles.art}>
-            <p className={`${styles.pair} ${styles.landscapePair}`}>
-              <span>First iteration</span>
-              <span>Final iteration</span>
-            </p>
-            <img className={base.figureImage} data-zoom src={competitiveLandscape} alt="The competitive landscape before and after, annotated: the gradient background and table rules removed, a grayscale palette, the gradient kept for AI, and zebra rows added" width={2480} height={994} loading="lazy" />
-          </figure>
+            <figure className={styles.art}>
+              <p className={`${styles.pair} ${styles.landscapePair}`}>
+                <span>First iteration</span>
+                <span>Final iteration</span>
+              </p>
+              <img className={base.figureImage} data-zoom src={competitiveLandscape} alt="The competitive landscape before and after, annotated: the gradient background and table rules removed, a grayscale palette, the gradient kept for AI, and zebra rows added" width={2480} height={994} loading="lazy" />
+            </figure>
 
-          <div className={base.col}>
-            <p className={base.copy}>
-              I also redesigned Playbook’s logo, using the gradient as its unique brand color to
-              represent AI technology and differentiate it from competitors with an older UI.
-            </p>
-          </div>
+            <div className={base.col}>
+              <p className={base.copy}>
+                I also redesigned Playbook’s logo, using the gradient as its unique brand color to
+                represent AI technology and differentiate it from competitors with an older UI.
+              </p>
+            </div>
 
-          <figure className={`${styles.art} ${styles.small}`}>
-            <img className={`${base.figureImage} ${styles.flat}`} data-zoom src={logoBeforeAfter} alt="The old Playbook wordmark beside the new one, annotated: two font styles with different cap heights, replaced by a vector P inside a book" width={1448} height={315} loading="lazy" />
-          </figure>
-        </section>
+            <figure className={`${styles.art} ${styles.small}`}>
+              <img className={`${base.figureImage} ${styles.flat}`} data-zoom src={logoBeforeAfter} alt="The old Playbook wordmark beside the new one, annotated: two font styles with different cap heights, replaced by a vector P inside a book" width={1448} height={315} loading="lazy" />
+            </figure>
+          </section>
+        )}
 
         <section id="final-designs" className={`${styles.exploration} ${base.anchor}`}>
           <div className={base.col}>
@@ -320,11 +323,6 @@ export default function Playbook() {
             feedback has been warm too, particularly on the plug-in and the competitor mapping tool.
           </p>
         </section>
-
-        <PullQuote className={base.col} attribution="—Playbook user" width={600}>
-          “This is super helpful for sense checking my work and for when I need to know
-          distributions really quickly.”
-        </PullQuote>
 
         <section className={base.learningsSection}>
           <div className={`${base.col} ${base.block} ${base.tight}`}>
@@ -357,7 +355,7 @@ export default function Playbook() {
         <p className={`${base.col} ${base.thanks}`}>Thank you for reading!</p>
 
         <NextProject
-          className={base.wide}
+          className={base.col}
           to="/work/recoolit"
           title="Taking a climate startup from survival to growth"
           image={recoolitHero}

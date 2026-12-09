@@ -3,6 +3,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import HeroTravelBlend from '../components/HeroTravelBlend'
 import IceCreamStack from '../components/IceCreamStack'
 import IdeaMatrix from '../components/IdeaMatrix'
+import Lightbox from '../components/Lightbox'
 import SectionNav from '../components/SectionNav'
 import { NextProject } from '../components/CaseStudyParts'
 import playbookHeroPoster from '../assets/playbook/hero-animation-poster.webp'
@@ -20,6 +21,7 @@ import iceCreamModel from '../assets/rtj/ice-cream-model.webp'
 import dd1Ver1 from '../assets/rtj/dd1-ver1.webp'
 import dd1Ver2 from '../assets/rtj/dd1-ver2.webp'
 import googleTeam from '../assets/rtj/google-team.webp'
+import base from '../styles/caseStudy.module.css'
 import styles from './RoadTripJam.module.css'
 
 /* the four beats the bottom rail steps through, in page order */
@@ -87,49 +89,35 @@ export default function RoadTripJam() {
 
   return (
     <article className={styles.page}>
-      <header id="background" className={`${styles.wide} ${styles.hero} ${styles.anchor}`}>
-        <div className={styles.heroText}>
-          <h1 className={styles.title}>Making road trips collaborative with Google Maps</h1>
-          <p className={styles.subtitle}>
-            Working with Google Maps to integrate Gemini into the platform for a collaborative road trip experience.
-          </p>
-        </div>
-        <hr className={styles.rule} />
-        <dl className={styles.meta}>
+      <header id="background" className={`${base.col} ${base.hero} ${styles.anchor}`}>
+        <p className={base.kicker}>Google Maps · UW MHCI+D capstone · 2026</p>
+        <h1 className={base.title}>Making road trips collaborative with Google Maps</h1>
+        <p className={base.subtitle}>
+          Working with Google Maps to integrate Gemini into the platform for a collaborative road trip experience.
+        </p>
+        <dl className={base.meta}>
           <div>
             <dt>Role</dt>
             <dd>Product designer</dd>
           </div>
           <div>
-            <dt>Context</dt>
-            <dd>
-              UW MHCI+D Master’s Capstone,
-              <br />
-              Feb–August 2026
-            </dd>
+            <dt>Timeline</dt>
+            <dd>Feb–Aug 2026</dd>
           </div>
           <div>
             <dt>Team</dt>
-            <dd>
-              Kelley Yu
-              <br />
-              Winnie Cheng
-              <br />
-              Rakshit Keswani
-              <br />
-              Josephine Waliman
-            </dd>
+            <dd>Kelley Yu, Winnie Cheng, Rakshit Keswani, Josephine Waliman</dd>
           </div>
           <div>
-            <dt>My Contributions</dt>
-            <dd>Feature prioritization
-               <br /> Concept testing
-               <br /> Prototyping
-               <br /> Motion design</dd>
+            <dt>My contributions</dt>
+            <dd>Feature prioritization, concept testing, prototyping, motion design</dd>
           </div>
         </dl>
-        <HeroTravelBlend />
       </header>
+
+      <div className={`${styles.col} ${base.heroMedia}`}>
+        <HeroTravelBlend />
+      </div>
 
       <div className={styles.sections}>
         <section className={`${styles.col} ${styles.intro}`}>
@@ -177,7 +165,7 @@ export default function RoadTripJam() {
           </figure>
         </section>
 
-        <section id="research" className={`${styles.wide} ${styles.funFinding} ${styles.anchor}`}>
+        <section id="research" className={`${styles.col} ${styles.funFinding} ${styles.anchor}`}>
           <div className={styles.funFindingText}>
             <SectionHead eyebrow="Fun finding" heading="Recruiting Gen Z required thinking like Gen Z" level="h3" />
             <p className={styles.small}>
@@ -189,11 +177,11 @@ export default function RoadTripJam() {
           <div className={styles.posters}>
             <figure className={styles.poster}>
               <figcaption>Poster A</figcaption>
-              <img src={posterA} alt="The first recruitment poster: a scenic road trip photo" width={200} height={283} />
+              <img data-zoom src={posterA} alt="The first recruitment poster: a scenic road trip photo" width={200} height={283} />
             </figure>
             <figure className={styles.poster}>
               <figcaption>Poster B</figcaption>
-              <img src={posterB} alt="The Gen-Z recruitment poster: a meme-styled layout" width={200} height={283} />
+              <img data-zoom src={posterB} alt="The Gen-Z recruitment poster: a meme-styled layout" width={200} height={283} />
             </figure>
           </div>
         </section>
@@ -234,7 +222,7 @@ export default function RoadTripJam() {
         </section>
 
  
-          <PullQuote className={styles.col} attribution="—Interview Participant 3" width={512}>
+          <PullQuote className={styles.col} attribution="—Interview Participant 3">
              “I trust recommendations from another person, 100 times over AI.”
            </PullQuote>
 
@@ -269,19 +257,19 @@ export default function RoadTripJam() {
               <span className={`${styles.modelRule} ${styles.modelRule2}`} />
               <span className={`${styles.modelRule} ${styles.modelRule3}`} />
               <dl className={styles.modelKey}>
-                <div>
+                <div className={styles.modelItem1}>
                   <dt>
                     <span className={styles.sprinklesKey}>Sprinkles:</span> Spontaneous Discovery
                   </dt>
                   <dd>Unexpected detours and memorable moments</dd>
                 </div>
-                <div>
+                <div className={styles.modelItem2}>
                   <dt>
                     <span className={styles.scoopKey}>Ice Cream:</span> Human Connection
                   </dt>
                   <dd>Conversation, bonding, shared experiences</dd>
                 </div>
-                <div>
+                <div className={styles.modelItem3}>
                   <dt>
                     <span className={styles.coneKey}>Cone:</span> Support and Alignment
                   </dt>
@@ -319,7 +307,7 @@ export default function RoadTripJam() {
           </figure>
         </section>
 
-        <PullQuote className={styles.col} attribution="—Sr. Staff Design Manager @ Google" width={490}>
+        <PullQuote className={styles.col} attribution="—Sr. Staff Design Manager @ Google">
           “It’s a fresh perspective on a very, frankly, old product.”
         </PullQuote>
 
@@ -359,7 +347,7 @@ export default function RoadTripJam() {
 
 
         <NextProject
-          className={styles.wide}
+          className={styles.col}
           to="/work/playbook"
           title="Designing an AI tool to help investors get deals done faster"
           image={playbookHeroPoster}
@@ -367,6 +355,7 @@ export default function RoadTripJam() {
       </div>
 
       <SectionNav sections={SECTIONS} />
+      <Lightbox />
     </article>
   )
 }
@@ -404,7 +393,6 @@ function PullQuote({
 }) {
   return (
     <figure className={`${styles.quote} ${className}`}>
-      <span className={styles.quoteMark} aria-hidden="true" />
       <blockquote style={width ? { maxWidth: `calc(${width} * var(--s))` } : undefined}>{children}</blockquote>
       <figcaption>{attribution}</figcaption>
     </figure>

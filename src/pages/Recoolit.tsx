@@ -95,16 +95,14 @@ export default function Recoolit() {
 
   return (
     <article className={base.page}>
-      <header id="background" className={`${base.wide} ${base.hero} ${base.anchor}`}>
-        <div className={base.heroText}>
-          <h1 className={base.title}>Taking a climate startup from survival to growth</h1>
-          <p className={base.subtitle}>
-            Recoolit is a climate tech startup that captures and destroys harmful refrigerant waste
-            from cooling devices. I helped redesign their website to gain customers and investors.
-          </p>
-        </div>
-        <hr className={base.rule} />
-        <dl className={`${base.meta} ${styles.meta}`}>
+      <header id="background" className={`${base.col} ${base.hero} ${base.anchor}`}>
+        <p className={base.kicker}>Recoolit · Climate tech · 2023</p>
+        <h1 className={base.title}>Taking a climate startup from survival to growth</h1>
+        <p className={base.subtitle}>
+          Recoolit is a climate tech startup that captures and destroys harmful refrigerant waste
+          from cooling devices. I helped redesign their website to gain customers and investors.
+        </p>
+        <dl className={base.meta}>
           <div>
             <dt>Role</dt>
             <dd>UX designer (contractor)</dd>
@@ -138,7 +136,7 @@ export default function Recoolit() {
         </dl>
       </header>
 
-      <div className={`${base.xwide} ${styles.heroArt}`}>
+      <div className={`${base.wide} ${base.heroMedia}`}>
         <img
           className={styles.heroShot}
           data-zoom
@@ -194,7 +192,7 @@ export default function Recoolit() {
           </p>
         </section>
 
-        <PullQuote className={base.col} attribution="—Usability test participant" width={560}>
+        <PullQuote className={base.col} attribution="—Usability test participant">
           “It has about 3x too many words!”
         </PullQuote>
 
@@ -566,7 +564,7 @@ export default function Recoolit() {
             </p>
           </div>
 
-          <PullQuote className={base.col} attribution="—Usability test participant" width={560}>
+          <PullQuote className={base.col} attribution="—Usability test participant">
             “I can’t tell if this is a real company”
           </PullQuote>
 
@@ -692,7 +690,7 @@ export default function Recoolit() {
         <p className={`${base.col} ${base.thanks}`}>Thank you for reading!</p>
 
         <NextProject
-          className={base.wide}
+          className={base.col}
           to="/work/road-trip-jam"
           title="Making road trips collaborative with Google Maps"
           image={roadTripHero}

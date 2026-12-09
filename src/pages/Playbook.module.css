@@ -8,11 +8,19 @@
  * outside the header rather than inside it, so it can run wider than the 1030
  * the writing is set on.
  */
-.heroArt {
+/* the before-and-after, together on one quiet panel */
+.heroPanel {
   display: flex;
   flex-direction: column;
-  gap: calc(28 * var(--s));
-  margin-top: calc(36 * var(--s));
+  gap: max(16px, calc(24 * var(--s)));
+  padding: max(20px, calc(36 * var(--s))) max(16px, calc(32 * var(--s)));
+  border-radius: 16px;
+  background: #f5f5f3;
+}
+
+.heroLabels {
+  font: var(--type-label);
+  color: var(--ink);
 }
 
 /*
@@ -38,12 +46,12 @@
   grid-column: 4;
 }
 
-/* the hero stacks: screens at 0–51.7% and 55.1–100% */
+/* the hero stacks: screens at 1.1–51.5% and 56.6–98.8% */
 .heroPair {
-  --lead: 0%;
-  --left: 51.7%;
-  --mid: 3.4%;
-  --right: 44.9%;
+  --lead: 1.1%;
+  --left: 50.4%;
+  --mid: 5.1%;
+  --right: 42.2%;
 }
 
 /* the competitive landscape: screens at 14–47.9% and 50.2–84% */
@@ -71,6 +79,13 @@
 }
 
 /* the three lines under "what I did" */
+/* "What I did": a label and a short list, as plain text with no box around it */
+.whatIDid {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--s));
+}
+
 .contributions {
   display: flex;
   flex-direction: column;
@@ -82,7 +97,7 @@
 }
 
 .contributions li::marker {
-  color: var(--amber-ink);
+  color: var(--ink);
 }
 
 /*
@@ -135,6 +150,41 @@
 /* artwork that would overwhelm the page at the full measure */
 .mid {
   width: var(--card);
+}
+
+/*
+ * The journey map and the prioritization matrix, side by side across the same
+ * width as the before-and-after screens at the top, with one caption for both.
+ * They are near enough the same shape that two even columns line them up.
+ */
+.mapPair figcaption {
+  max-width: max(544px, calc(760 * var(--s)));
+  margin-inline: auto;
+}
+
+.mapPairImages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: calc(28 * var(--s));
+}
+
+@media (max-width: 767px) {
+  .mapPairImages {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/*
+ * A recording whose screen is the whole frame (Ver 2 and the Excel plug-in):
+ * rounded corners and a soft, close shadow lift it off the page like a window.
+ */
+.framed video {
+  border-radius: max(8px, calc(12 * var(--s)));
+  box-shadow:
+    0 1px 3px rgb(31 75 69 / 0.08),
+    0 6px 18px rgb(31 75 69 / 0.12);
 }
 
 /* artwork held to the width of the writing */

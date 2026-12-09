@@ -10,9 +10,9 @@
   --col:  min(100% - 40px, max(544px, calc(680 * var(--s))));
   --wide: min(100% - 40px, max(544px, calc(1030 * var(--s))));
   --card: min(100% - 40px, max(544px, calc(832 * var(--s))));
-  /* artwork that wants more room than the 1030 column: the finished screens,
-     the before-and-afters, the annotated plates */
-  --xwide: min(100% - 40px, max(544px, calc(1240 * var(--s))));
+  /* once wider artwork (1240); now held to the imagery width, so nothing on a
+     case study runs under the side nav at the left edge of the window */
+  --xwide: var(--wide);
   --gap:  max(56px, calc(80 * var(--s)));
 
   /* Body 2 and Body 3 lead at 1.6 and 1.5625 in a case study; the home page
@@ -157,27 +157,23 @@
 }
 
 /* ---------- pull quote ---------- */
+/* a thin ember rule down the left, with the quote and its source left-aligned */
 .quote {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: calc(16 * var(--s));
   margin: 0;
-  text-align: center;
-}
-
-.quoteMark {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ember);
+  padding-left: max(16px, calc(24 * var(--s)));
+  border-left: 2px solid var(--ember);
+  text-align: left;
 }
 
 .quote blockquote {
   margin: 0;
   font: var(--type-quote);
   color: var(--charcoal);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .quote figcaption {
@@ -186,70 +182,75 @@
 }
 
 /* ---------- hero ---------- */
+/*
+ * The header sits on the reading column, so the kicker, title, subtitle and
+ * facts share one left edge with the writing below. It starts close under the
+ * site nav: the title is the first thing read, not something scrolled to.
+ */
 .hero {
   display: flex;
   flex-direction: column;
-  gap: calc(36 * var(--s));
-  padding-top: max(40px, calc(117 * var(--s)));
+  padding-top: max(24px, calc(48 * var(--s)));
 }
 
-.heroText {
-  display: flex;
-  flex-direction: column;
-  gap: calc(24 * var(--s));
+/* company · kind of work · year, in small green capitals above the title */
+.kicker {
+  margin: 0 0 max(12px, calc(16 * var(--s)));
+  font: var(--type-eyebrow-sm);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--green);
 }
 
 .title {
+  margin: 0;
   font: var(--type-headline);
   letter-spacing: var(--tracking-headline);
-  /* the sans runs wider than the serif did, so a long title is evened out
-     over its lines rather than leaving one word on the last */
-  text-wrap: balance;
+  /* fills the full width of the column, while still keeping a single word
+     from being left alone on the last line */
+  text-wrap: pretty;
   color: var(--charcoal);
 }
 
-/* the line under the title runs the full width of the header rather than
-   breaking early, so it reads as one sentence. Body 1, 20px. */
+/* supporting, not competing: body size in the secondary grey */
 .subtitle {
-  font: 400 var(--size-title) / 1.4 var(--font-text);
-  color: var(--charcoal);
-}
-
-.rule {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-}
-
-/*
- * The four columns keep the proportions they were drawn at, but take the
- * measure as fractions rather than fixed widths — so as the window narrows the
- * gap gives way first, down to 4px, and the writing stays on its lines.
- */
-/*
- * The first two fields hold a role and a date, so they are given exactly the
- * width of what they say; the last two hold prose and share everything left
- * over. Fixed shares had it backwards — the date drew the widest column and
- * the contributions the narrowest, so the writing ran down in a ribbon.
- */
-.meta {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: max(4px, calc(40 * var(--s)));
-  row-gap: calc(24 * var(--s));
-  margin: 0;
-}
-
-.meta dt {
-  font: var(--type-label);
+  margin: max(14px, calc(18 * var(--s))) 0 0;
+  font: 400 var(--size-body) / 1.6 var(--font-text);
   color: var(--ink);
 }
 
+/* the facts, as one quiet row of four between two hairlines. Role and timeline
+   are short; the last two can run to a sentence, so they get more of the row */
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  column-gap: max(16px, calc(24 * var(--s)));
+  row-gap: 16px;
+  margin: max(24px, calc(32 * var(--s))) 0 0;
+  padding: max(14px, calc(18 * var(--s))) 0;
+  border-block: 1px solid var(--border);
+}
+
+.meta dt {
+  font: 400 var(--size-micro) / 1.4 var(--font-text);
+  color: var(--stone);
+}
+
 .meta dd {
-  margin: calc(6 * var(--s)) 0 0;
-  font: var(--type-body);
+  margin: 4px 0 0;
+  font: 500 max(14px, calc(15 * var(--s))) / 1.45 var(--font-text);
   color: var(--charcoal);
+}
+
+@media (max-width: 640px) {
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* the picture under the header, at the imagery width */
+.heroMedia {
+  margin-top: max(32px, calc(48 * var(--s)));
 }
 
 /* ---------- intro ---------- */
@@ -401,13 +402,32 @@
 }
 
 /* ---------- the hand-off to the next case study ---------- */
+/*
+ * A card on the reading column: the label, then the next project's picture,
+ * title and arrow. The link stretches over the whole card, so the card is one
+ * click target, and the card warms and lifts a little when pointed at.
+ */
 .nextProject {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: calc(16 * var(--s));
+  align-items: flex-start;
+  gap: max(10px, calc(12 * var(--s)));
   margin-top: calc(40 * var(--s));
-  text-align: center;
+  padding: max(16px, calc(20 * var(--s))) max(16px, calc(24 * var(--s)));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.7);
+  text-align: left;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.nextProject:hover,
+.nextProject:focus-within {
+  border-color: var(--ember);
+  box-shadow: var(--shadow-warm);
 }
 
 .nextLabel {
@@ -416,10 +436,11 @@
 }
 
 .nextLink {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: calc(16 * var(--s));
-  font: var(--type-section);
+  width: 100%;
+  gap: max(12px, calc(16 * var(--s)));
+  font: 500 var(--size-title) / 1.35 var(--font-text);
   color: var(--charcoal);
   text-align: left;
   text-decoration: none;
@@ -445,9 +466,30 @@
   object-fit: cover;
 }
 
-.nextLink:hover,
+/* the whole card is the link */
+.nextLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
 .nextLink:focus-visible {
-  color: var(--ember);
+  outline: none;
+}
+
+.nextLink:focus-visible::after {
+  outline: 2px solid var(--ember-deep);
+  outline-offset: 3px;
+}
+
+.nextProject:hover .nextLink,
+.nextLink:focus-visible {
+  color: var(--ember-deep);
+}
+
+.nextTitle {
+  flex: 1;
 }
 
 .nextLink svg {
@@ -458,19 +500,18 @@
   transition: transform 0.18s ease;
 }
 
-.nextLink:hover svg {
+.nextProject:hover .nextLink svg {
   transform: translateX(4px);
 }
 
 @media (max-width: 899px) {
   .nextLink {
     flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nextProject,
   .nextLink,
   .nextLink svg {
     transition: none;

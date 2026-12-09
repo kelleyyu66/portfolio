@@ -84,28 +84,31 @@
   --frame: min(100%, 1440px);
 
   /*
-   * Type scale: six sizes — 16 · 18 · 20 · 28 · 44 · 68 at 1440.
+   * Type scale at 1440: 14 · 15 · 17 · 20 · 24 · 38 for reading and case
+   * studies, 44 · 60 · 68 for the display serif.
+   * Body stays 17 (never under 16) at a 1.6 lead on a 680 column, so lines
+   * run about 75 characters: smaller would start to cost readability.
    * Named after the Figma text styles; see TYPE_STYLE_GUIDE.md.
    * Sizes shrink with the viewport but never below the first value.
    */
   --size-display-lg: max(44px, calc(68 * var(--s)));
   --size-display-md: max(32px, calc(44 * var(--s)));
   --size-display-sm: max(36px, calc(60 * var(--s)));
-  --size-headline:   max(32px, calc(52 * var(--s)));   /* case study titles, a step under the hero */
-  --size-quote:      max(26px, calc(36 * var(--s)));
-  --size-section:    max(22px, calc(28 * var(--s)));
+  --size-headline:   max(28px, calc(38 * var(--s)));   /* case study titles, a step under the hero */
+  --size-quote:      max(21px, calc(24 * var(--s)));
+  --size-section:    max(21px, calc(24 * var(--s)));
   --size-title:      max(18px, calc(20 * var(--s)));
-  --size-body:       max(16px, calc(18 * var(--s)));
-  --size-label:      max(14px, calc(16 * var(--s)));
+  --size-body:       max(16px, calc(17 * var(--s)));
+  --size-label:      max(14px, calc(15 * var(--s)));
   --size-micro:      max(13px, calc(14 * var(--s)));
 
   --type-display-lg: italic 700 var(--size-display-lg) / 1.15 var(--font-display);
   --type-display-md: italic 700 var(--size-display-md) / 1.2  var(--font-display);
   --type-display-sm: italic 700 var(--size-display-sm) / 1.2  var(--font-display);
   /* a case study's title: the Header 1 size, set upright in the text face */
-  --type-headline:   600 var(--size-headline) / 1.15 var(--font-text);
-  --type-quote:      italic 600 var(--size-quote)      / 1.1  var(--font-display);
-  --type-section:    500 var(--size-section) / 1.1   var(--font-text);
+  --type-headline:   600 var(--size-headline) / 1.2 var(--font-text);
+  --type-quote:      italic 600 var(--size-quote)      / 1.25 var(--font-display);
+  --type-section:    500 var(--size-section) / 1.25  var(--font-text);
   --type-subsection: 500 var(--size-title)   / 1.3   var(--font-text);
   --type-graph:      500 var(--size-body)    / 1.348 var(--font-text);
   --type-title:      600 var(--size-title)   / 1.348 var(--font-text);

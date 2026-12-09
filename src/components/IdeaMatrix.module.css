@@ -159,7 +159,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 calc(14 * var(--u)) / 1.348 var(--font-text);
+  font: 400 max(12px, calc(14 * var(--u))) / 1.348 var(--font-text);
   color: var(--charcoal);
 }
 
@@ -234,12 +234,12 @@
 }
 
 .overlayBody {
-  font: 400 calc(14 * var(--u)) / 1.348 var(--font-text);
+  font: 400 max(12px, calc(14 * var(--u))) / 1.348 var(--font-text);
   color: var(--charcoal);
 }
 
 /* the frame sets this in --ember, which only reaches 3:1 on white at 14px */
 .overlayReason {
-  font: 400 calc(14 * var(--u)) / 1.348 var(--font-text);
+  font: 400 max(12px, calc(14 * var(--u))) / 1.348 var(--font-text);
   color: var(--ember-deep);
 }

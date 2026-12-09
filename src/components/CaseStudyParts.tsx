@@ -64,7 +64,6 @@ export function PullQuote({
 }) {
   return (
     <figure className={`${styles.quote} ${className}`}>
-      <span className={styles.quoteMark} aria-hidden="true" />
       <blockquote style={width ? { maxWidth: `calc(${width} * var(--s))` } : undefined}>
         {children}
       </blockquote>
