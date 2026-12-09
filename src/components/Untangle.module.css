@@ -1,0 +1,79 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.line {
+  fill: none;
+  stroke: #1d1c1a;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.32;
+  transition: opacity 0.6s ease;
+}
+
+.wrap[data-ordered] .line {
+  opacity: 0.18;
+}
+
+.dot {
+  fill: #1d1c1a;
+}
+
+.heart {
+  fill: #e4572e;
+  transition: r 0.3s ease;
+}
+
+.svg:hover .heart {
+  r: 6.5;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(29 28 26 / 0.14);
+  font: 400 13px / 1.4 'DM Mono', ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  color: #5c5a55;
+}
+
+.button {
+  padding: 6px 12px;
+  border: 1px solid rgb(29 28 26 / 0.2);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: #1d1c1a;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: #1d1c1a;
+  background: #1d1c1a;
+  color: #f4f1ea;
+}
+
+.button:focus-visible {
+  outline: 2px solid #b8441d;
+  outline-offset: 3px;
+}

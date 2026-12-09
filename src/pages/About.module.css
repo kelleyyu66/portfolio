@@ -91,9 +91,11 @@
   gap: calc(22 * var(--s));
 }
 
+/* the same soft, upright Fraunces as the home page's hello */
 .title {
-  font: var(--type-display-sm);
-  letter-spacing: var(--tracking-display);
+  font: 400 max(36px, calc(56 * var(--s))) / 1.1 var(--font-soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  letter-spacing: -0.015em;
   color: var(--heading);
 }
 

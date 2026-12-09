@@ -17,25 +17,51 @@ import styles from './Home.module.css'
 /* The koi's lap round each other, in ms; it matches the CSS. */
 const KOI_SWIM_MS = 4600
 
-/* How long after landing the frog says hello, in ms. */
-const GREETING_DELAY_MS = 2000
+const TRAITS = [
+  { word: 'Grounded', line: 'I start from what people actually do, not what we assume they do.', glyph: 'ground' },
+  { word: 'Caring', line: 'Every screen has a person on the other side of it. I design for them.', glyph: 'heart' },
+  { word: 'Systems-minded', line: 'Zoom out to see the whole, then make each part simpler.', glyph: 'nodes' },
+  { word: 'Playful', line: 'A little delight, left where people least expect it.', glyph: 'squiggle' },
+] as const
 
-/* What the frog says a moment after you land, pointing you on down the page. */
-const GREETING = (
-  <span>
-    Oh hi, thanks for hopping by!
-    <br />
-    <span className={styles.nudge}>
-      Scroll to see more projects
-      <svg className={styles.arrow} viewBox="0 0 12 14" aria-hidden="true">
-        <path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" />
+/* a small line drawing for each trait; each one does its own thing on hover */
+function Glyph({ kind }: { kind: (typeof TRAITS)[number]['glyph'] }) {
+  const cls = `${styles.glyph} ${styles[`glyph_${kind}`]}`
+  if (kind === 'ground')
+    return (
+      <svg viewBox="0 0 48 48" className={cls} aria-hidden="true">
+        <circle cx="24" cy="18" r="7" />
+        <path d="M6 38c6-3 12-3 18 0s12 3 18 0" />
       </svg>
-    </span>
-  </span>
-)
+    )
+  if (kind === 'heart')
+    return (
+      <svg viewBox="0 0 48 48" className={cls} aria-hidden="true">
+        <path d="M24 39s-14-8.4-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 20c0 10.6-14 19-14 19z" />
+      </svg>
+    )
+  if (kind === 'nodes')
+    return (
+      <svg viewBox="0 0 48 48" className={cls} aria-hidden="true">
+        <path d="M12 14L36 14M12 14L24 34M36 14L24 34" />
+        <circle cx="12" cy="14" r="4" />
+        <circle cx="36" cy="14" r="4" />
+        <circle cx="24" cy="34" r="4" />
+      </svg>
+    )
+  return (
+    <svg viewBox="0 0 48 48" className={cls} aria-hidden="true">
+      <path d="M6 28c5-10 9-10 12 0s7 10 12 0 9-10 12 0" />
+    </svg>
+  )
+}
 
 export default function Home() {
   useDocumentTitle('Kelley Yu — Product Designer')
+
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // the frog says hello while it is pointed at
   const [frogHovered, setFrogHovered] = useState(false)
   /*
    * The koi's lap, started by the pointer arriving over them. It runs to the
@@ -44,28 +70,20 @@ export default function Home() {
   const [swimming, setSwimming] = useState(false)
   const swimTimer = useRef(0)
   const startSwim = () => {
-    if (swimming || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (swimming || reduced()) return
     setSwimming(true)
     swimTimer.current = window.setTimeout(() => setSwimming(false), KOI_SWIM_MS)
   }
   useEffect(() => () => clearTimeout(swimTimer.current), [])
 
-  // the frog speaks up on its own a moment after landing, and stays talking
-  const [greeted, setGreeted] = useState(false)
-  useEffect(() => {
-    const timer = window.setTimeout(() => setGreeted(true), GREETING_DELAY_MS)
-    return () => clearTimeout(timer)
-  }, [])
-
-  /* the bubble's nudge: glide down to the work, or jump if motion is unwelcome */
+  /* "dive in": glide down to the work, or jump if motion is unwelcome */
   const scrollToWork = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     document
       .getElementById('featured-projects')
-      ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      ?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' })
   }
 
-  // the two-column grid stacks projects down the columns: even left, odd right
+  // the two columns stack projects down the page: even left, odd right
   const columns = [
     featuredProjects.filter((_, i) => i % 2 === 0),
     featuredProjects.filter((_, i) => i % 2 === 1),
@@ -75,10 +93,10 @@ export default function Home() {
     <>
       <section className={styles.hero}>
         <div className={styles.intro}>
-          <h1 className={styles.title}>hi! I’m kelley. </h1>
+          <h1 className={styles.title}>hi! I’m kelley.</h1>
           <p className={styles.tagline}>
-            {/* the space survives when the break is dropped on a narrow screen */}
-            A product designer with a pond full of ideas and the curiosity to dive deep.
+            A product designer with a <span className={styles.pondWord}>pond</span> full of ideas and the
+            curiosity to <span className={styles.pondWord}>dive deep</span>.
           </p>
           <p className={styles.bio}>
             A recent graduate from{' '}
@@ -111,13 +129,19 @@ export default function Home() {
             </a>
             .
           </p>
+          <button type="button" className={styles.dive} onClick={scrollToWork}>
+            <span>dive in</span>
+            <svg viewBox="0 0 12 14" aria-hidden="true">
+              <path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" />
+            </svg>
+          </button>
         </div>
       </section>
 
       {/*
-       * The pond is a band of water and nothing else now: the surface, the
-       * things floating on it, and the frog's hello. Nothing here is content,
-       * so the whole band is kept out of the accessibility tree.
+       * The pond is a band of water and nothing else: the surface, the things
+       * floating on it, and the frog's hello. Nothing here is content, so the
+       * whole band is kept out of the accessibility tree.
        */}
       <section className={styles.pond} aria-hidden="true">
         <WaterSurface />
@@ -145,46 +169,45 @@ export default function Home() {
           <img className={`${styles.decor} ${styles.lilyStem}`} src={lilyStem} alt="" />
         </div>
 
-        {/*
-         * The frog's hello, on its own layer over the same 1440 frame as the
-         * decorations: it is drawn only while the pointer is on the frog. That
-         * makes it decoration rather than content — there is no way to reach it
-         * without a pointer — so it is kept out of the accessibility tree and
-         * says nothing the page doesn't say elsewhere.
-         */}
-        <div className={styles.speech} data-show={greeted || frogHovered || undefined}>
-          {/*
-           * The whole bubble is the tap target for "scroll to see more", not
-           * just the words, so it's easy to hit. It stays out of the tab order:
-           * the nav's "work" link already goes to the same place by keyboard.
-           */}
-          <button type="button" className={styles.bubble} tabIndex={-1} onClick={scrollToWork}>
+        {/* the frog's hello, drawn only while the pointer is on the frog */}
+        <div className={styles.speech} data-show={frogHovered || undefined}>
+          <span className={styles.bubble}>
             <img className={styles.bubbleArt} src={speechBubble} alt="" />
-            <span className={styles.lines}>{GREETING}</span>
-          </button>
+            <span className={styles.lines}>Oh hi! Thanks for hopping by.</span>
+          </span>
         </div>
       </section>
 
       {/*
-       * The work, on sand. It used to float on the water, in white; the water
-       * is too pale to carry white type now, so the cards came ashore.
-       */}
-      {/*
-       * No visible heading any more, so the section carries the name itself —
-       * and keeps the id, because the nav's "work" link points at it.
+       * The work, with the right column stepped down so the spread reads as a
+       * path. It keeps the id: the nav's "work" link points here.
        */}
       <section id="featured-projects" className={styles.projects} aria-label="Featured projects">
         <div className={styles.grid}>
-          {columns.map((column, i) => (
-            <div key={i} className={styles.column}>
-              {/* delayStep is the column, not the card's place in the list, so
-                  a row surfaces left first and then right */}
-              {column.map((project) => (
-                <ProjectCard key={project.slug} project={project} tone="sand" delayStep={i} />
+          {columns.map((column, c) => (
+            <div key={c} className={styles.column}>
+              {/* delayStep is the column, so a row surfaces left first and then right */}
+              {column.map((p) => (
+                <ProjectCard key={p.slug} project={p} tone="sand" delayStep={c} />
               ))}
             </div>
           ))}
         </div>
+      </section>
+
+      <section className={styles.traits} aria-labelledby="traits-heading">
+        <h2 id="traits-heading" className={styles.sectionTitle}>
+          How I work
+        </h2>
+        <ul className={styles.traitGrid}>
+          {TRAITS.map((t) => (
+            <li key={t.word} className={styles.trait} tabIndex={0}>
+              <Glyph kind={t.glyph} />
+              <p className={styles.traitWord}>{t.word}</p>
+              <p className={styles.traitLine}>{t.line}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   )

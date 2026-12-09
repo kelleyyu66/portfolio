@@ -493,3 +493,16 @@
     display: none;
   }
 }
+
+/*
+ * TRIAL: every title on this case study in Fraunces, the home page's soft
+ * serif, to see how it carries over. The small green eyebrows stay as they
+ * are; only the font family changes, not the sizes or weights.
+ */
+.page :is(h1, h2, h3, h4):not(.eyebrow),
+.page .cardTitle,
+.page :global([class*='cardTitle']),
+.page :global([class*='nextTitle']) {
+  font-family: var(--font-soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+}

@@ -9,13 +9,18 @@ import Playbook from './pages/Playbook'
 import Recoolit from './pages/Recoolit'
 import PlantBased from './pages/PlantBased'
 import About from './pages/About'
+import LandingV2 from './pages/LandingV2'
+import HomeV2 from './pages/HomeV2'
 
 export default function App() {
   return (
     <Routes>
+      {/* a draft of a new landing page: not linked anywhere, and outside the site chrome */}
+      <Route path="mockup/landing-v2" element={<LandingV2 />} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="mockup/split-hero" element={<HomeSplit />} />
+        <Route path="mockup/home-v2" element={<HomeV2 />} />
         <Route path="work" element={<Placeholder title="work" />} />
         {/* written pages; the rest still use the template */}
         <Route path="work/road-trip-jam" element={<RoadTripJam />} />

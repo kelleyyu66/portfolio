@@ -1,0 +1,557 @@
+/*
+ * Home v2 — the pond, polished. Fraunces (soft, a little wonky) carries the
+ * name and headings, Rethink Sans the reading, DM Mono the small labels.
+ */
+.page {
+  --soft: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --mono: 'DM Mono', ui-monospace, 'SF Mono', monospace;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- hero: the name large on the left, the story on the right ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  /* both blocks start on one line: "hi! I'm" and the tagline share a top */
+  align-items: start;
+  gap: max(32px, calc(72 * var(--s)));
+  width: min(100% - 40px, calc(1200 * var(--s)));
+  margin: 0 auto;
+  /* room under the story before the water, so the hero can breathe */
+  padding: max(40px, calc(88 * var(--s))) 0 max(56px, calc(112 * var(--s)));
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  color: var(--forest);
+}
+
+.hi {
+  font: italic 400 max(26px, calc(40 * var(--s))) / 1 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  color: var(--olive);
+  margin-left: 0.08em;
+}
+
+.name {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  width: fit-content;
+  font: 600 max(64px, calc(124 * var(--s))) / 0.95 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  letter-spacing: -0.035em;
+}
+
+/* each letter surfaces in turn when the page arrives, and bobs when pointed at */
+.ch {
+  display: inline-block;
+  transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch {
+    animation: surface 0.9s var(--spring) calc(var(--i) * 70ms + 150ms) both;
+  }
+
+  .name:hover .ch {
+    animation: bob 0.7s ease-in-out calc(var(--i) * 55ms) both;
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) rotate(6deg);
+  }
+}
+
+@keyframes bob {
+  35% {
+    transform: translateY(-0.12em) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(0.03em) rotate(2deg);
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(14px, calc(18 * var(--s)));
+}
+
+.tagline {
+  font: 400 max(21px, calc(26 * var(--s))) / 1.3 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  letter-spacing: -0.01em;
+  color: var(--charcoal);
+  text-wrap: pretty;
+}
+
+/* "pond" wobbles like a reflection when pointed at */
+.pondWord {
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--sky-deep);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pondWord:hover {
+    animation: wobble 1.2s ease-in-out;
+  }
+}
+
+@keyframes wobble {
+  20% { transform: skewX(-8deg) scaleY(0.96); }
+  45% { transform: skewX(6deg) scaleY(1.03); }
+  70% { transform: skewX(-3deg); }
+}
+
+.bio {
+  font: var(--type-label);
+  line-height: 1.65;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* the links' underlines fill in from the left */
+.link {
+  color: var(--ember-deep);
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.dive {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 10px 18px 10px 20px;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 14px / 1 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--forest);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.35s var(--spring);
+}
+
+.dive svg {
+  width: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dive:hover,
+.dive:focus-visible {
+  background: var(--forest);
+  color: var(--sand);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dive:hover svg {
+    animation: sink 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes sink {
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* ---------- pond ---------- */
+.pond {
+  cursor: crosshair;
+}
+
+/*
+ * The foot of the water. The real page fades a straight ramp over the last
+ * third, and where that ramp begins the water has just been darkening, so the
+ * eye reads the turn as a pale line. A longer fade that starts gently has no
+ * corner to catch on.
+ */
+.pond::after {
+  height: 58%;
+  background: linear-gradient(
+    rgb(255 251 244 / 0),
+    rgb(255 251 244 / 0.04) 18%,
+    rgb(255 251 244 / 0.16) 36%,
+    rgb(255 251 244 / 0.38) 54%,
+    rgb(255 251 244 / 0.66) 72%,
+    rgb(255 251 244 / 0.9) 88%,
+    var(--sand)
+  );
+}
+
+/* the hello is one line now, so the bubble is drawn flatter round it */
+.bubble {
+  width: max(210px, calc(218 * var(--d)));
+  aspect-ratio: 324 / 150;
+}
+
+.lines {
+  inset: 10% 8% 30%;
+  white-space: nowrap;
+}
+
+/* two rings spread from where the water was touched */
+.ripple {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ripple span {
+  position: absolute;
+  left: -60px;
+  top: -24px;
+  width: 120px;
+  height: 48px;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: 50%;
+  animation: ring 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.ripple span + span {
+  animation-delay: 0.18s;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.05);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- work: numbered, and the right column steps down ---------- */
+.work {
+  width: min(100% - 40px, calc(1240 * var(--s)));
+  margin: 0 auto;
+  padding: max(16px, calc(24 * var(--s))) 0 max(56px, calc(96 * var(--s)));
+  scroll-margin-top: max(24px, calc(48 * var(--s)));
+}
+
+.workHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: max(28px, calc(48 * var(--s)));
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.workTitle {
+  font: 500 max(30px, calc(44 * var(--s))) / 1.05 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.mono {
+  font: 400 13px / 1.4 var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--stone);
+}
+
+.count {
+  color: var(--ember-deep);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: max(24px, calc(40 * var(--s)));
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: max(48px, calc(72 * var(--s)));
+}
+
+/* the right column starts lower, so the spread reads as a path, not a table */
+.column + .column {
+  padding-top: max(64px, calc(140 * var(--s)));
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itemLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 13px / 1 var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--stone);
+}
+
+.itemNum {
+  color: var(--forest);
+  font-weight: 500;
+}
+
+/* the short rule between number and name stretches when the card is pointed at */
+.itemRule {
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  transition:
+    width 0.45s var(--spring),
+    background 0.3s ease;
+}
+
+.item:hover .itemRule,
+.item:focus-within .itemRule {
+  width: 56px;
+  background: var(--ember);
+}
+
+.item:hover .itemNum,
+.item:focus-within .itemNum {
+  color: var(--ember-deep);
+}
+
+/* ---------- the cards, in the hero's faces ---------- */
+.item article h3 {
+  font: 500 max(20px, calc(25 * var(--s))) / 1.25 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+
+.page .item article[data-tone] ul li {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font: 400 12px / 1.3 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--stone);
+}
+
+/* the shared nav, in the button's mono, while this page is up */
+:global(body[data-home-v2]) :global(header nav a) {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- how I work ---------- */
+.traits {
+  width: min(100% - 40px, calc(1240 * var(--s)));
+  margin: 0 auto;
+  padding-bottom: max(56px, calc(96 * var(--s)));
+}
+
+.traitsTitle {
+  margin-bottom: max(20px, calc(28 * var(--s)));
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font: 500 max(30px, calc(44 * var(--s))) / 1.05 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.traitGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: max(12px, calc(16 * var(--s)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trait {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: max(20px, calc(28 * var(--s)));
+  border-radius: 16px;
+  background: var(--sage-wash);
+  transition:
+    transform 0.4s var(--spring),
+    background 0.3s ease;
+}
+
+.trait:hover,
+.trait:focus-visible {
+  transform: translateY(-4px) rotate(-0.6deg);
+  background: var(--lichen);
+}
+
+.trait:nth-child(even):hover,
+.trait:nth-child(even):focus-visible {
+  transform: translateY(-4px) rotate(0.6deg);
+}
+
+.trait:focus-visible {
+  outline: 2px solid var(--ember-deep);
+  outline-offset: 3px;
+}
+
+.traitWord {
+  margin-top: 10px;
+  font: 600 max(20px, calc(24 * var(--s))) / 1.15 var(--soft);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  color: var(--forest);
+}
+
+.traitLine {
+  font: var(--type-label);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.glyph {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.glyph * {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.3s ease,
+    stroke 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trait:hover .glyph_ground circle,
+  .trait:focus-visible .glyph_ground circle {
+    animation: hop 0.9s var(--spring);
+  }
+
+  .trait:hover .glyph_heart path,
+  .trait:focus-visible .glyph_heart path {
+    animation: beat 0.9s ease-in-out infinite;
+  }
+
+  .glyph_nodes {
+    transition: transform 0.7s var(--spring);
+  }
+
+  .trait:hover .glyph_nodes,
+  .trait:focus-visible .glyph_nodes {
+    transform: rotate(120deg);
+  }
+
+  .trait:hover .glyph_squiggle path,
+  .trait:focus-visible .glyph_squiggle path {
+    stroke-dasharray: 8 6;
+    animation: march 0.6s linear infinite;
+  }
+}
+
+.trait:hover .glyph_heart path,
+.trait:focus-visible .glyph_heart path {
+  fill: var(--ember);
+  stroke: var(--ember);
+}
+
+.trait:hover .glyph_nodes circle,
+.trait:focus-visible .glyph_nodes circle {
+  fill: var(--moss);
+}
+
+.trait:hover .glyph_squiggle path,
+.trait:focus-visible .glyph_squiggle path {
+  stroke: var(--sky-deep);
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-10px) scale(0.9, 1.1);
+  }
+  70% {
+    transform: translateY(2px) scale(1.1, 0.9);
+  }
+}
+
+@keyframes beat {
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .column {
+    display: contents;
+  }
+
+  .column + .column {
+    padding-top: 0;
+  }
+
+  .traitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  .traitGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .workHead {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

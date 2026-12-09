@@ -4,7 +4,7 @@ import logo from '../assets/Logo.png'
 import { featuredProjects } from '../data/projects'
 import styles from './Nav.module.css'
 
-const RESUME_URL =
+export const RESUME_URL =
   'https://drive.google.com/file/d/1nAUOFdNHJ859fF2NxYqOY3nnJfflBar5/view?usp=sharing'
 
 type NavItem = {

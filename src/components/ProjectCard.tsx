@@ -18,6 +18,8 @@ type Props = {
    * list: below 1023px the columns dissolve and the delay is dropped anyway.
    */
   delayStep?: number
+  /** leave off the company's pill, where the page already names the company */
+  hideCompany?: boolean
 }
 
 /** how far apart two cards in the same row break the surface */
@@ -89,7 +91,7 @@ function CardLoop({
  * done for, then the name of the project, a line about it, and the few words
  * that say what kind of work it was.
  */
-export default function ProjectCard({ project, tone = 'water', delayStep = 0 }: Props) {
+export default function ProjectCard({ project, tone = 'water', delayStep = 0, hideCompany = false }: Props) {
   /* the frame clips, so a zoom here simply crops the artwork into it */
   const crop: CSSProperties | undefined = project.cardCrop && {
     transform: `scale(${project.cardCrop.zoom})`,
@@ -184,6 +186,7 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0 }: 
           )}
         </div>
         {/* the company signs the corner of its own picture */}
+        {!hideCompany && (
         <p className={styles.company}>
           {project.logo && (
             <span className={styles.logo}>
@@ -192,6 +195,7 @@ export default function ProjectCard({ project, tone = 'water', delayStep = 0 }: 
           )}
           {project.companyName ?? project.company}
         </p>
+        )}
       </div>
 
       <div className={styles.text}>
