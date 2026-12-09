@@ -18,10 +18,10 @@ import styles from './Home.module.css'
 const KOI_SWIM_MS = 4600
 
 const TRAITS = [
-  { word: 'Grounded', line: 'I start from what people actually do, not what we assume they do.', glyph: 'ground' },
-  { word: 'Caring', line: 'Every screen has a person on the other side of it. I design for them.', glyph: 'heart' },
+  { word: 'Grounded', line: 'I start from research and what people actually do.', glyph: 'ground' },
+  { word: 'Caring', line: 'Every screen has a person on the other side of it who I design for.', glyph: 'heart' },
   { word: 'Systems-minded', line: 'Zoom out to see the whole, then make each part simpler.', glyph: 'nodes' },
-  { word: 'Playful', line: 'A little delight, left where people least expect it.', glyph: 'squiggle' },
+  { word: 'Playful', line: 'A little delight and magic never hurt no one.', glyph: 'squiggle' },
 ] as const
 
 /* a small line drawing for each trait; each one does its own thing on hover */
@@ -82,12 +82,6 @@ export default function Home() {
       .getElementById('featured-projects')
       ?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' })
   }
-
-  // the two columns stack projects down the page: even left, odd right
-  const columns = [
-    featuredProjects.filter((_, i) => i % 2 === 0),
-    featuredProjects.filter((_, i) => i % 2 === 1),
-  ]
 
   return (
     <>
@@ -179,18 +173,14 @@ export default function Home() {
       </section>
 
       {/*
-       * The work, with the right column stepped down so the spread reads as a
-       * path. It keeps the id: the nav's "work" link points here.
+       * The work, two to a row on an even grid. It keeps the id: the nav's
+       * "work" link points here.
        */}
       <section id="featured-projects" className={styles.projects} aria-label="Featured projects">
         <div className={styles.grid}>
-          {columns.map((column, c) => (
-            <div key={c} className={styles.column}>
-              {/* delayStep is the column, so a row surfaces left first and then right */}
-              {column.map((p) => (
-                <ProjectCard key={p.slug} project={p} tone="sand" delayStep={c} />
-              ))}
-            </div>
+          {/* delayStep is the column, so a row surfaces left first and then right */}
+          {featuredProjects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} tone="sand" delayStep={i % 2} />
           ))}
         </div>
       </section>
