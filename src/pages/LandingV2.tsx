@@ -1,31 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
-import type { PointerEvent as ReactPointerEvent } from 'react'
-import { Link } from 'react-router'
+import { useEffect, useRef } from 'react'
+import type { CSSProperties } from 'react'
+import { Link, useLocation } from 'react-router'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Untangle from '../components/Untangle'
+import PlantBasedScene from '../components/PlantBasedScene'
 import { RESUME_URL } from '../components/Nav'
-import rtjPreview from '../assets/rtj/card-travel-blend.webp'
-import playbookPreview from '../assets/playbook/hero-animation-poster.webp'
+import HeroTravelBlend from '../components/HeroTravelBlend'
+import playbookLoop from '../assets/playbook/hero-animation.mp4'
+import playbookPoster from '../assets/playbook/hero-animation-poster.webp'
 import recoolitPreview from '../assets/recoolit/hero.webp'
-import plantPreview from '../assets/plant-based/recording-detailed-poster.jpg'
 import styles from './LandingV2.module.css'
 
 /*
- * MOCKUP — /mockup/landing-v2 (not linked from anywhere)
+ * The home page. It began as a draft (/mockup/landing-v2) and took over from
+ * the pond:  a pale paper
+ * ground, ink, one persimmon accent, and a single face, Cabinet Grotesk.
  *
- * A second take on the landing page with the pond put away: warm paper, ink,
- * one persimmon accent, and three faces — Bricolage Grotesque for the voice,
- * Instrument Serif italic for the warm words, DM Mono for the labels.
- *
- * The idea the page is built on: complicated things, made simple. The hero's
- * figure is a tangle of nodes that sorts itself into a tidy grid (with a heart
- * hidden in it), and the work is an index you read down rather than a wall of
- * cards. It sits outside the site's Layout, so it brings its own header and
- * footer.
+ * Everything above the fold sits small and high on one centred axis, like the
+ * opening of a magazine piece: a small "tangle" pill,
+ * the figure (a scribble of nodes that sorts itself into a grid, with a heart
+ * hidden in it), then the name and two lines about me. The work follows in a
+ * 2×2 grid, like the main home page. It sits outside the site's Layout, so it
+ * brings its own header and footer.
  */
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap'
+// one link per family: Fontshare quietly drops all but the first when they share one
+const FONTS = ['https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap']
+const PAPER = '#f9f9f6'
 
 type Work = {
   slug: string
@@ -33,8 +34,15 @@ type Work = {
   company: string
   year: string
   tags: string[]
-  preview: string
+  /** the same artwork the main home page's card shows */
+  preview: Preview
 }
+
+type Preview =
+  | { kind: 'travel-blend' }
+  | { kind: 'loop'; src: string; poster: string }
+  | { kind: 'plant-based' }
+  | { kind: 'image'; src: string; crop?: CSSProperties }
 
 const WORK: Work[] = [
   {
@@ -43,15 +51,15 @@ const WORK: Work[] = [
     company: 'Google Maps',
     year: '2026',
     tags: ['Designing with AI', 'Mobile'],
-    preview: rtjPreview,
+    preview: { kind: 'travel-blend' },
   },
   {
     slug: 'playbook',
-    title: 'Designing an AI tool to help investors get deals done faster',
+    title: 'Designing an AI tool to help investors get deals done 50% faster',
     company: 'Playbook M&A',
     year: '2023–24',
     tags: ['B2B', 'Shipped'],
-    preview: playbookPreview,
+    preview: { kind: 'loop', src: playbookLoop, poster: playbookPoster },
   },
   {
     slug: 'recoolit',
@@ -59,7 +67,8 @@ const WORK: Work[] = [
     company: 'Recoolit',
     year: '2023',
     tags: ['Content strategy', 'Brand'],
-    preview: recoolitPreview,
+    // the home card's crop: pushed in, and steered toward the right
+    preview: { kind: 'image', src: recoolitPreview, crop: { transform: 'scale(1.22)', transformOrigin: '73% 50%' } },
   },
   {
     slug: 'plant-based-challenge',
@@ -67,138 +76,54 @@ const WORK: Work[] = [
     company: 'Personal project',
     year: '2026',
     tags: ['AI prototyping', 'Gamification'],
-    preview: plantPreview,
+    preview: { kind: 'plant-based' },
   },
 ]
-
-const TRAITS = [
-  {
-    word: 'Grounded',
-    line: 'I start from what people actually do, not what we assume they do.',
-    glyph: 'ground',
-  },
-  {
-    word: 'Caring',
-    line: 'Every screen has a person on the other side of it. I design for them.',
-    glyph: 'heart',
-  },
-  {
-    word: 'Systems-minded',
-    line: 'Zoom out to see the whole, then make each part simpler.',
-    glyph: 'nodes',
-  },
-  {
-    word: 'Fun',
-    line: 'A little delight, left where people least expect it.',
-    glyph: 'squiggle',
-  },
-] as const
-
-function Glyph({ kind }: { kind: (typeof TRAITS)[number]['glyph'] }) {
-  if (kind === 'ground')
-    return (
-      <svg viewBox="0 0 48 48" className={`${styles.glyph} ${styles.glyphGround}`} aria-hidden="true">
-        <circle cx="24" cy="18" r="7" />
-        <path d="M6 38h36" />
-      </svg>
-    )
-  if (kind === 'heart')
-    return (
-      <svg viewBox="0 0 48 48" className={`${styles.glyph} ${styles.glyphHeart}`} aria-hidden="true">
-        <path d="M24 39s-14-8.4-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 20c0 10.6-14 19-14 19z" />
-      </svg>
-    )
-  if (kind === 'nodes')
-    return (
-      <svg viewBox="0 0 48 48" className={`${styles.glyph} ${styles.glyphNodes}`} aria-hidden="true">
-        <path d="M12 14L36 14M12 14L24 34M36 14L24 34" />
-        <circle cx="12" cy="14" r="4" />
-        <circle cx="36" cy="14" r="4" />
-        <circle cx="24" cy="34" r="4" />
-      </svg>
-    )
-  return (
-    <svg viewBox="0 0 48 48" className={`${styles.glyph} ${styles.glyphSquiggle}`} aria-hidden="true">
-      <path d="M6 28c5-10 9-10 12 0s7 10 12 0 9-10 12 0" />
-    </svg>
-  )
-}
 
 export default function LandingV2() {
   useDocumentTitle('Kelley Yu — Product Designer')
 
-  // the page's own fonts and ground, and kept out of search while it is a draft
+  /*
+   * It lives outside the site's Layout, so it does the Layout's job here: start
+   * at the top, unless the link named a spot (the case studies' "work" link
+   * comes back to /#featured-projects).
+   */
+  const { hash } = useLocation()
   useEffect(() => {
-    const link = document.createElement('link')
-    link.rel = 'stylesheet'
-    link.href = FONTS
-    document.head.appendChild(link)
-    const robots = document.createElement('meta')
-    robots.name = 'robots'
-    robots.content = 'noindex'
-    document.head.appendChild(robots)
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (!target) {
+      window.scrollTo(0, 0)
+      return
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  }, [hash])
+
+  // the page's own font and ground
+  useEffect(() => {
+    const links = FONTS.map((href) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = href
+      document.head.appendChild(link)
+      return link
+    })
     const before = document.body.style.background
-    document.body.style.background = '#f4f1ea'
+    document.body.style.background = PAPER
     return () => {
-      link.remove()
-      robots.remove()
+      links.forEach((link) => link.remove())
       document.body.style.background = before
     }
   }, [])
 
-  /* the floating preview that follows the pointer down the index, sitting
-     above and to the right of it so the title being read stays clear */
-  const [active, setActive] = useState<number | null>(null)
-  const preview = useRef<HTMLDivElement>(null)
-  const target = useRef({ x: 0, y: 0 })
-  const current = useRef({ x: 0, y: 0, tilt: 0 })
-
-  useEffect(() => {
-    if (active === null) return
-    let frame = 0
-    const tick = () => {
-      const c = current.current
-      const t = target.current
-      const dx = t.x - c.x
-      c.x += dx * 0.18
-      c.y += (t.y - c.y) * 0.18
-      // it leans into the direction it is being pulled, and straightens as it catches up
-      c.tilt += (Math.max(-8, Math.min(8, dx * 0.12)) - c.tilt) * 0.2
-      if (preview.current) {
-        preview.current.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) translate(28px, calc(-100% - 12px)) rotate(${c.tilt}deg)`
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [active])
-
-  const onIndexMove = (e: ReactPointerEvent) => {
-    target.current = { x: e.clientX, y: e.clientY }
-  }
-
-  const enterRow = (i: number, e: ReactPointerEvent) => {
-    if (active === null) {
-      // start where the pointer is, rather than flying in from the corner
-      current.current = { x: e.clientX, y: e.clientY, tilt: 0 }
-      target.current = { x: e.clientX, y: e.clientY }
-    }
-    setActive(i)
-  }
-
-  const scrollToWork = () => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById('work')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-  }
-
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        <Link to="/mockup/landing-v2" className={styles.mark}>
+        <Link to="/" className={styles.mark}>
           kelley yu<span className={styles.markDot} aria-hidden="true" />
         </Link>
         <nav aria-label="Main" className={styles.nav}>
-          <a href="#work">work</a>
+          <a href="#featured-projects">work</a>
           <Link to="/about">about</Link>
           <a href={RESUME_URL} target="_blank" rel="noreferrer">
             resume ↗
@@ -208,115 +133,68 @@ export default function LandingV2() {
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.heroText}>
-            <p className={styles.kicker}>
-              <span className={styles.kickerDot} aria-hidden="true" />
-              Product designer · UW MHCI+D
-            </p>
-            <h1 className={styles.headline}>
-              <span className={styles.hello}>Hi, I’m Kelley.</span>
-              I make the <em>complicated</em> feel <span className={styles.simple}>simple.</span>
-            </h1>
-            <p className={styles.bio}>
-              A product designer and systems thinker. Recent graduate of{' '}
-              <a
-                href="https://grad.uw.edu/programs/interdisciplinary-programs/human-computer-interaction-design/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                UW’s Master of HCI + Design
-              </a>
-              , previously at <Link to="/work/playbook">Playbook M&amp;A</Link>,{' '}
-              <Link to="/work/recoolit">Recoolit</Link>, and{' '}
-              <a href="https://www.aboutamazon.com/about-us" target="_blank" rel="noreferrer">
-                Amazon
-              </a>
-              .
-            </p>
-            <div className={styles.actions}>
-              <button type="button" className={styles.primary} onClick={scrollToWork}>
-                See the work
-                <span aria-hidden="true">↓</span>
-              </button>
-              <Link to="/about" className={styles.secondary}>
-                More about me
-              </Link>
-            </div>
-          </div>
-
           <div className={styles.figure}>
             <Untangle />
           </div>
+
+          <h1 className={styles.name}>Kelley Yu</h1>
+          <p className={styles.tagline}>A product designer who makes the complicated feel simple.</p>
+          <p className={styles.bio}>
+            Recent graduate of{' '}
+            <a
+              href="https://grad.uw.edu/programs/interdisciplinary-programs/human-computer-interaction-design/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              UW’s Master of HCI + Design
+            </a>
+            , previously at <Link to="/work/playbook">Playbook M&amp;A</Link>,{' '}
+            <Link to="/work/recoolit">Recoolit</Link>, and{' '}
+            <a href="https://www.aboutamazon.com/about-us" target="_blank" rel="noreferrer">
+              Amazon
+            </a>
+            .
+          </p>
         </section>
 
-        <section id="work" className={styles.work} aria-labelledby="work-heading">
-          <div className={styles.sectionHead}>
-            <h2 id="work-heading" className={styles.label}>
-              Selected work <span className={styles.count}>(04)</span>
-            </h2>
-            <p className={styles.label}>2023 — 2026</p>
-          </div>
+        <section id="featured-projects" className={styles.work} aria-labelledby="work-heading">
+          <h2 id="work-heading" className={styles.label}>
+            Selected work
+          </h2>
 
-          <ol className={styles.index} onPointerMove={onIndexMove} onPointerLeave={() => setActive(null)}>
-            {WORK.map((w, i) => (
-              <li key={w.slug} onPointerEnter={(e) => enterRow(i, e)}>
-                <Link to={`/work/${w.slug}`} className={styles.row} data-active={active === i || undefined}>
-                  <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={styles.rowMain}>
-                    <span className={styles.rowTitle}>{w.title}</span>
-                    <span className={styles.rowTags}>
-                      {w.tags.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </span>
+          <ul className={styles.grid}>
+            {WORK.map((w) => (
+              <li key={w.slug}>
+                <Link to={`/work/${w.slug}`} className={styles.card}>
+                  <span className={styles.thumb}>
+                    <CardArtwork preview={w.preview} />
                   </span>
-                  <span className={styles.rowMeta}>
+                  <span className={styles.cardMeta}>
                     <span>{w.company}</span>
                     <span>{w.year}</span>
                   </span>
-                  <span className={styles.rowArrow} aria-hidden="true">
-                    →
+                  <span className={styles.cardTitle}>
+                    {w.title}
+                    <span className={styles.cardArrow} aria-hidden="true">
+                      →
+                    </span>
                   </span>
-                  {/* on touch screens, where nothing hovers, the picture sits in the row */}
-                  <img className={styles.rowThumb} src={w.preview} alt="" loading="lazy" />
+                  <span className={styles.cardTags}>
+                    {w.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </span>
                 </Link>
-              </li>
-            ))}
-          </ol>
-
-          <div
-            ref={preview}
-            className={styles.preview}
-            data-show={active !== null || undefined}
-            aria-hidden="true"
-          >
-            {WORK.map((w, i) => (
-              <img key={w.slug} src={w.preview} alt="" data-on={active === i || undefined} />
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.traits} aria-labelledby="traits-heading">
-          <div className={styles.sectionHead}>
-            <h2 id="traits-heading" className={styles.label}>
-              How I work
-            </h2>
-          </div>
-          <ul className={styles.traitGrid}>
-            {TRAITS.map((t) => (
-              <li key={t.word} className={styles.trait} tabIndex={0}>
-                <Glyph kind={t.glyph} />
-                <p className={styles.traitWord}>{t.word}</p>
-                <p className={styles.traitLine}>{t.line}</p>
               </li>
             ))}
           </ul>
         </section>
+
       </main>
 
       <footer className={styles.footer}>
         <p className={styles.footerLine}>
-          Let’s make something <em>simple</em> together.
+          Let’s make something <em>simple and delightful</em> together.
         </p>
         <a className={styles.email} href="mailto:kelleyyu66@gmail.com">
           kelleyyu66@gmail.com <span aria-hidden="true">↗</span>
@@ -325,4 +203,45 @@ export default function LandingV2() {
       </footer>
     </div>
   )
+}
+
+/* the artwork each card shows, the same pieces the main home page uses */
+function CardArtwork({ preview }: { preview: Preview }) {
+  switch (preview.kind) {
+    case 'travel-blend':
+      // the live hero, cropped the way the home card crops it
+      return (
+        <span className={styles.heroCrop}>
+          <HeroTravelBlend />
+        </span>
+      )
+    case 'loop':
+      return <Loop src={preview.src} poster={preview.poster} />
+    case 'plant-based':
+      // the phone and its recording on the green wash
+      return <PlantBasedScene />
+    case 'image':
+      return <img src={preview.src} alt="" loading="lazy" style={preview.crop} />
+  }
+}
+
+/* a recording that plays while it is on screen and holds still when it isn't */
+function Loop({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void el.play().catch(() => {})
+        else el.pause()
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" tabIndex={-1} />
 }

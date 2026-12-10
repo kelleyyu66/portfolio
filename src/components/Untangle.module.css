@@ -1,7 +1,9 @@
 .wrap {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 14px;
+  margin: 0;
 }
 
 .svg {
@@ -15,20 +17,21 @@
 
 .line {
   fill: none;
-  stroke: #1d1c1a;
+  stroke: #8f8d87;
   stroke-width: 1;
   stroke-linejoin: round;
   stroke-linecap: round;
-  opacity: 0.32;
+  opacity: 0.5;
   transition: opacity 0.6s ease;
 }
 
 .wrap[data-ordered] .line {
-  opacity: 0.18;
+  opacity: 0.3;
 }
 
+/* grey rather than ink, so the orange heart is what the eye finds */
 .dot {
-  fill: #1d1c1a;
+  fill: #a3a19b;
 }
 
 .heart {
@@ -40,40 +43,39 @@
   r: 6.5;
 }
 
-.caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgb(29 28 26 / 0.14);
-  font: 400 13px / 1.4 'DM Mono', ui-monospace, monospace;
-  letter-spacing: 0.02em;
-  color: #5c5a55;
-}
-
-.button {
-  padding: 6px 12px;
-  border: 1px solid rgb(29 28 26 / 0.2);
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  color: #1d1c1a;
+/* a small grey note above the figure, the whole of the instruction */
+.hint {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font: 500 14px / 1.3 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  color: #74726c; /* the lightest grey that still reads at 4.5:1 on the paper */
   cursor: pointer;
+  /* out of sight until the figure is pointed at, but holding its place so nothing shifts */
+  opacity: 0;
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    opacity 0.25s ease,
+    color 0.2s ease;
 }
 
-.button:hover,
-.button:focus-visible {
-  border-color: #1d1c1a;
-  background: #1d1c1a;
-  color: #f4f1ea;
+.wrap:hover .hint,
+.wrap:focus-within .hint {
+  opacity: 1;
 }
 
-.button:focus-visible {
+/* nothing hovers on a touch screen, so there it simply stays */
+@media (hover: none) {
+  .hint {
+    opacity: 1;
+  }
+}
+
+.hint:hover {
+  color: #1d1c1a;
+}
+
+.hint:focus-visible {
   outline: 2px solid #b8441d;
   outline-offset: 3px;
+  border-radius: 4px;
 }

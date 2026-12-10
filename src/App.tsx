@@ -15,10 +15,13 @@ import HomeV2 from './pages/HomeV2'
 export default function App() {
   return (
     <Routes>
-      {/* a draft of a new landing page: not linked anywhere, and outside the site chrome */}
-      <Route path="mockup/landing-v2" element={<LandingV2 />} />
+      {/* the home page brings its own header and footer, so it sits outside the site chrome */}
+      <Route index element={<LandingV2 />} />
+      {/* where the home page was drafted; anyone with the old link lands on it */}
+      <Route path="mockup/landing-v2" element={<Navigate to="/" replace />} />
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
+        {/* the pond home page that came before, kept out of the way */}
+        <Route path="mockup/pond-home" element={<Home />} />
         <Route path="mockup/split-hero" element={<HomeSplit />} />
         <Route path="mockup/home-v2" element={<HomeV2 />} />
         <Route path="work" element={<Placeholder title="work" />} />

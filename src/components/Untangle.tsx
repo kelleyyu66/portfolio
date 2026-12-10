@@ -7,7 +7,9 @@ import styles from './Untangle.module.css'
  * complicated made simple — and the points that sit inside a heart shape are
  * the accent colour, so the order it settles into has some care hidden in it.
  *
- * Press the button (or the figure) to tangle it again. Points shy away from
+ * It arrives tangled. Clicking the figure (or the grey line above it) sorts it
+ * out, and clicking again tangles it back up. The line under it only shows
+ * while the figure is pointed at. Points shy away from
  * the pointer and spring back. Positions are animated outside React: one
  * requestAnimationFrame loop writes straight to the SVG.
  */
@@ -89,7 +91,7 @@ export default function Untangle() {
   const reduced =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // start as a scribble, then tidy up shortly after the page arrives
+  // start as a scribble, and stay one until the reader sorts it out
   useEffect(() => {
     const ns = nodes.current
     if (reduced) {
@@ -102,8 +104,6 @@ export default function Untangle() {
       n.x = n.tx
       n.y = n.ty
     })
-    const t = window.setTimeout(() => order(), 900)
-    return () => window.clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -218,14 +218,13 @@ export default function Untangle() {
           />
         ))}
       </svg>
-      <figcaption className={styles.caption}>
-        <span>fig. 01 — {ordered ? 'simplified' : 'complicated'}</span>
-        {!reduced && (
-          <button type="button" className={styles.button} onClick={toggle}>
-            {ordered ? 'tangle it again ↺' : 'simplify ✓'}
-          </button>
-        )}
-      </figcaption>
+      {/* a quiet grey line under the figure, shown while it is pointed at; still a
+          button underneath, for keyboards and screen readers */}
+      {!reduced && (
+        <button type="button" className={styles.hint} onClick={toggle}>
+          {ordered ? 'click to tangle' : 'click to untangle'}
+        </button>
+      )}
     </figure>
   )
 }
