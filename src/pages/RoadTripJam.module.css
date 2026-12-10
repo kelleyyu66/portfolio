@@ -105,13 +105,21 @@
 
 /* the everyday vs. road trip routes, drawn as one picture with its own captions */
 .navCompare {
-  margin: max(8px, calc(16 * var(--s))) 0 0;
+  margin: max(16px, calc(24 * var(--s))) 0 0;
 }
 
+/* about seven tenths of the column, centred: a diagram, not a hero image */
 .navCompare img {
   display: block;
-  width: 100%;
+  width: 72%;
   height: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 560px) {
+  .navCompare img {
+    width: 100%;
+  }
 }
 
 .figure figcaption {
@@ -293,7 +301,8 @@
   flex-direction: column;
   container-type: inline-size;
   gap: 12px;
-  padding: 24px;
+  /* extra air above and below the drawing */
+  padding: max(32px, calc(48 * var(--s))) 24px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #fff;
@@ -321,7 +330,7 @@
   container-type: inline-size;
   width: min(100%, 600px);
   aspect-ratio: 600 / 300;
-  margin: 0 auto;
+  margin: max(12px, calc(24 * var(--s))) auto;
 }
 
 /* the illustration is 242 x 460; here 158 x 300 */
