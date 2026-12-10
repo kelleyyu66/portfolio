@@ -2,18 +2,21 @@ import { useEffect, useId, useState } from 'react'
 import groupFeedImg from '../assets/rtj/ov-group-feed.webp'
 import keychainImg from '../assets/rtj/ov-keychain.webp'
 import easterEggsImg from '../assets/rtj/ov-easter-eggs.webp'
+import magicBallImg from '../assets/rtj/ov-magic-8-ball.webp'
 import styles from './IdeaMatrix.module.css'
 
-// The 680×521 matrix in Assets/Idea Prioritization Matrix.png. Chip coordinates
-// are that card's own pixel grid (each chip's top-left corner); --u is one of
-// those pixels, so the plot keeps its layout as it scales.
-const CARD_W = 680
-const CARD_H = 521
+// The 832×530 matrix in Assets/Idea Prioritization Matrix 2.png. Chip
+// coordinates are that card's own pixel grid (each chip's top-left corner);
+// --u is one of those pixels, so the plot keeps its layout as it scales.
+const CARD_W = 832
+const CARD_H = 530
 
 type Exploration = {
   image: string
   /** the overlay image is a square crop in the design, not a full-width one */
   square?: boolean
+  /** an object on its own shadow rather than a screen: smaller, and unframed */
+  object?: boolean
   title: string
   description: string
   reason: string
@@ -37,6 +40,13 @@ const explorations: Record<string, Exploration> = {
     reason:
       'The barrier to adoption outweighed its value, so we carried the memory-mapping concept into Road Trip Wrapped instead.',
   },
+  magicBall: {
+    image: magicBallImg,
+    object: true,
+    title: 'Magic 8 Ball',
+    description: 'Can’t decide where to go? Let fate decide.',
+    reason: 'Fun idea, but not super practical.',
+  },
   easterEggs: {
     image: easterEggsImg,
     title: 'Easter Eggs',
@@ -57,17 +67,17 @@ type Chip = {
 }
 
 const chips: Chip[] = [
-  { label: 'Shared Itinerary', x: 184, y: 115, pursued: true },
-  { label: 'Wrapped', x: 80, y: 140, pursued: true },
-  { label: 'Hidden Gems', x: 340, y: 146, pursued: true },
-  { label: 'AR timelapse', x: 508, y: 150 },
-  { label: 'Group Feed', x: 167, y: 190, exploration: 'groupFeed' },
-  { label: 'Keychain Camera', x: 491, y: 207, exploration: 'keychain', flip: true },
-  { label: 'Smart Itinerary', x: 307, y: 208 },
-  { label: 'Road Trip Passport', x: 104, y: 236, pursued: true },
-  { label: 'Short List', x: 327, y: 258 },
-  { label: 'Easter Eggs', x: 435, y: 281, exploration: 'easterEggs', flip: true },
-  { label: 'Magic 8 Ball', x: 95, y: 352 },
+  { label: 'Shared Itinerary', x: 314, y: 115, pursued: true },
+  { label: 'Wrapped', x: 125, y: 144, pursued: true },
+  { label: 'Hidden Gems', x: 466, y: 147, pursued: true },
+  { label: 'AR timelapse', x: 595, y: 150 },
+  { label: 'Group Feed', x: 243, y: 186, exploration: 'groupFeed' },
+  { label: 'Smart Itinerary', x: 405, y: 198 },
+  { label: 'Keychain Camera', x: 602, y: 208, exploration: 'keychain', flip: true },
+  { label: 'Road Trip Passport', x: 189, y: 239, pursued: true },
+  { label: 'Short List', x: 444, y: 245 },
+  { label: 'Easter Eggs', x: 585, y: 262, exploration: 'easterEggs', flip: true },
+  { label: 'Magic 8 Ball', x: 138, y: 351, exploration: 'magicBall' },
 ]
 
 function ArrowUpRight() {
@@ -114,11 +124,11 @@ export default function IdeaMatrix() {
               <path d="M0 0.6 5.8 3.5 0 6.4" fill="none" stroke="currentColor" strokeWidth="1.1" />
             </marker>
           </defs>
-          <path d="M60 463V62" markerEnd={`url(#${idBase}-head)`} />
-          <path d="M58 463h600" markerEnd={`url(#${idBase}-head)`} />
+          <path d="M79 464V62" markerEnd={`url(#${idBase}-head)`} />
+          <path d="M77 464h703" markerEnd={`url(#${idBase}-head)`} />
         </svg>
 
-        <p className={`${styles.axisLabel} ${styles.axisY}`}>USEFULNESS + DELIGHT</p>
+        <p className={`${styles.axisLabel} ${styles.axisY}`}>USEFULNESS + MAGIC</p>
         <p className={`${styles.axisLabel} ${styles.axisX}`}>USER EFFORT</p>
 
         {chips.map((chip) => {
@@ -191,7 +201,7 @@ function Exploration({ id, exploration }: { id?: string; exploration: Exploratio
   return (
     <div id={id} className={styles.overlay} role="group" aria-label={exploration.title}>
       <img
-        className={`${styles.overlayImage} ${exploration.square ? styles.overlayImageSquare : ''}`}
+        className={`${styles.overlayImage} ${exploration.square ? styles.overlayImageSquare : ''} ${exploration.object ? styles.overlayImageObject : ''}`}
         src={exploration.image}
         alt=""
       />

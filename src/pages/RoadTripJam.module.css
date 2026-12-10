@@ -7,6 +7,8 @@
   --col:  min(100% - 40px, max(544px, calc(680 * var(--s))));
   --wide: min(100% - 40px, max(544px, calc(1030 * var(--s))));
   --card: min(100% - 40px, max(544px, calc(832 * var(--s))));
+  /* section labels stay Google green here, even in the paper style */
+  --green: #53790E;
   --gap:  max(56px, calc(80 * var(--s)));
 
   /* the file's Body 2 and Body 3 lead at 1.6 and 1.5625 here; the home page
@@ -101,6 +103,17 @@
   border-radius: 12px;
 }
 
+/* the everyday vs. road trip routes, drawn as one picture with its own captions */
+.navCompare {
+  margin: max(8px, calc(16 * var(--s))) 0 0;
+}
+
+.navCompare img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .figure figcaption {
   font: var(--type-label);
   color: var(--ink);
@@ -146,45 +159,19 @@
   color: var(--charcoal);
 }
 
-/* ---------- A → B diagrams ---------- */
-.diagrams {
-  display: flex;
-  justify-content: center;
-  gap: calc(120 * var(--s));
-}
-
-.diagram {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(20 * var(--s));
-  margin: 0;
-}
-
-.diagram img {
-  width: auto;
-  height: calc(152 * var(--s));
-  min-height: 108px;
-}
-
-.diagram figcaption {
-  font: var(--type-label);
-  color: var(--ink);
-  text-align: center;
-}
-
 /* ---------- fun finding ---------- */
-/* on the reading column: the story first, then the two posters side by side */
+/* on the wide measure: the story on the left, the two posters beside it */
 .funFinding {
   display: flex;
-  flex-direction: column;
-  gap: max(20px, calc(28 * var(--s)));
-  padding: max(20px, calc(32 * var(--s)));
+  align-items: center;
+  gap: calc(40 * var(--s));
+  padding: max(20px, calc(32 * var(--s))) max(24px, calc(40 * var(--s)));
   border-radius: 12px;
   background: rgb(241 243 236 / 0.9);
 }
 
 .funFindingText {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: calc(16 * var(--s));
@@ -196,8 +183,8 @@
 
 .posters {
   display: flex;
-  justify-content: center;
-  gap: max(16px, calc(24 * var(--s)));
+  flex: none;
+  gap: max(16px, calc(20 * var(--s)));
 }
 
 .poster {
@@ -214,11 +201,29 @@
 }
 
 .poster img {
-  width: min(200px, 36vw);
+  width: max(150px, calc(200 * var(--s)));
   height: auto;
   aspect-ratio: 200 / 283;
   object-fit: cover;
   border-radius: 8px;
+}
+
+/* too narrow for the posters beside the story: they go underneath */
+@media (max-width: 899px) {
+  .funFinding {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .posters {
+    justify-content: center;
+  }
+
+  .poster img {
+    width: min(200px, 40vw);
+  }
 }
 
 /* ---------- key insights ---------- */
@@ -385,7 +390,7 @@
  * it introduces everywhere between 720px and 1440px of window.
  */
 .finalsHead {
-  width: min(100% - 40px, 680px);
+  width: var(--col, min(100% - 40px, 680px));
   margin-inline: auto;
 }
 
@@ -436,16 +441,12 @@
 }
 
 .matrix {
-  width: var(--col);
+  width: var(--card);
   margin-inline: auto;
 }
 
 /* ---------- small screens ---------- */
 @media (max-width: 899px) {
-  .diagrams {
-    gap: 32px;
-  }
-
   .insights {
     grid-template-columns: 1fr;
   }
@@ -493,4 +494,3 @@
     display: none;
   }
 }
-

@@ -720,3 +720,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* in the paper style the role, timeline, team and contributions sit with no rules above or below */
+:global(body.paper) .meta {
+  border-block: 0;
+}

@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Untangle from '../components/Untangle'
 import PlantBasedScene from '../components/PlantBasedScene'
+import PaperFooter from '../components/PaperFooter'
 import { RESUME_URL } from '../components/Nav'
 import logo from '../assets/Logo.png'
 import HeroTravelBlend from '../components/HeroTravelBlend'
@@ -204,15 +205,7 @@ export function LandingPage({ figure, wide = false }: { figure: ReactNode; wide?
 
       </main>
 
-      <footer className={styles.footer}>
-        <p className={styles.footerLine}>
-          Let’s create impact together.
-        </p>
-        <a className={styles.email} href="mailto:kelleyyu66@gmail.com">
-          kelleyyu66@gmail.com <span aria-hidden="true">↗</span>
-        </a>
-        <p className={styles.small}>Designed and built by Kelley Yu, 2026.</p>
-      </footer>
+      <PaperFooter />
     </div>
   )
 }

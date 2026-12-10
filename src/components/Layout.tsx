@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Nav from './Nav'
 import Footer from './Footer'
+import PaperFooter from './PaperFooter'
+import usePaperStyle from '../hooks/usePaperStyle'
 import styles from './Layout.module.css'
 
 export default function Layout() {
@@ -15,6 +17,10 @@ export default function Layout() {
    */
   const announced = useRef<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
+
+  // the case studies are in the home page's paper style, footer and all
+  const paper = pathname.startsWith('/work/')
+  usePaperStyle(paper)
 
   // a route change starts at the top, unless the link named an anchor
   useEffect(() => {
@@ -70,7 +76,7 @@ export default function Layout() {
       <main id="main" className={styles.main} ref={main} tabIndex={-1}>
         <Outlet />
       </main>
-      <Footer />
+      {paper ? <PaperFooter /> : <Footer />}
       {/* where the new page's name is read out after a route change */}
       <p className="visually-hidden" role="status" aria-live="polite">
         {announcement}

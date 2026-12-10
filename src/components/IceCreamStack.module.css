@@ -10,7 +10,9 @@
  */
 .stage {
   container-type: inline-size;
-  width: min(100% - 40px, 680px);
+  /* the page's own reading column, so the rail, copy and panels line up with
+     the text above and below them and sit centred as one block */
+  width: var(--col, min(100% - 40px, 680px));
   margin-inline: auto;
 }
 
@@ -161,6 +163,7 @@
 }
 
 /* ---------- phone panel ---------- */
+/* fills the copy column, from the copy's left edge to the right edge of the text above */
 .panel {
   display: flex;
   /* flex-start, or the recording is stretched to the panel's own height */

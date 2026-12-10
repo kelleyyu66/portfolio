@@ -1,5 +1,5 @@
 /*
- * The plot is a 680×521 coordinate space (Assets/Idea Prioritization Matrix.png). The card is its own
+ * The plot is an 832×530 coordinate space (Assets/Idea Prioritization Matrix 2.png). The card is its own
  * container and --u is one of those Figma pixels: the chips are placed by it,
  * but their writing uses the site's type sizes so it never gets too small.
  */
@@ -27,7 +27,7 @@
 }
 
 .card {
-  --u: calc(1cqw / 6.8);
+  --u: calc(1cqw / 8.32);
 
   position: relative;
   /* above whatever follows the plot, so a card spilling past it stays on top */
@@ -35,7 +35,7 @@
   container-type: inline-size;
   width: 100%;
   min-width: 600px;
-  aspect-ratio: 680 / 521;
+  aspect-ratio: 832 / 530;
   margin: 0 auto;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -85,13 +85,13 @@
 
 .axisY {
   top: calc(268 * var(--u));
-  left: calc(36 * var(--u));
+  left: calc(55 * var(--u));
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .axisX {
   top: calc(482 * var(--u));
-  left: calc(341 * var(--u));
+  left: calc(420 * var(--u));
   transform: translateX(-50%);
 }
 
@@ -172,8 +172,8 @@
 /* ---------- legend ---------- */
 .legend {
   position: absolute;
-  top: calc(387 * var(--u));
-  left: calc(548 * var(--u));
+  top: calc(378 * var(--u));
+  left: calc(670 * var(--u));
   display: flex;
   flex-direction: column;
   gap: calc(6 * var(--u));
@@ -247,6 +247,12 @@
 
 .overlayImageSquare {
   width: 170px;
+}
+
+/* the 8 ball sits on its own shadow, so it needs no frame */
+.overlayImageObject {
+  width: 110px;
+  border-radius: 0;
 }
 
 .overlayText {
