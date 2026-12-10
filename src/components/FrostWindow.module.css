@@ -1,0 +1,82 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+/*
+ * The pane. Its edges are feathered rather than cut, so the window seems to
+ * dissolve into the page instead of sitting on it like a photo.
+ */
+.window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 28px;
+  -webkit-mask:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+  cursor: crosshair;
+  /* a sideways swipe wipes the glass; an up-and-down one still scrolls the page */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the view through fogged glass: blurred, and pushed in so the blur has no hard edge */
+.frosted {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px) saturate(1.08);
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+/* the condensation itself: a cool pale wash, heavier toward the bottom, and fine grain */
+.frost {
+  position: absolute;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(rgb(244 247 250 / 0.38), rgb(238 243 247 / 0.55));
+  pointer-events: none;
+}
+
+/* the sharp view, showing only where the glass has been wiped */
+.clear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* a quiet grey note, shown while the window is pointed at */
+.hint {
+  font: 500 14px / 1.3 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  color: #74726c; /* the lightest grey that still reads at 4.5:1 on the paper */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.wrap:hover .hint {
+  opacity: 1;
+}
+
+/* nothing hovers on a touch screen, so there it simply stays */
+@media (hover: none) {
+  .hint {
+    opacity: 1;
+  }
+}

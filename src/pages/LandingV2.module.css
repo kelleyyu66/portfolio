@@ -46,25 +46,22 @@
   backdrop-filter: blur(10px);
 }
 
-.mark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  font: 500 20px / 1 var(--display);
-  letter-spacing: -0.02em;
-  text-decoration: none;
+.logo {
+  display: block;
+  flex-shrink: 0;
+  width: 44px;
+  border-radius: 7px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.markDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.mark:hover .markDot {
-  transform: translateY(-8px);
+.logo:hover {
+  transform: rotate(-4deg);
 }
 
 .nav {
@@ -109,6 +106,11 @@
   width: min(320px, 100%);
 }
 
+/* a bigger piece, like home v3's window, gets more room */
+.figureWide {
+  width: min(520px, 100%);
+}
+
 .name {
   margin: 28px 0 0;
   font: 500 32px / 1.1 var(--display);
@@ -117,14 +119,14 @@
 
 .tagline {
   margin: 10px 0 0;
-  font: 500 18px / 1.4 var(--display);
+  font: 500 21px / 1.35 var(--display);
   color: var(--ink);
 }
 
 .bio {
-  max-width: 30em;
-  margin: 6px 0 0;
-  font: 500 16px / 1.55 var(--display);
+  max-width: 32em;
+  margin: 8px 0 0;
+  font: 500 15px / 1.55 var(--display);
   color: var(--ink-quiet);
 }
 
@@ -139,6 +141,13 @@
 .bio a:hover {
   color: var(--accent-ink);
   background-size: 100% 1px;
+}
+
+/* the companies get a line of their own; on a phone the words just wrap */
+@media (max-width: 560px) {
+  .bioBreak {
+    display: none;
+  }
 }
 
 /* ---------- section labels ---------- */
@@ -167,6 +176,27 @@
   list-style: none;
 }
 
+/*
+ * Each card rises slowly into place as it scrolls into view: a short climb,
+ * with the fade done well before the climb is, so it reads as coming up to
+ * the surface rather than fading in. Only for readers who are fine with
+ * motion; for the rest the hidden state never exists.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .surfacing {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 800ms ease-out,
+      transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .surfacing[data-up] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -178,7 +208,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 3 / 2;
-  border-radius: 14px;
+  border-radius: 8px;
   background: #eceae4;
 }
 
@@ -275,12 +305,6 @@
   margin: 0;
   font: 500 22px / 1.3 var(--display);
   letter-spacing: -0.005em;
-}
-
-/* the accent's darker shade: the bright one is too faint for text this size */
-.footerLine em {
-  font-style: normal;
-  color: var(--accent-ink);
 }
 
 .email {

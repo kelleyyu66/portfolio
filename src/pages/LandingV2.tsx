@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Untangle from '../components/Untangle'
 import PlantBasedScene from '../components/PlantBasedScene'
 import { RESUME_URL } from '../components/Nav'
+import logo from '../assets/Logo.png'
 import HeroTravelBlend from '../components/HeroTravelBlend'
 import playbookLoop from '../assets/playbook/hero-animation.mp4'
 import playbookPoster from '../assets/playbook/hero-animation-poster.webp'
@@ -81,6 +82,15 @@ const WORK: Work[] = [
 ]
 
 export default function LandingV2() {
+  return <LandingPage figure={<Untangle />} />
+}
+
+/**
+ * The page itself, with the piece at the top of the hero passed in: the
+ * tangle on the home page, and other ideas on drafts of it (home v3's frosted
+ * window) without copying the rest.
+ */
+export function LandingPage({ figure, wide = false }: { figure: ReactNode; wide?: boolean }) {
   useDocumentTitle('Kelley Yu — Product Designer')
 
   /*
@@ -119,8 +129,9 @@ export default function LandingV2() {
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        <Link to="/" className={styles.mark}>
-          kelley yu<span className={styles.markDot} aria-hidden="true" />
+        {/* the clover, smaller than it was on the pond, with the same little tilt on hover */}
+        <Link to="/" className={styles.logo} aria-label="Kelley Yu — home">
+          <img src={logo} alt="" width={72} height={68} />
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           <a href="#featured-projects">work</a>
@@ -133,12 +144,10 @@ export default function LandingV2() {
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.figure}>
-            <Untangle />
-          </div>
+          <div className={`${styles.figure} ${wide ? styles.figureWide : ''}`}>{figure}</div>
 
           <h1 className={styles.name}>Kelley Yu</h1>
-          <p className={styles.tagline}>A product designer who makes the complicated feel simple.</p>
+          <p className={styles.tagline}>A product designer who brings clarity to ambiguity.</p>
           <p className={styles.bio}>
             Recent graduate of{' '}
             <a
@@ -148,7 +157,9 @@ export default function LandingV2() {
             >
               UW’s Master of HCI + Design
             </a>
-            , previously at <Link to="/work/playbook">Playbook M&amp;A</Link>,{' '}
+            , previously at
+            {/* the companies start their own line */}
+            <br className={styles.bioBreak} /> <Link to="/work/playbook">Playbook M&amp;A</Link>,{' '}
             <Link to="/work/recoolit">Recoolit</Link>, and{' '}
             <a href="https://www.aboutamazon.com/about-us" target="_blank" rel="noreferrer">
               Amazon
@@ -158,13 +169,14 @@ export default function LandingV2() {
         </section>
 
         <section id="featured-projects" className={styles.work} aria-labelledby="work-heading">
-          <h2 id="work-heading" className={styles.label}>
+          {/* named for screen readers; on screen the cards speak for themselves */}
+          <h2 id="work-heading" className="visually-hidden">
             Selected work
           </h2>
 
           <ul className={styles.grid}>
-            {WORK.map((w) => (
-              <li key={w.slug}>
+            {WORK.map((w, i) => (
+              <Surfacing key={w.slug} column={i % 2}>
                 <Link to={`/work/${w.slug}`} className={styles.card}>
                   <span className={styles.thumb}>
                     <CardArtwork preview={w.preview} />
@@ -185,7 +197,7 @@ export default function LandingV2() {
                     ))}
                   </span>
                 </Link>
-              </li>
+              </Surfacing>
             ))}
           </ul>
         </section>
@@ -194,7 +206,7 @@ export default function LandingV2() {
 
       <footer className={styles.footer}>
         <p className={styles.footerLine}>
-          Let’s make something <em>simple and delightful</em> together.
+          Let’s create impact together.
         </p>
         <a className={styles.email} href="mailto:kelleyyu66@gmail.com">
           kelleyyu66@gmail.com <span aria-hidden="true">↗</span>
@@ -244,4 +256,42 @@ function Loop({ src, poster }: { src: string; poster: string }) {
   }, [])
 
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" tabIndex={-1} />
+}
+
+/*
+ * A card that rises into place, slowly, the first time it scrolls into view,
+ * the way the cards came up out of the pond on the old home page. The right
+ * column follows the left a beat later when the two sit side by side. Readers
+ * who asked for less motion never get the hidden state at all (see the
+ * stylesheet), so for them the cards are simply there.
+ */
+function Surfacing({ column, children }: { column: number; children: ReactNode }) {
+  const ref = useRef<HTMLLIElement>(null)
+  const [up, setUp] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let timer = 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        const sideBySide = window.matchMedia('(min-width: 721px)').matches
+        timer = window.setTimeout(() => setUp(true), 200 + (sideBySide ? column * 140 : 0))
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [column])
+
+  return (
+    <li ref={ref} className={styles.surfacing} data-up={up || undefined}>
+      {children}
+    </li>
+  )
 }

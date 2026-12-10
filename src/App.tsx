@@ -10,15 +10,19 @@ import Recoolit from './pages/Recoolit'
 import PlantBased from './pages/PlantBased'
 import About from './pages/About'
 import LandingV2 from './pages/LandingV2'
+import HomeV3 from './pages/HomeV3'
 import HomeV2 from './pages/HomeV2'
 
 export default function App() {
   return (
     <Routes>
       {/* the home page brings its own header and footer, so it sits outside the site chrome */}
-      <Route index element={<LandingV2 />} />
-      {/* where the home page was drafted; anyone with the old link lands on it */}
+      <Route index element={<HomeV3 />} />
+      {/* where the home page was drafted; anyone with an old link lands on it */}
+      <Route path="mockup/home-v3" element={<Navigate to="/" replace />} />
       <Route path="mockup/landing-v2" element={<Navigate to="/" replace />} />
+      {/* the same page with the tangle at the top, as it was before the window */}
+      <Route path="mockup/tangle-home" element={<LandingV2 />} />
       <Route element={<Layout />}>
         {/* the pond home page that came before, kept out of the way */}
         <Route path="mockup/pond-home" element={<Home />} />
