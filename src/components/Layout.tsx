@@ -18,8 +18,8 @@ export default function Layout() {
   const announced = useRef<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
 
-  // the case studies are in the home page's paper style, footer and all
-  const paper = pathname.startsWith('/work/')
+  // the case studies and About are in the home page's paper style, footer and all
+  const paper = pathname.startsWith('/work/') || pathname === '/about'
   usePaperStyle(paper)
 
   // a route change starts at the top, unless the link named an anchor

@@ -27,6 +27,12 @@
   transform: rotate(-4deg);
 }
 
+/* on the paper-style pages, the home page's smaller logo */
+:global(body.paper) .logo {
+  width: 44px;
+  border-radius: 7px;
+}
+
 .links {
   display: flex;
   align-items: center;

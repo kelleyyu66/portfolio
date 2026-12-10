@@ -60,17 +60,8 @@ const WORK: Work[] = [
     title: 'Designing an AI tool to help investors get deals done 50% faster',
     company: 'Playbook M&A',
     year: '2023–24',
-    tags: ['B2B', 'Shipped'],
+    tags: ['B2B', 'User Research', 'Shipped'],
     preview: { kind: 'loop', src: playbookLoop, poster: playbookPoster },
-  },
-  {
-    slug: 'recoolit',
-    title: 'Taking a climate startup from survival to growth',
-    company: 'Recoolit',
-    year: '2023',
-    tags: ['Content strategy', 'Brand'],
-    // the home card's crop: pushed in, and steered toward the right
-    preview: { kind: 'image', src: recoolitPreview, crop: { transform: 'scale(1.22)', transformOrigin: '73% 50%' } },
   },
   {
     slug: 'plant-based-challenge',
@@ -79,6 +70,15 @@ const WORK: Work[] = [
     year: '2026',
     tags: ['AI prototyping', 'Gamification'],
     preview: { kind: 'plant-based' },
+  },
+  {
+    slug: 'recoolit',
+    title: 'Taking a climate startup from survival to growth',
+    company: 'Recoolit',
+    year: '2023',
+    tags: ['High Impact', 'Content strategy', 'Brand'],
+    // the home card's crop: pushed in, and steered toward the right
+    preview: { kind: 'image', src: recoolitPreview, crop: { transform: 'scale(1.22)', transformOrigin: '73% 50%' } },
   },
 ]
 

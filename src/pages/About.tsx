@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import Lightbox from '../components/Lightbox'
-import lily from '../assets/Lily_Right.png'
 import profile from '../assets/about/profile-park.webp'
 import crochet1 from '../assets/about/crochet-1.webp'
 import crochet2 from '../assets/about/crochet-2.webp'
@@ -80,14 +79,9 @@ export default function About() {
 
   return (
     <div className={styles.page}>
-      <section className={`${styles.wide} ${styles.hero}`}>
-        {/* the arch is its own element so it can clip: the lily hangs outside
-            the frame and would be cut off with it */}
+      <section className={`${styles.measure} ${styles.hero}`}>
         <div className={styles.portrait}>
-          <div className={styles.frame}>
-            <img src={profile} alt="Kelley under the cherry blossoms" />
-          </div>
-          <img className={styles.lily} src={lily} alt="" aria-hidden="true" />
+          <img src={profile} alt="Kelley under the cherry blossoms" />
         </div>
 
         <div className={styles.intro}>
@@ -104,7 +98,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className={`${styles.wide} ${styles.split}`}>
+      <section className={`${styles.measure} ${styles.split}`}>
         <p className={styles.copy}>
           I’m especially curious about how design can help build more sustainable habits, one
           person, one action, one day at a time. That idea led to Ripple, a passion project that
@@ -115,7 +109,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className={`${styles.wide} ${styles.hobbies}`}>
+      <section className={`${styles.measure} ${styles.hobbies}`}>
         <p className={styles.copy}>
           Outside of work, I love dancing, crocheting, golfing, and dog-sitting. Currently learning
           type design.
