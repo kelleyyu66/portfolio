@@ -47,7 +47,7 @@
  * with the imagery underneath.
  */
 .textCol {
-  width: min(100%, max(544px, calc(680 * var(--s))));
+  width: min(100%, max(544px, calc(720 * var(--s))));
   margin-inline: auto;
 }
 
@@ -128,7 +128,7 @@
 
 /* the note under a piece of artwork, back on the reading measure */
 .artNote {
-  width: min(100%, max(544px, calc(680 * var(--s))));
+  width: min(100%, max(544px, calc(720 * var(--s))));
   margin: calc(8 * var(--s)) auto 0;
   font: var(--type-label);
   color: var(--charcoal);

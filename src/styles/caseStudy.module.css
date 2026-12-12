@@ -7,7 +7,7 @@
  * grid and scales with --s.
  */
 .page {
-  --col:  min(100% - 40px, max(544px, calc(680 * var(--s))));
+  --col:  min(100% - 40px, max(544px, calc(720 * var(--s))));
   --wide: min(100% - 40px, max(544px, calc(1030 * var(--s))));
   --card: min(100% - 40px, max(544px, calc(832 * var(--s))));
   /* once wider artwork (1240); now held to the imagery width, so nothing on a
@@ -17,8 +17,8 @@
 
   /* Body 2 and Body 3 lead at 1.6 and 1.5625 in a case study; the home page
      keeps the tighter leading it was measured against */
-  --type-body:  400 var(--size-body) / 1.6 var(--font-text);
-  --type-label: 400 var(--size-label) / 1.5625 var(--font-text);
+  --type-body:  400 var(--size-body) / 1.6 var(--font-body);
+  --type-label: 400 var(--size-label) / 1.5625 var(--font-body);
 
   padding-bottom: var(--gap);
 }
@@ -87,6 +87,9 @@
 
 .small {
   font: var(--type-label);
+  /* small, but still reading text: the body face */
+  font-family: var(--font-body);
+  line-height: 1.6;
   color: var(--charcoal);
 }
 
@@ -215,7 +218,7 @@
 /* supporting, not competing: body size in the secondary grey */
 .subtitle {
   margin: max(14px, calc(18 * var(--s))) 0 0;
-  font: 400 var(--size-body) / 1.6 var(--font-text);
+  font: 400 var(--size-body) / 1.6 var(--font-body);
   color: var(--ink);
 }
 
@@ -232,13 +235,13 @@
 }
 
 .meta dt {
-  font: 400 var(--size-micro) / 1.4 var(--font-text);
+  font: 400 var(--size-micro) / 1.4 var(--font-body);
   color: var(--stone);
 }
 
 .meta dd {
   margin: 4px 0 0;
-  font: 500 var(--size-small) / 1.45 var(--font-text);
+  font: 500 var(--size-small) / 1.45 var(--font-body);
   color: var(--charcoal);
 }
 
@@ -287,7 +290,7 @@
 
 .insight p {
   /* a deliberately tighter block than the prose around it */
-  font: 400 var(--size-body) / 1.28 var(--font-text);
+  font: 400 var(--size-body) / 1.28 var(--font-body);
   color: var(--charcoal);
 }
 
@@ -326,7 +329,7 @@
   display: flex;
   flex-direction: column;
   gap: calc(20 * var(--s));
-  max-width: calc(680 * var(--s));
+  max-width: calc(720 * var(--s));
 }
 
 .panel {
@@ -606,7 +609,7 @@
   position: absolute;
   top: 0;
   width: 23cqw;
-  font: 400 var(--size-small) / 1.5 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-body);
   color: var(--charcoal);
   transform: translateY(-50%);
 }

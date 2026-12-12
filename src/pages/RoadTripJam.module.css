@@ -4,7 +4,7 @@
  * Everything is drawn on the Figma pixel grid and scales with --s.
  */
 .page {
-  --col:  min(100% - 40px, max(544px, calc(680 * var(--s))));
+  --col:  min(100% - 40px, max(544px, calc(720 * var(--s))));
   --wide: min(100% - 40px, max(544px, calc(1030 * var(--s))));
   --card: min(100% - 40px, max(544px, calc(832 * var(--s))));
   /* section labels stay Google green here, even in the paper style */
@@ -13,8 +13,8 @@
 
   /* the file's Body 2 and Body 3 lead at 1.6 and 1.5625 here; the home page
      keeps the tighter leading it was measured against */
-  --type-body:  400 var(--size-body) / 1.6 var(--font-text);
-  --type-label: 400 var(--size-label) / 1.5625 var(--font-text);
+  --type-body:  400 var(--size-body) / 1.6 var(--font-body);
+  --type-label: 400 var(--size-label) / 1.5625 var(--font-body);
 
   padding-bottom: var(--gap);
 }
@@ -82,6 +82,9 @@
 
 .small {
   font: var(--type-label);
+  /* small, but still reading text: the body face */
+  font-family: var(--font-body);
+  line-height: 1.6;
   color: var(--charcoal);
 }
 
@@ -263,7 +266,7 @@
 
 .insight p {
   /* a deliberately tighter block than the prose around it */
-  font: 400 var(--size-body) / 1.28 var(--font-text);
+  font: 400 var(--size-body) / 1.28 var(--font-body);
   color: var(--charcoal);
 }
 
@@ -377,7 +380,7 @@
 
 .modelKey dd {
   margin: calc(4 * var(--u)) 0 0;
-  font: 400 var(--size-small) / 1.45 var(--font-text);
+  font: 400 var(--size-small) / 1.45 var(--font-body);
   color: #5f6368;
 }
 
@@ -399,7 +402,7 @@
  * it introduces everywhere between 720px and 1440px of window.
  */
 .finalsHead {
-  width: var(--col, min(100% - 40px, 680px));
+  width: var(--col, min(100% - 40px, 720px));
   margin-inline: auto;
 }
 

@@ -28,7 +28,7 @@
 
 .copy {
   margin: 0;
-  font: 500 17px / 1.65 var(--display);
+  font: 500 17px / 1.65 var(--font-body);
   color: var(--ink-soft);
 }
 

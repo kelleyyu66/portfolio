@@ -150,22 +150,10 @@ export function LandingPage({ figure, wide = false }: { figure: ReactNode; wide?
           <h1 className={styles.name}>Kelley Yu</h1>
           <p className={styles.tagline}>A product designer who brings clarity to ambiguity.</p>
           <p className={styles.bio}>
-            Recent graduate of{' '}
-            <a
-              href="https://grad.uw.edu/programs/interdisciplinary-programs/human-computer-interaction-design/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              UW’s Master of HCI + Design
-            </a>
-            , previously at
+            Recent graduate of <strong>UW’s Master of HCI + Design</strong>, previously at
             {/* the companies start their own line */}
-            <br className={styles.bioBreak} /> <Link to="/work/playbook">Playbook M&amp;A</Link>,{' '}
-            <Link to="/work/recoolit">Recoolit</Link>, and{' '}
-            <a href="https://www.aboutamazon.com/about-us" target="_blank" rel="noreferrer">
-              Amazon
-            </a>
-            .
+            <br className={styles.bioBreak} /> <strong>Playbook M&amp;A</strong>, <strong>Recoolit</strong>, and{' '}
+            <strong>Amazon</strong>.
           </p>
         </section>
 

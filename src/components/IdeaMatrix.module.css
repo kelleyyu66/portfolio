@@ -58,7 +58,7 @@
   top: calc(62 * var(--u));
   left: 0;
   width: 100%;
-  font: 400 var(--size-small) / 1.5 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-body);
   color: var(--charcoal);
   text-align: center;
 }
@@ -109,7 +109,7 @@
   padding: calc(8 * var(--u)) calc(10 * var(--u));
   border: 1px solid transparent;
   border-radius: calc(4 * var(--u));
-  font: 500 var(--size-small) / 1.348 var(--font-text);
+  font: 500 var(--size-small) / 1.348 var(--font-body);
   color: var(--charcoal);
   white-space: nowrap;
 }
@@ -180,7 +180,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 var(--size-small) / 1.348 var(--font-text);
+  font: 400 var(--size-small) / 1.348 var(--font-body);
   color: var(--charcoal);
 }
 
@@ -267,12 +267,12 @@
 }
 
 .overlayBody {
-  font: 400 var(--size-small) / 1.5 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-body);
   color: var(--charcoal);
 }
 
 /* the frame sets this in --ember, which only reaches 3:1 on white at 14px */
 .overlayReason {
-  font: 400 var(--size-small) / 1.5 var(--font-text);
+  font: 400 var(--size-small) / 1.5 var(--font-body);
   color: var(--ember-deep);
 }

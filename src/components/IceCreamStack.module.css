@@ -12,7 +12,7 @@
   container-type: inline-size;
   /* the page's own reading column, so the rail, copy and panels line up with
      the text above and below them and sit centred as one block */
-  width: var(--col, min(100% - 40px, 680px));
+  width: var(--col, min(100% - 40px, 720px));
   margin-inline: auto;
 }
 

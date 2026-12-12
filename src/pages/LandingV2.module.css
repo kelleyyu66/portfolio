@@ -108,7 +108,7 @@
 
 /* a bigger piece, like home v3's window, gets more room */
 .figureWide {
-  width: min(520px, 100%);
+  width: min(660px, 100%);
 }
 
 .name {
@@ -126,21 +126,14 @@
 .bio {
   max-width: 32em;
   margin: 8px 0 0;
-  font: 500 15px / 1.55 var(--display);
+  font: 500 15px / 1.55 var(--font-body);
   color: var(--ink-quiet);
 }
 
-.bio a {
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition:
-    background-size 0.3s ease,
-    color 0.2s ease;
-}
-
-.bio a:hover {
+/* the school and the companies, picked out in the accent; plain words, not links */
+.bio strong {
+  font-weight: 500;
   color: var(--accent-ink);
-  background-size: 100% 1px;
 }
 
 /* the companies get a line of their own; on a phone the words just wrap */
@@ -153,7 +146,7 @@
 /* ---------- section labels ---------- */
 .label {
   margin: 0 0 28px;
-  font: 500 15px / 1.4 var(--display);
+  font: 500 15px / 1.4 var(--font-body);
   letter-spacing: 0.01em;
   color: var(--ink-quiet);
 }
@@ -245,7 +238,7 @@
   display: flex;
   justify-content: space-between;
   margin-top: 18px;
-  font: 500 14px / 1.4 var(--display);
+  font: 500 14px / 1.4 var(--font-body);
   color: var(--ink-quiet);
 }
 
@@ -284,7 +277,7 @@
   padding: 4px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font: 500 14px / 1.4 var(--display);
+  font: 500 14px / 1.4 var(--font-body);
   color: var(--ink-soft);
 }
 
