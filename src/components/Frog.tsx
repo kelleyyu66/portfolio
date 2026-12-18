@@ -10,6 +10,8 @@ type Props = {
   onHoverChange?: (hovering: boolean) => void
   /** what makes it hop: the pointer arriving (the old pond), a click (the footer), or nothing; it always blinks */
   hopOn?: 'hover' | 'click' | 'never'
+  /** told each time it is clicked */
+  onPoke?: () => void
 }
 
 const BLINK_MS = 140
@@ -34,7 +36,7 @@ const random = (min: number, max: number) => min + Math.random() * (max - min)
  * The frog and the pad are separately painted layers, so the frog can leave
  * the pad behind and the pad underneath is whole.
  */
-export default function Frog({ className = '', onHoverChange, hopOn = 'hover' }: Props) {
+export default function Frog({ className = '', onHoverChange, hopOn = 'hover', onPoke }: Props) {
   const [blinking, setBlinking] = useState(false)
   const [hopping, setHopping] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -97,7 +99,10 @@ export default function Frog({ className = '', onHoverChange, hopOn = 'hover' }:
         if (hopOn === 'hover') hop()
         onHoverChange?.(true)
       }}
-      onClick={hopOn === 'click' ? hop : undefined}
+      onClick={() => {
+        if (hopOn === 'click') hop()
+        onPoke?.()
+      }}
       onPointerLeave={() => onHoverChange?.(false)}
     >
       <img className={styles.pad} src={pad} alt="" />

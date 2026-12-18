@@ -72,7 +72,7 @@ type Pellet = { id: number; x: number; y: number; dx: number; dy: number; delay:
  * The water fades up out of the paper; the frog and the plants sit in front of
  * that fade, whole and opaque. The frog blinks, hops when clicked, and when
  * pointed at says
- * something punny in a single-line speech bubble, a different line each visit. The koi,
+ * something punny in a single-line speech bubble, a new line each visit and each click. The koi,
  * by the lotus leaf, swim over when clicked, with a few pellets of food
  * dropped where the click landed, fading once they have eaten. Pointing at the
  * frog, the pad or the leaf nudges it, and it floats back.
@@ -82,10 +82,13 @@ export default function PaperFooter() {
   /* the next saying is picked as the pointer arrives, so the words never change while the bubble fades out */
   const [saying, setSaying] = useState(0)
   const visits = useRef(0)
+  const nextSaying = () => {
+    setSaying(visits.current % SAYINGS.length)
+    visits.current += 1
+  }
   const onFrogHover = (hovering: boolean) => {
     if (hovering) {
-      setSaying(visits.current % SAYINGS.length)
-      visits.current += 1
+      nextSaying()
       nudge(stage.current?.querySelector(`.${styles.frog}`) ?? null, 'frog')
     }
     setFrogHovered(hovering)
@@ -154,7 +157,7 @@ export default function PaperFooter() {
 
       {/* decoration only: nothing here is content */}
       <div ref={stage} className={styles.stage} aria-hidden="true">
-        <Frog className={`${styles.decor} ${styles.frog}`} onHoverChange={onFrogHover} hopOn="click" />
+        <Frog className={`${styles.decor} ${styles.frog}`} onHoverChange={onFrogHover} hopOn="click" onPoke={nextSaying} />
         <div className={styles.bubble} data-show={frogHovered || undefined}>
           {SAYINGS[saying]}
           <svg className={styles.tail} viewBox="0 0 22 16">
@@ -210,11 +213,28 @@ export default function PaperFooter() {
 
       <div className={styles.words}>
         <p className={styles.line}>
-          Let’s design a <span className={styles.colorful}>more colorful</span> future together.
+          Let’s build a <span className={styles.colorful}>more colorful</span> future together.
         </p>
-        <a className={styles.email} href="mailto:kelleyyu66@gmail.com">
-          kelleyyu66@gmail.com <span aria-hidden="true">↗</span>
-        </a>
+        <div className={styles.contact}>
+          <a className={styles.email} href="mailto:kelleyyu.x@gmail.com">
+            <span className={styles.address}>kelleyyu.x@gmail.com</span> <span className={styles.arrow} aria-hidden="true">↗</span>
+          </a>
+          {/* LinkedIn as a small line drawing, in the same ink and weight as the words */}
+          <a
+            className={styles.linkedin}
+            href="https://linkedin.com/in/kelley-yu"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Kelley Yu on LinkedIn"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="17" height="17" rx="4.5" />
+              <path d="M6.2 8.6v5.4" />
+              <circle cx="6.2" cy="6" r="0.5" />
+              <path d="M9.4 14V8.6M9.4 11c0-1.5 1-2.5 2.3-2.5s2.1.9 2.1 2.4V14" />
+            </svg>
+          </a>
+        </div>
         <p className={styles.small}>Designed and built by Kelley Yu, 2026.</p>
       </div>
     </footer>

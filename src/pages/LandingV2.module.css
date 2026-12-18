@@ -79,7 +79,7 @@
 /* the school and the companies, picked out in the accent; plain words, not links */
 .bio strong {
   font-weight: 450;
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 
 /* the companies get a line of their own; on a phone the words just wrap */
