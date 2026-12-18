@@ -1,5 +1,5 @@
 /*
- * Landing v2: pale paper, ink and one persimmon accent, all in Cabinet
+ * Landing v2: pale paper, ink and one persimmon accent, all in Mona Sans
  * Grotesk. The hero sits on one centred axis; the work follows in two columns.
  */
 .page {
@@ -11,7 +11,7 @@
   --accent: #e4572e;
   --accent-ink: #b8441d; /* the accent dark enough to carry small text */
 
-  --display: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
 
   --edge: clamp(20px, 4.5vw, 64px);
   --measure: 1180px;
@@ -20,7 +20,7 @@
   padding-inline: var(--edge);
   background: var(--paper);
   color: var(--ink);
-  font: 500 17px / 1.6 var(--display);
+  font: 450 17px / 1.6 var(--display);
 }
 
 .page a {
@@ -67,7 +67,7 @@
 .nav {
   display: flex;
   gap: clamp(16px, 2.6vw, 32px);
-  font: 500 15px / 1 var(--display);
+  font: 450 15px / 1 var(--display);
 }
 
 .nav a {
@@ -98,7 +98,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-block: clamp(24px, 5vh, 56px) clamp(72px, 12vh, 128px);
+  padding-block: clamp(24px, 5vh, 56px) clamp(80px, 13vh, 140px);
   text-align: center;
 }
 
@@ -108,31 +108,34 @@
 
 /* a bigger piece, like home v3's window, gets more room */
 .figureWide {
-  width: min(660px, 100%);
+  width: min(600px, 100%);
 }
 
 .name {
-  margin: 28px 0 0;
-  font: 500 32px / 1.1 var(--display);
-  letter-spacing: -0.01em;
+  margin: clamp(32px, 5vh, 48px) 0 0;
+  font: 500 clamp(40px, 4.2vw, 56px) / 1 var(--display);
+  letter-spacing: -0.03em;
 }
 
 .tagline {
-  margin: 10px 0 0;
-  font: 500 21px / 1.35 var(--display);
-  color: var(--ink);
+  margin: 16px 0 0;
+  font: 450 clamp(19px, 1.6vw, 22px) / 1.35 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+  text-wrap: balance;
 }
 
 .bio {
   max-width: 32em;
-  margin: 8px 0 0;
-  font: 500 15px / 1.55 var(--font-body);
+  margin: 14px 0 0;
+  font: 500 15px / 1.65 var(--font-body);
   color: var(--ink-quiet);
+  text-wrap: balance;
 }
 
 /* the school and the companies, picked out in the accent; plain words, not links */
 .bio strong {
-  font-weight: 500;
+  font-weight: 450;
   color: var(--accent-ink);
 }
 
@@ -244,7 +247,7 @@
 
 .cardTitle {
   margin-top: 6px;
-  font: 500 clamp(20px, 1.7vw, 24px) / 1.3 var(--display);
+  font: 450 clamp(20px, 1.7vw, 24px) / 1.3 var(--display);
   letter-spacing: -0.01em;
   color: var(--ink);
   transition: color 0.2s ease;

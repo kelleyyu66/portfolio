@@ -42,14 +42,14 @@
 
 /* ---------- type ---------- */
 .eyebrow {
-  font: 600 max(14px, calc(16 * var(--s))) / 1.35 var(--font-body);
-  letter-spacing: 0.02em;
+  font: 560 max(14px, calc(16 * var(--s))) / 1.35 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--green);
 }
 
 .heading {
-  font: 500 max(26px, calc(32 * var(--s))) / 1.2 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font: 450 max(26px, calc(32 * var(--s))) / 1.2 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: -0.005em;
   color: var(--charcoal);
   /* break where the line runs out, only keeping a lone word off the last line */
@@ -57,7 +57,7 @@
 }
 
 .subheading {
-  font: 500 max(21px, calc(24 * var(--s))) / 1.25 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font: 450 max(21px, calc(24 * var(--s))) / 1.25 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
   color: var(--charcoal);
 }
 
@@ -114,18 +114,21 @@
 .heroText {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 640px;
+  align-items: center;
+  gap: 18px;
+  max-width: 900px;
   text-align: center;
 }
 
 .title {
-  font: 700 max(32px, calc(40 * var(--s))) / 1.2 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  letter-spacing: -0.01em;
+  font: 560 max(38px, calc(56 * var(--s))) / 1.08 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.025em;
   color: var(--charcoal);
+  text-wrap: balance;
 }
 
 .subtitle {
+  max-width: 640px;
   font: var(--type-body);
   color: var(--charcoal);
   text-wrap: balance;
@@ -302,7 +305,28 @@
 
 /* the one word of the brief that carries the study's orange */
 .magical {
-  color: var(--ember-deep);
+  /*
+   * A soft sweep through the Google colours, each taken a shade deeper so the
+   * word stays readable on the grey (Google's own yellow would vanish there),
+   * drifting slowly so it shimmers rather than sits.
+   */
+  background: linear-gradient(
+    90deg,
+    #3B78E7 0%,
+    #C5372C 28%,
+    #D17A00 52%,
+    #2F8F4E 76%,
+    #3B78E7 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
 }
 
 /* ---------- research ---------- */
@@ -333,7 +357,7 @@
 
 .statNumber {
   min-width: 0.7em;
-  font: 500 max(28px, calc(32 * var(--s))) / 1.2 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font: 450 max(28px, calc(32 * var(--s))) / 1.2 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
   color: var(--green);
   text-align: center;
 }
@@ -346,7 +370,7 @@
 }
 
 .quote blockquote {
-  font: 500 var(--size-heading) / 1.25 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font: 450 var(--size-heading) / 1.25 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .quote figcaption {
@@ -555,9 +579,72 @@
     animation: none;
   }
 
+  .magical {
+    animation: none;
+  }
+
   /* a still wave, at each bar's own height */
   .wave span {
     animation: none !important;
     transform: scaleY(calc(0.28 + var(--a) * 0.3));
   }
+}
+
+/* ---------- the fun finding, in the note behind the postering polaroid ---------- */
+.fun {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.fun .eyebrow {
+  font-size: 13px;
+}
+
+.funHeading {
+  font: 450 19px / 1.25 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+
+.funText {
+  font: 400 14px / 1.5 var(--font-body);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.funText strong {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.funPosters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.funPosters figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.funPosters img {
+  width: 100%;
+  cursor: zoom-in;
+  height: auto;
+  aspect-ratio: 200 / 283;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+}
+
+.funPosters figcaption {
+  font: 500 12px / 1.3 var(--font-body);
+  color: var(--ink-quiet, #6b6963);
 }

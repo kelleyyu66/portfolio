@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import useInView from '../../hooks/useInView'
 import deceptionPass from '../../assets/rtj/v2/polaroid-deception-pass.webp'
 import diabloLake from '../../assets/rtj/v2/polaroid-diablo-lake.webp'
@@ -28,6 +28,8 @@ type Print = {
   /** the order it is shot in, which is not the order it is stacked in */
   shot: number
   z: number
+  /** the print the fun finding is tucked behind */
+  tidbit?: boolean
 }
 
 const prints: Print[] = [
@@ -60,12 +62,44 @@ const prints: Print[] = [
     captionAt: { x: 17.4, y: 265.5, w: 213 },
     shot: 2,
     z: 2,
+    tidbit: true,
   },
 ]
 
-export default function Polaroids() {
+/*
+ * The postering print carries a small sticker, "fun fact!", that says there is
+ * more to it. Pointing at the print (or the sticker), focusing it, or tapping
+ * it opens the fun finding beside it, on the same grey the prototypes sit on.
+ */
+export default function Polaroids({ funFinding }: { funFinding?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, threshold: 0.35 })
+  const [open, setOpen] = useState(false)
+  const closeTimer = useRef(0)
+  const popupId = useId()
+
+  // a short grace period, so the pointer can cross from the print to the note
+  const show = () => {
+    window.clearTimeout(closeTimer.current)
+    setOpen(true)
+  }
+  const hide = () => {
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => setOpen(false), 160)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
+  const tidbit = funFinding ? prints.find((p) => p.tidbit) : undefined
 
   return (
     <div className={styles.stage}>
@@ -126,6 +160,48 @@ export default function Polaroids() {
             <span className={styles.flash} aria-hidden="true" />
           </figure>
         ))}
+
+        {tidbit && (
+          <>
+            {/* the print itself is the trigger: a button laid over it, with the sticker on its corner */}
+            <button
+              type="button"
+              className={styles.trigger}
+              style={
+                {
+                  '--cx': tidbit.cx,
+                  '--cy': tidbit.cy,
+                  '--w': tidbit.w,
+                  '--h': tidbit.h,
+                  '--r': `${tidbit.rotate}deg`,
+                } as CSSProperties
+              }
+              aria-expanded={open}
+              aria-controls={popupId}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
+              onPointerLeave={(e) => e.pointerType === 'mouse' && hide()}
+              onFocus={show}
+              onBlur={hide}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span className="visually-hidden">Fun finding from postering around campus</span>
+              <span className={styles.sticker} aria-hidden="true">
+                fun fact!
+              </span>
+            </button>
+
+            <div
+              id={popupId}
+              className={styles.note}
+              data-open={open}
+              role="note"
+              onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
+              onPointerLeave={(e) => e.pointerType === 'mouse' && hide()}
+            >
+              {funFinding}
+            </div>
+          </>
+        )}
       </div>
     </div>
   )

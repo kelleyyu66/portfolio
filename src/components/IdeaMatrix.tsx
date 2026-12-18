@@ -203,7 +203,8 @@ function Exploration({ id, exploration }: { id?: string; exploration: Exploratio
       <img
         className={`${styles.overlayImage} ${exploration.square ? styles.overlayImageSquare : ''} ${exploration.object ? styles.overlayImageObject : ''}`}
         src={exploration.image}
-        alt=""
+        alt={exploration.title}
+        data-zoom
       />
       <div className={styles.overlayText}>
         <p className={styles.overlayTitle}>{exploration.title}</p>

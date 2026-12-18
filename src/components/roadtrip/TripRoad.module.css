@@ -98,8 +98,8 @@
 }
 
 .stop[data-state='here'] .node {
-  border-color: #577F0F;
-  color: #577F0F;
+  border-color: var(--charcoal);
+  color: var(--charcoal);
 }
 
 .stop[data-state='here'] .label {
@@ -112,16 +112,7 @@
   opacity: 0;
 }
 
-/* a stop the car has passed is ticked off: filled in the study's green */
-.stop[data-state='past'] .node {
-  border-color: #577F0F;
-  background: #577F0F;
-  color: #fff;
-}
-
-.stop[data-state='past'] .label {
-  color: var(--ink);
-}
+/* a stop the car has passed goes back to grey, like the ones still ahead: only the current stage is dark */
 
 /*
  * The road: dashed from the first node's centre to the last, with the part
@@ -142,7 +133,7 @@
   left: 0;
   width: calc(var(--pos) * 100%);
   height: 2px;
-  background: #577F0F;
+  background: var(--charcoal);
   border-radius: 2px;
 }
 

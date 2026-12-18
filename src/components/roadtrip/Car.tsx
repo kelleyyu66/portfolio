@@ -14,13 +14,13 @@ export default function Car({ className = '' }: { className?: string }) {
     <svg className={className} viewBox="0 0 64 36" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={body} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9CC14F" />
-          <stop offset="0.6" stopColor="#6E9A1E" />
-          <stop offset="1" stopColor="#577F0F" />
+          <stop offset="0" stopColor="#F2884A" />
+          <stop offset="0.6" stopColor="#D9600A" />
+          <stop offset="1" stopColor="#BF4C00" />
         </linearGradient>
         <linearGradient id={glass} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F7FAF1" />
-          <stop offset="1" stopColor="#CFDDB8" />
+          <stop offset="0" stopColor="#FFF8F2" />
+          <stop offset="1" stopColor="#F3D6C2" />
         </linearGradient>
       </defs>
 
@@ -49,8 +49,8 @@ export default function Car({ className = '' }: { className?: string }) {
       <path d="M31.4 8.1 C38.4 8.4 43.2 11.6 45.8 16.4 L31.4 16.4 Z" fill={`url(#${glass})`} />
 
       {/* door handle and a little bumper line */}
-      <rect x="32.6" y="19.2" width="3.6" height="1.1" rx="0.55" fill="#45660B" opacity="0.55" />
-      <path d="M5 25.6 L59 25.6" stroke="#45660B" strokeWidth="0.7" opacity="0.3" />
+      <rect x="32.6" y="19.2" width="3.6" height="1.1" rx="0.55" fill="#8A3600" opacity="0.55" />
+      <path d="M5 25.6 L59 25.6" stroke="#8A3600" strokeWidth="0.7" opacity="0.3" />
 
       {/* round headlight and a small tail light */}
       <circle cx="56.6" cy="21.2" r="1.9" fill="#FFF6D6" />
@@ -61,7 +61,7 @@ export default function Car({ className = '' }: { className?: string }) {
       {[17, 47].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="28.5" r="5.5" fill="#2F312C" />
-          <circle cx={cx} cy="28.5" r="2.7" fill="#E4E7DC" />
+          <circle cx={cx} cy="28.5" r="2.7" fill="#EFE6DF" />
           <circle cx={cx} cy="28.5" r="1" fill="#8A8C84" />
         </g>
       ))}

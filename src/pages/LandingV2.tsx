@@ -16,7 +16,7 @@ import styles from './LandingV2.module.css'
 /*
  * The home page. It began as a draft (/mockup/landing-v2) and took over from
  * the pond:  a pale paper
- * ground, ink, one persimmon accent, and a single face, Cabinet Grotesk.
+ * ground, ink, one persimmon accent, and a single face, Mona Sans.
  *
  * Everything above the fold sits small and high on one centred axis, like the
  * opening of a magazine piece: a small "tangle" pill,
@@ -26,8 +26,6 @@ import styles from './LandingV2.module.css'
  * brings its own header and footer.
  */
 
-// one link per family: Fontshare quietly drops all but the first when they share one
-const FONTS = ['https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap']
 const PAPER = '#f9f9f6'
 
 type Work = {
@@ -110,19 +108,11 @@ export function LandingPage({ figure, wide = false }: { figure: ReactNode; wide?
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }, [hash])
 
-  // the page's own font and ground
+  // the page's own ground (its face, Mona Sans, comes from global.css)
   useEffect(() => {
-    const links = FONTS.map((href) => {
-      const link = document.createElement('link')
-      link.rel = 'stylesheet'
-      link.href = href
-      document.head.appendChild(link)
-      return link
-    })
     const before = document.body.style.background
     document.body.style.background = PAPER
     return () => {
-      links.forEach((link) => link.remove())
       document.body.style.background = before
     }
   }, [])
@@ -148,7 +138,7 @@ export function LandingPage({ figure, wide = false }: { figure: ReactNode; wide?
           <div className={`${styles.figure} ${wide ? styles.figureWide : ''}`}>{figure}</div>
 
           <h1 className={styles.name}>Kelley Yu</h1>
-          <p className={styles.tagline}>A product designer who brings clarity to ambiguity.</p>
+          <p className={styles.tagline}>A product designer who brings clarity to ambiguity and color to the ordinary.</p>
           <p className={styles.bio}>
             Recent graduate of <strong>UW’s Master of HCI + Design</strong>, previously at
             {/* the companies start their own line */}

@@ -30,7 +30,7 @@
 }
 
 .title {
-  font: 700 max(18px, calc(20 * var(--s))) / 1.35 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font: 580 max(18px, calc(20 * var(--s))) / 1.35 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: 0.02em;
   color: var(--charcoal);
   text-align: center;

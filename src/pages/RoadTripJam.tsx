@@ -12,7 +12,7 @@ import Polaroids from '../components/roadtrip/Polaroids'
 import InspirationPile from '../components/roadtrip/InspirationPile'
 import IceCreamModel from '../components/roadtrip/IceCreamModel'
 import TripRoad from '../components/roadtrip/TripRoad'
-import { Phone, ScreenVideo, VideoPanel } from '../components/roadtrip/Screens'
+import { PhoneVideo, ScreenVideo, VideoPanel } from '../components/roadtrip/Screens'
 import playbookHeroPoster from '../assets/playbook/hero-animation-poster.webp'
 import blendPoster from '../assets/rtj/travel-blend-poster.webp'
 import gemsPoster from '../assets/rtj/hidden-gems-poster.webp'
@@ -28,6 +28,8 @@ import quizPersonality from '../assets/rtj/v2/quiz-personality.mp4'
 import quizPersonalityPoster from '../assets/rtj/v2/quiz-personality-poster.webp'
 import quizSlider from '../assets/rtj/v2/quiz-slider.mp4'
 import quizSliderPoster from '../assets/rtj/v2/quiz-slider-poster.webp'
+import posterA from '../assets/rtj/poster-a.webp'
+import posterB from '../assets/rtj/poster-b.webp'
 import googleTeam from '../assets/rtj/v2/google-team.webp'
 import navRouteA from '../assets/rtj/v2/nav/nav-a-vector.svg'
 import navPinA from '../assets/rtj/v2/nav/nav-a-pinA.svg'
@@ -74,19 +76,22 @@ export default function RoadTripJam() {
         </div>
         <ul className={styles.heroPhones}>
           <HeroPhone
-            src={blendPoster}
+            src={blendFlow}
+            poster={blendPoster}
             alt="Joining Kelley’s Road Trip Jam to North Cascades"
             title="Plan together"
             body="Bring everyone’s ideas into one flexible itinerary"
           />
           <HeroPhone
-            src={gemsPoster}
+            src={gemsFlow}
+            poster={gemsPoster}
             alt="A saved list of hidden gems along the route, with a friend’s note on Maple Lake"
             title="Discover Together"
             body="Find worthwhile detours and coordinate stops without distracting the driver"
           />
           <HeroPhone
-            src={wrappedPoster}
+            src={wrappedFlow}
+            poster={wrappedPoster}
             alt="A Road Trip Wrapped card surfacing on the map after the trip"
             title="Remember together"
             body="Relive the journey through an interactive, shareable story"
@@ -174,7 +179,40 @@ export default function RoadTripJam() {
             <h2 className={styles.heading}>“Hey Google, so...what is magic?”</h2>
             <p className={styles.copy}>To find out, we hit the road.</p>
           </div>
-          <Polaroids />
+          <Polaroids
+            funFinding={
+              <div className={styles.fun}>
+                <p className={styles.eyebrow}>Fun finding</p>
+                <p className={styles.funHeading}>Recruiting Gen Z required thinking like Gen Z</p>
+                <p className={styles.funText}>
+                  When responses to our campus posters were slow, I tried a more Gen-Z design. It brought in{' '}
+                  <strong>2x as many survey responses.</strong>
+                </p>
+                <div className={styles.funPosters}>
+                  <figure>
+                    <img
+                      src={posterA}
+                      alt="The first recruitment poster: a scenic road trip photo"
+                      width={200}
+                      height={283}
+                      data-zoom
+                    />
+                    <figcaption>Before</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src={posterB}
+                      alt="The Gen-Z recruitment poster: a meme-styled layout"
+                      width={200}
+                      height={283}
+                      data-zoom
+                    />
+                    <figcaption>After, 2x responses</figcaption>
+                  </figure>
+                </div>
+              </div>
+            }
+          />
           <ul className={styles.stats}>
             <li>
               <span className={styles.statNumber}>9</span> Roadtripper interviews
@@ -307,6 +345,7 @@ export default function RoadTripJam() {
                 media={
                   <ScreenVideo
                     className={styles.optionShot}
+                    playOnHover
                     src={quizPersonality}
                     poster={quizPersonalityPoster}
                     label="The personality quiz: a Road Trip Passport, answered one multiple-choice question at a time"
@@ -320,6 +359,7 @@ export default function RoadTripJam() {
                 media={
                   <ScreenVideo
                     className={styles.optionShot}
+                    playOnHover
                     src={quizSlider}
                     poster={quizSliderPoster}
                     label="The slider quiz: travelers drag a slider for each trait, like morning battery and detour energy"
@@ -523,10 +563,22 @@ function Quote({
   )
 }
 
-function HeroPhone({ src, alt, title, body }: { src: string; alt: string; title: string; body: string }) {
+function HeroPhone({
+  src,
+  poster,
+  alt,
+  title,
+  body,
+}: {
+  src: string
+  poster: string
+  alt: string
+  title: string
+  body: string
+}) {
   return (
     <li className={styles.heroPhone}>
-      <Phone src={src} alt={alt} />
+      <PhoneVideo src={src} poster={poster} label={alt} />
       <div className={styles.heroCaption}>
         <h2 className={styles.heroCaptionTitle}>{title}</h2>
         <p className={styles.copy}>{body}</p>

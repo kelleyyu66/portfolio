@@ -1,5 +1,5 @@
 /*
- * About, in the home page's paper style: one face (Cabinet Grotesk, medium),
+ * About, in the home page's paper style: one face (Mona Sans, medium),
  * a pale paper ground, ink and quiet grey, and plenty of air. Three beats on
  * one centred measure: the portrait and who she is, Ripple, then the hobbies
  * and the pile of photos.
@@ -9,7 +9,7 @@
   --ink-soft: #3f3d39;
   --ink-quiet: #6b6963;
   --line: rgb(29 28 26 / 0.12);
-  --display: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
   --measure: min(100% - 40px, 880px);
   --gap: clamp(72px, 12vh, 128px);
 
@@ -62,7 +62,7 @@
 
 .title {
   margin: 0 0 6px;
-  font: 500 32px / 1.15 var(--display);
+  font: 450 32px / 1.15 var(--display);
   letter-spacing: -0.01em;
   color: var(--ink);
 }
