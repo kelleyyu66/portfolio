@@ -53,10 +53,9 @@
   inset: 0;
   z-index: -1;
   background: radial-gradient(
-    ellipse min(520px, 62vw) calc(170 * var(--u)) at 50% calc(100% - 116 * var(--u)),
-    rgb(246 249 251 / 0.92),
-    rgb(240 246 249 / 0.62) 45%,
-    rgb(232 241 246 / 0.22) 75%,
+    ellipse min(460px, 56vw) calc(120 * var(--u)) at 50% calc(100% - 96 * var(--u)),
+    rgb(240 246 250 / 0.55),
+    rgb(236 243 248 / 0.3) 50%,
     transparent
   );
   pointer-events: none;
@@ -73,9 +72,9 @@
   z-index: -1;
   background: linear-gradient(
     transparent var(--wy),
-    rgb(249 249 246 / 0.84) var(--wy),
-    rgb(249 249 246 / 0.6) calc(var(--wy) + 60 * var(--u)),
-    rgb(249 249 246 / 0.28) calc(var(--wy) + 140 * var(--u)),
+    rgb(249 249 246 / 0.72) var(--wy),
+    rgb(249 249 246 / 0.42) calc(var(--wy) + 50 * var(--u)),
+    rgb(249 249 246 / 0.16) calc(var(--wy) + 130 * var(--u)),
     rgb(249 249 246 / 0) calc(var(--wy) + 220 * var(--u))
   );
   -webkit-mask:
@@ -170,11 +169,58 @@
 .koi      { right: calc(var(--side) + 150 * var(--u)); bottom: calc(34 * var(--u)); width: calc(170 * var(--u)); }
 .lilyStem { right: calc(var(--side) - 56 * var(--u)); bottom: calc(-36 * var(--u)); width: calc(148 * var(--u)); transform-origin: 47% 68%; }
 
+/* the pad and the leaf can be pointed at, to nudge them */
+.lily,
+.lilyStem {
+  pointer-events: auto;
+}
+
 /* ---------- the koi: three layers on the 526 x 330 canvas of the original art ---------- */
 .koi {
   aspect-ratio: 526 / 330;
-  /* they notice the pointer on their resting spot; the turning layers let it through */
+  /* a click on their resting spot feeds them; the turning layers let it through */
   pointer-events: auto;
+  cursor: pointer;
+}
+
+/*
+ * The food: a few small pellets that drop onto the water where the click
+ * landed, each with a tiny ring, then stay floating while the fish come round
+ * and fade as the lap ends.
+ */
+.pellet {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  margin: -1.75px 0 0 -1.75px;
+  border-radius: 50%;
+  background: #9c6b3c;
+  translate: var(--dx) var(--dy);
+  animation: pellet 3.4s ease-out both;
+}
+
+/* the little ring each one makes as it lands */
+.pellet::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  opacity: 0;
+  animation: pelletRing 900ms ease-out 160ms both;
+  animation-delay: inherit;
+}
+
+@keyframes pellet {
+  0%   { opacity: 0; scale: 1.3; translate: var(--dx) calc(var(--dy) - 6px); }
+  6%   { opacity: 1; scale: 1;   translate: var(--dx) var(--dy); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; scale: 0.7; }
+}
+
+@keyframes pelletRing {
+  0%   { opacity: 0.9; scale: 0.4; }
+  100% { opacity: 0;   scale: 2; }
 }
 
 .koi > * {
@@ -182,70 +228,37 @@
 }
 
 .koi img,
-.koi .fish,
-.koi .pair {
+.koi .fish {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-/* each fish pivots on its own body, and the pair on the midpoint between them */
+/* each fish bobs on its own body while it waits */
 .koiLeft  { transform-origin: 26.4% 53.3%; }
 .koiRight { transform-origin: 73.4% 33%; }
 
-.pair {
-  transform-origin: 49.9% 43.2%;
-}
-
-.pair,
-.koiLeft,
-.koiRight {
+.koi .fish {
   will-change: transform;
   backface-visibility: hidden;
 }
 
+/* the still-water ring around them clears while they're away */
 .koiRipple {
-  transition: opacity 900ms ease;
+  transition: opacity 700ms ease;
 }
+
+.koi[data-swim] .koiRipple { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .koiLeft  { animation: bob 9s ease-in-out infinite; }
   .koiRight { animation: bob 11s ease-in-out -4s infinite reverse; }
-
-  .koi[data-swim] .koiRipple { opacity: 0.3; }
-  .koi[data-swim] .pair { animation: orbit 4.6s cubic-bezier(0.3, 0.12, 0.7, 0.88) both; }
-  .koi[data-swim] .koiLeft { animation: headingLeft 4.6s ease-in-out both; }
-  .koi[data-swim] .koiRight { animation: headingRight 4.6s ease-in-out both; }
 }
 
 @keyframes bob {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   50%      { transform: translate(0.6%, -0.4%) rotate(1.5deg); }
-}
-
-@keyframes orbit {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-/* each turns onto the circle as they set off, sways a little, and turns back to rest */
-@keyframes headingLeft {
-  0%   { transform: rotate(0deg); }
-  24%  { transform: rotate(-60deg); }
-  42%  { transform: rotate(-56deg); }
-  58%  { transform: rotate(-63deg); }
-  72%  { transform: rotate(-58deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes headingRight {
-  0%   { transform: rotate(0deg); }
-  24%  { transform: rotate(-83deg); }
-  42%  { transform: rotate(-79deg); }
-  58%  { transform: rotate(-86deg); }
-  72%  { transform: rotate(-81deg); }
-  100% { transform: rotate(0deg); }
 }
 
 /* everything on the water barely moves, each on its own clock */
@@ -327,10 +340,9 @@
   /* the light pool follows the words to the top of the water */
   .pond::after {
     background: radial-gradient(
-      ellipse 82vw 120px at 50% 168px,
-      rgb(246 249 251 / 0.92),
-      rgb(240 246 249 / 0.62) 45%,
-      rgb(232 241 246 / 0.22) 75%,
+      ellipse 78vw 100px at 50% 176px,
+      rgb(240 246 250 / 0.55),
+      rgb(236 243 248 / 0.3) 50%,
       transparent
     );
   }

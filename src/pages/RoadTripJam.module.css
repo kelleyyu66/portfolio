@@ -35,7 +35,8 @@
 
 /* the side rail scrolls to these, so leave each a little air off the top */
 .anchor {
-  scroll-margin-top: max(16px, calc(32 * var(--s)));
+  /* below the sticky site header, then a little air */
+  scroll-margin-top: calc(var(--site-header, 0px) + max(16px, calc(32 * var(--s))));
 }
 
 .col {

@@ -5,8 +5,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import Untangle from '../components/Untangle'
 import PlantBasedScene from '../components/PlantBasedScene'
 import PaperFooter from '../components/PaperFooter'
-import { RESUME_URL } from '../components/Nav'
-import logo from '../assets/Logo.png'
+import SiteHeader from '../components/SiteHeader'
 import HeroTravelBlend from '../components/HeroTravelBlend'
 import playbookLoop from '../assets/playbook/hero-animation.mp4'
 import playbookPoster from '../assets/playbook/hero-animation-poster.webp'
@@ -119,19 +118,8 @@ export function LandingPage({ figure, wide = false }: { figure: ReactNode; wide?
 
   return (
     <div className={styles.page}>
-      <header className={styles.top}>
-        {/* the clover, smaller than it was on the pond, with the same little tilt on hover */}
-        <Link to="/" className={styles.logo} aria-label="Kelley Yu — home">
-          <img src={logo} alt="" width={72} height={68} />
-        </Link>
-        <nav aria-label="Main" className={styles.nav}>
-          <a href="#featured-projects">work</a>
-          <Link to="/about">about</Link>
-          <a href={RESUME_URL} target="_blank" rel="noreferrer">
-            resume ↗
-          </a>
-        </nav>
-      </header>
+      {/* clear over the window, and fading to paper once the work reaches it */}
+      <SiteHeader solidFrom="featured-projects" />
 
       <main>
         <section className={styles.hero}>

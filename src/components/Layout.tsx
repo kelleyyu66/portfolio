@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Nav from './Nav'
+import SiteHeader from './SiteHeader'
 import Footer from './Footer'
 import PaperFooter from './PaperFooter'
 import usePaperStyle from '../hooks/usePaperStyle'
@@ -72,7 +73,8 @@ export default function Layout() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav />
+      {/* the paper pages share the home page's header; the older pond pages keep theirs */}
+      {paper ? <SiteHeader /> : <Nav />}
       <main id="main" className={styles.main} ref={main} tabIndex={-1}>
         <Outlet />
       </main>

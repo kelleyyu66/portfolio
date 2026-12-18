@@ -16,7 +16,8 @@
   --node: 30px;
   --car-w: 56px;
   position: sticky;
-  top: 0;
+  /* pinned just under the site header, which stays at the top too */
+  top: var(--site-header, 0px);
   z-index: 10;
   width: var(--col);
   padding: 14px 0 10px;
