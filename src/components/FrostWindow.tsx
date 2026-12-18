@@ -195,7 +195,6 @@ export default function FrostWindow() {
         <span className={styles.frost} aria-hidden="true" />
         <canvas ref={canvas} className={styles.clear} aria-hidden="true" />
       </div>
-      <figcaption className={styles.hint}>drag across the glass to wipe it clear</figcaption>
     </figure>
   )
 }

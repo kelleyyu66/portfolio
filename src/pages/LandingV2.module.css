@@ -40,7 +40,7 @@
   flex-direction: column;
   align-items: center;
   /* lifted, so the name and lines below the window clear the fold; the window may tuck under the header */
-  margin-top: clamp(-48px, -5vh, -20px);
+  margin-top: clamp(-30px, -3vh, -12px);
   padding-block: 0 clamp(80px, 13vh, 140px);
   text-align: center;
 }
