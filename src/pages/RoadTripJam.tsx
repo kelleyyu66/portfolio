@@ -28,8 +28,8 @@ import quizPersonality from '../assets/rtj/v2/quiz-personality.mp4'
 import quizPersonalityPoster from '../assets/rtj/v2/quiz-personality-poster.webp'
 import quizSlider from '../assets/rtj/v2/quiz-slider.mp4'
 import quizSliderPoster from '../assets/rtj/v2/quiz-slider-poster.webp'
-import posterA from '../assets/rtj/poster-a.webp'
-import posterB from '../assets/rtj/poster-b.webp'
+import posterA from '../assets/rtj/v2/poster-v1.webp'
+import posterB from '../assets/rtj/v2/poster-v2.webp'
 import googleTeam from '../assets/rtj/v2/google-team.webp'
 import navRouteA from '../assets/rtj/v2/nav/nav-a-vector.svg'
 import navPinA from '../assets/rtj/v2/nav/nav-a-pinA.svg'
@@ -193,8 +193,8 @@ export default function RoadTripJam() {
                     <img
                       src={posterA}
                       alt="The first recruitment poster: a scenic road trip photo"
-                      width={200}
-                      height={283}
+                      width={893}
+                      height={1264}
                       data-zoom
                     />
                     <figcaption>Before</figcaption>
@@ -203,8 +203,8 @@ export default function RoadTripJam() {
                     <img
                       src={posterB}
                       alt="The Gen-Z recruitment poster: a meme-styled layout"
-                      width={200}
-                      height={283}
+                      width={893}
+                      height={1263}
                       data-zoom
                     />
                     <figcaption>After, 2x responses</figcaption>

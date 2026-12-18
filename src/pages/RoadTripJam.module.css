@@ -22,12 +22,13 @@
 }
 
 /*
- * Where the side nav shows, the study moves right by about half its width, so
- * the column centres in the room beside the nav rather than in the window.
+ * Where the side nav shows, the study moves a little right of the window's
+ * centre: about halfway between centred on the window and centred in the
+ * room beside the nav, so it neither crowds the nav nor drifts off right.
  */
 @media (min-width: 1360px) {
   .page {
-    --shift: calc(80 * var(--s));
+    --shift: calc(44 * var(--s));
     padding-left: calc(2 * var(--shift));
   }
 }
@@ -684,9 +685,12 @@
   width: 100%;
   cursor: zoom-in;
   height: auto;
-  aspect-ratio: 200 / 283;
+  aspect-ratio: 893 / 1264;
   object-fit: cover;
   border-radius: 8px;
+  /* a hairline as well as the shadow: the first poster is white to its edges, like the note */
+  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline-offset: -1px;
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
 }
 
