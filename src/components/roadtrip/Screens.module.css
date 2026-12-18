@@ -1,0 +1,52 @@
+/* --pu is one pixel of the 240-wide phone in the file */
+.phone {
+  --pu: calc(var(--phone-w, 240px) / 240);
+  position: relative;
+  width: var(--phone-w, 240px);
+  aspect-ratio: 240 / 494.13;
+  border: calc(2.75 * var(--pu)) solid #989892;
+  border-radius: calc(36.4 * var(--pu));
+  background: #000;
+  box-shadow:
+    0 -4.4px 4.4px rgb(0 0 0 / 0.1),
+    0 8.8px 17.6px rgb(0 0 0 / 0.15),
+    0 4.4px 4.4px rgb(0 0 0 / 0.25),
+    inset 0 0 0 calc(3 * var(--pu)) #3f3f3f;
+}
+
+.screen {
+  position: absolute;
+  left: calc(8.5 * var(--pu));
+  right: calc(8.5 * var(--pu));
+  top: calc(6.5 * var(--pu));
+  bottom: calc(8 * var(--pu));
+  width: calc(100% - 17 * var(--pu));
+  height: calc(100% - 14.5 * var(--pu));
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(29 * var(--pu));
+}
+
+.island {
+  position: absolute;
+  top: calc(14 * var(--pu));
+  left: 50%;
+  width: calc(58.8 * var(--pu));
+  height: calc(16.1 * var(--pu));
+  translate: -50% 0;
+  border-radius: calc(8 * var(--pu));
+  background: #0a0a0a;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: max(24px, calc(36 * var(--s))) 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--sky-wash);
+  /* the same phone as the hero, a touch larger */
+  --phone-w: min(260px, 72vw);
+}

@@ -1,0 +1,262 @@
+/*
+ * Pinned: a tall track the card sticks inside, so scrolling through it builds
+ * the cone. Not pinned (narrow or short windows): the card sits in the flow
+ * and builds itself once, when it comes into view.
+ */
+.track {
+  width: 100%;
+}
+
+.track[data-pinned='true'] {
+  height: 320vh;
+}
+
+.track[data-pinned='true'] .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(20 * var(--s));
+  width: 100%;
+  margin: 0;
+}
+
+.title {
+  font: 700 max(18px, calc(20 * var(--s))) / 1.35 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--charcoal);
+  text-align: center;
+}
+
+/* --u is one pixel of the 701×460 drawing in the file */
+.stage {
+  container-type: inline-size;
+  width: min(100%, 701px);
+}
+
+.drawing {
+  --u: calc(100cqw / 701);
+  position: relative;
+  height: calc(460 * var(--u));
+}
+
+.piece {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  max-width: none;
+}
+
+.rule {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: 1px;
+  background: #989892;
+  transform-origin: left center;
+}
+
+.label {
+  position: absolute;
+  left: calc(361 * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(340 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelTitle {
+  font: 500 max(15px, calc(18 * var(--u))) / 1.28 var(--font-body);
+  color: var(--charcoal);
+}
+
+.labelBody {
+  font: 400 max(13px, calc(14 * var(--u))) / 1.5 var(--font-body);
+  color: #5f6368;
+}
+
+/* the study's two colours: orange for the cone, green for the ice cream, a brighter orange for the sprinkles */
+.cone .labelName { color: #BF4C00; }
+.scoop .labelName { color: #577F0F; }
+.sprinkles .labelName { color: #D9600A; }
+
+/* ---------- arrivals ---------- */
+/*
+ * Each layer waits off its mark until its turn. The cone floats up into place,
+ * the scoop drops onto it, and the sprinkles shower down last; the leader line
+ * then draws out to the definition, which slides in after it.
+ */
+.layer .piece,
+.layer .rule,
+.layer .label {
+  /* in view on a narrow screen, the three come in one after another */
+  --stagger: calc((var(--seq) - 1) * 1100ms);
+}
+
+.track[data-pinned='true'] .layer {
+  --stagger: 0ms;
+}
+
+.layer .piece {
+  opacity: 0;
+  transition:
+    opacity 500ms ease-out var(--stagger),
+    translate 1000ms var(--ease-buoy) var(--stagger),
+    scale 1000ms var(--ease-buoy) var(--stagger);
+}
+
+/* where each piece waits: --dy off its mark, at --s0 of its size */
+.cone      { --dy: 70;  --s0: 1; }
+.scoop     { --dy: -90; --s0: 1; }
+.sprinkles { --dy: -60; --s0: 0.85; }
+
+.layer .piece {
+  translate: 0 calc(var(--dy) * var(--u));
+  scale: var(--s0);
+}
+
+.layer[data-on='true'] .piece {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.layer .rule {
+  scale: 0 1;
+  transition: scale 520ms var(--ease-ripple) calc(var(--stagger) + 380ms);
+}
+
+.layer[data-on='true'] .rule {
+  scale: 1 1;
+}
+
+.layer .label {
+  opacity: 0;
+  translate: 12px 0;
+  transition:
+    opacity 480ms ease-out calc(var(--stagger) + 640ms),
+    translate 620ms var(--ease-ripple) calc(var(--stagger) + 640ms);
+}
+
+.layer[data-on='true'] .label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/*
+ * Pinned, the scroll drives everything: --pp, --rp and --lp (0 to 1, written
+ * on every frame) place the piece, draw the line and bring in the definition.
+ */
+.track[data-pinned='true'] .layer .piece,
+.track[data-pinned='true'] .layer .rule,
+.track[data-pinned='true'] .layer .label {
+  transition: none;
+}
+
+.track[data-pinned='true'] .layer .piece {
+  opacity: clamp(0, calc(var(--pp) * 1.8), 1);
+  translate: 0 calc((1 - var(--pp)) * var(--dy) * var(--u));
+  scale: calc(var(--s0) + (1 - var(--s0)) * var(--pp));
+}
+
+.track[data-pinned='true'] .layer .rule {
+  scale: var(--rp) 1;
+}
+
+.track[data-pinned='true'] .layer .label {
+  opacity: var(--lp);
+  translate: calc((1 - var(--lp)) * 12px) 0;
+}
+
+.caption {
+  max-width: 832px;
+  font: 400 var(--size-small) / 1.5 var(--font-body);
+  color: var(--ink);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 600ms ease-out 900ms;
+}
+
+.card[data-stage='3'] /*
+ * Pinned, the scroll drives everything: --pp, --rp and --lp (0 to 1, written
+ * on every frame) place the piece, draw the line and bring in the definition.
+ */
+.track[data-pinned='true'] .layer .piece,
+.track[data-pinned='true'] .layer .rule,
+.track[data-pinned='true'] .layer .label {
+  transition: none;
+}
+
+.track[data-pinned='true'] .layer .piece {
+  opacity: clamp(0, calc(var(--pp) * 1.8), 1);
+  translate: 0 calc((1 - var(--pp)) * var(--dy) * var(--u));
+  scale: calc(var(--s0) + (1 - var(--s0)) * var(--pp));
+}
+
+.track[data-pinned='true'] .layer .rule {
+  scale: var(--rp) 1;
+}
+
+.track[data-pinned='true'] .layer .label {
+  opacity: var(--lp);
+  translate: calc((1 - var(--lp)) * 12px) 0;
+}
+
+.caption {
+  opacity: 1;
+}
+
+/* ---------- narrow: the cone above, its three parts listed under it ---------- */
+@media (max-width: 639px) {
+  .drawing {
+    --u: calc(min(100cqw, 300px) / 240);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* the pieces keep their places in a 240-wide box of their own */
+  .drawing::before {
+    content: '';
+    display: block;
+    width: calc(240 * var(--u));
+    height: calc(460 * var(--u));
+  }
+
+  .piece {
+    left: calc(50% - 120 * var(--u) + var(--x) * var(--u));
+  }
+
+  .rule {
+    display: none;
+  }
+
+  .label {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .layer {
+    display: contents;
+  }
+
+  /* listed top to bottom as the cone reads: sprinkles, ice cream, cone */
+  .sprinkles .label { order: 1; }
+  .scoop .label { order: 2; }
+  .cone .label { order: 3; }
+}

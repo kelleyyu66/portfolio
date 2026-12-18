@@ -1,0 +1,508 @@
+/*
+ * Figma 380:43 — a 1440×13501 frame. Three measures run through it: a 680px
+ * reading column, 1030px for cards and imagery, and a full-bleed band of water.
+ * Everything is drawn on the Figma pixel grid and scales with --s.
+ */
+.page {
+  --col:  min(100% - 40px, max(544px, calc(720 * var(--s))));
+  --wide: min(100% - 40px, max(544px, calc(1030 * var(--s))));
+  --card: min(100% - 40px, max(544px, calc(832 * var(--s))));
+  /* section labels stay Google green here, even in the paper style */
+  --green: #53790E;
+  --gap:  max(56px, calc(80 * var(--s)));
+
+  /* the file's Body 2 and Body 3 lead at 1.6 and 1.5625 here; the home page
+     keeps the tighter leading it was measured against */
+  --type-body:  400 var(--size-body) / 1.6 var(--font-body);
+  --type-label: 400 var(--size-label) / 1.5625 var(--font-body);
+
+  padding-bottom: var(--gap);
+}
+
+/* the bottom rail scrolls to these, so leave each a little air off the top */
+.anchor {
+  scroll-margin-top: max(16px, calc(32 * var(--s)));
+}
+
+.col  { width: var(--col);  margin-inline: auto; }
+.wide { width: var(--wide); margin-inline: auto; }
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;
+  margin-top: var(--gap);
+}
+
+/* ---------- shared pieces ---------- */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: calc(30 * var(--s));
+}
+
+/* sections whose eyebrow doubles as the heading sit closer to what follows */
+.tight {
+  gap: calc(20 * var(--s));
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--s));
+}
+
+.eyebrow {
+  font: var(--type-eyebrow);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.eyebrowDark {
+  color: var(--deep-teal);
+}
+
+.heading {
+  font: var(--type-section);
+  color: var(--charcoal);
+}
+
+.subheading {
+  font: var(--type-subsection);
+  color: var(--charcoal);
+}
+
+.copy {
+  font: var(--type-body);
+  color: var(--charcoal);
+}
+
+.small {
+  font: var(--type-label);
+  /* small, but still reading text: the body face */
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+
+.copy strong,
+.small strong {
+  font-weight: 600;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--s));
+  margin: 0;
+}
+
+.figureImage {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* the everyday vs. road trip routes, drawn as one picture with its own captions */
+.navCompare {
+  margin: max(16px, calc(24 * var(--s))) 0 0;
+}
+
+/* about seven tenths of the column, centred: a diagram, not a hero image */
+.navCompare img {
+  display: block;
+  width: 72%;
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 560px) {
+  .navCompare img {
+    width: 100%;
+  }
+}
+
+.figure figcaption {
+  font: var(--type-label);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* a thin ember rule down the left, with the quote and its source left-aligned */
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(16 * var(--s));
+  margin: 0;
+  padding-left: max(16px, calc(24 * var(--s)));
+  border-left: 2px solid var(--ember);
+  text-align: left;
+}
+
+.quote blockquote {
+  margin: 0;
+  font: var(--type-quote);
+  color: var(--charcoal);
+  text-wrap: pretty;
+}
+
+.quote figcaption {
+  font: var(--type-label);
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+/* the header itself is the shared one in styles/caseStudy.module.css */
+
+/* ---------- intro ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(30 * var(--s));
+}
+
+.lede {
+  font: var(--type-body);
+  color: var(--charcoal);
+}
+
+/* ---------- fun finding ---------- */
+/* on the wide measure: the story on the left, the two posters beside it */
+.funFinding {
+  display: flex;
+  align-items: center;
+  gap: calc(40 * var(--s));
+  padding: max(20px, calc(32 * var(--s))) max(24px, calc(40 * var(--s)));
+  border-radius: 12px;
+  background: rgb(241 243 236 / 0.9);
+}
+
+.funFindingText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--s));
+}
+
+.funFindingText .sectionHead {
+  gap: calc(12 * var(--s));
+}
+
+.posters {
+  display: flex;
+  flex: none;
+  gap: max(16px, calc(20 * var(--s)));
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--s));
+  margin: 0;
+}
+
+.poster figcaption {
+  font: var(--type-label);
+  color: var(--ink);
+}
+
+.poster img {
+  width: max(150px, calc(200 * var(--s)));
+  height: auto;
+  aspect-ratio: 200 / 283;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* too narrow for the posters beside the story: they go underneath */
+@media (max-width: 899px) {
+  .funFinding {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .posters {
+    justify-content: center;
+  }
+
+  .poster img {
+    width: min(200px, 40vw);
+  }
+}
+
+/* ---------- key insights ---------- */
+.insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(16 * var(--s));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insight {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--s));
+  padding: calc(20 * var(--s)) calc(24 * var(--s));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.insight img {
+  align-self: flex-start;
+  width: auto;
+  height: calc(24 * var(--s));
+  min-height: 20px;
+}
+
+.insight p {
+  /* a deliberately tighter block than the prose around it */
+  font: 400 var(--size-body) / 1.28 var(--font-body);
+  color: var(--charcoal);
+}
+
+.insight strong {
+  font-weight: 600;
+}
+
+/* ---------- the framework: heading, quote and the ice cream model ---------- */
+.framework,
+.finals,
+.learningsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Figma 435:426 */
+.framework { gap: calc(80 * var(--s)); }
+.finals { gap: calc(48 * var(--s)); }
+/* Figma 574:7165 — the matrix sits a full section gap below the learnings */
+.learningsSection { gap: var(--gap); }
+
+/* the model and the matrix sit on the reading column, like everything else */
+.model {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: var(--col);
+  margin-inline: auto;
+}
+
+.modelCard {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  gap: 12px;
+  /* extra air above and below the drawing */
+  padding: max(32px, calc(48 * var(--s))) 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cardTitle {
+  font: var(--type-graph);
+  letter-spacing: var(--tracking-label);
+  color: var(--charcoal);
+  text-align: center;
+}
+
+/*
+ * A 600 x 300 drawing: the cone on the left, a hairline from each of its three
+ * parts, and that part's label beside the end of its line. --u is one unit of
+ * the drawing; at the column's full width it is about a pixel.
+ *
+ * Each label is placed by its own line's height, so the name of a part always
+ * sits level with the line pointing at it.
+ */
+.modelBody {
+  --u: calc(1cqw / 6);
+
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 600px);
+  aspect-ratio: 600 / 300;
+  margin: max(12px, calc(24 * var(--s))) auto;
+}
+
+/* the illustration is 242 x 460; here 158 x 300 */
+.modelImage {
+  position: absolute;
+  top: 0;
+  left: calc(30 * var(--u));
+  width: calc(158 * var(--u));
+  height: calc(300 * var(--u));
+}
+
+.modelRule {
+  position: absolute;
+  height: 1px;
+  background: #b6b6b6;
+}
+
+/* the lines start on each part's edge and all end at 250 */
+.modelRule1 { top: calc(66 * var(--u));  left: calc(181 * var(--u)); width: calc(69 * var(--u)); }
+.modelRule2 { top: calc(134 * var(--u)); left: calc(200 * var(--u)); width: calc(50 * var(--u)); }
+.modelRule3 { top: calc(200 * var(--u)); left: calc(170 * var(--u)); width: calc(80 * var(--u)); }
+
+.modelKey {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.modelKey > div {
+  position: absolute;
+  left: calc(262 * var(--u));
+  width: calc(338 * var(--u));
+}
+
+/* half a title line above each rule, so the title is centred on it */
+.modelItem1 { top: calc(66 * var(--u) - 0.64 * var(--size-body)); }
+.modelItem2 { top: calc(134 * var(--u) - 0.64 * var(--size-body)); }
+.modelItem3 { top: calc(200 * var(--u) - 0.64 * var(--size-body)); }
+
+.modelKey dt {
+  font: 500 var(--size-body) / 1.28 var(--font-text);
+  color: var(--charcoal);
+}
+
+.modelKey dd {
+  margin: calc(4 * var(--u)) 0 0;
+  font: 400 var(--size-small) / 1.45 var(--font-body);
+  color: #5f6368;
+}
+
+/* the three parts keep the illustration's own colours */
+.sprinklesKey { color: #7f4591; }
+.scoopKey     { color: #cb4953; }
+.coneKey      { color: #bf4c00; }
+
+.modelCaption {
+  font: var(--type-label);
+  color: var(--charcoal);
+  text-align: center;
+}
+
+/* ---------- final designs ---------- */
+/*
+ * The stack below holds a fixed 680px rather than scaling with the page, so
+ * its head does too — otherwise the heading would sit inset from the panels
+ * it introduces everywhere between 720px and 1440px of window.
+ */
+.finalsHead {
+  width: var(--col, min(100% - 40px, 720px));
+  margin-inline: auto;
+}
+
+/*
+ * Figma 787:2018 — the quiz attempts, between the stack's first two rows. No
+ * frame of its own: it reads as part of the column, and the screens run the
+ * full 680px like the panels above and below it. Drawn in the stack's fixed
+ * pixels rather than --s, since it shares the panels' measure.
+ */
+.iterationsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.iterationsBlocks {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.iterationsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* the three screens are one picture, so they keep their own spacing at any
+   width; the extra margin takes heading-to-copy's 12 up to copy-to-screens' 24 */
+.iterationsShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+/* ---------- learnings ---------- */
+.learnings {
+  display: flex;
+  flex-direction: column;
+  gap: calc(30 * var(--s));
+}
+
+.learnings > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--s));
+}
+
+.matrix {
+  width: var(--card);
+  margin-inline: auto;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 899px) {
+  .insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- below the 680px reading column ---------- */
+@media (max-width: 680px) {
+
+  /* the model's labelled callouts stack under the illustration */
+  .modelBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .modelImage,
+  .modelKey,
+  .modelKey > div {
+    position: static;
+    width: auto;
+  }
+
+  .modelKey {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modelImage {
+    height: 320px;
+  }
+
+  .modelKey {
+    gap: 20px;
+    width: 100%;
+  }
+
+  .modelKey dt { font: 500 var(--size-body) / 1.28 var(--font-text); }
+  .modelKey dd { margin: 6px 0 0; font: var(--type-label); }
+
+  .modelRule {
+    display: none;
+  }
+}

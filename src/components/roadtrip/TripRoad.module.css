@@ -1,0 +1,181 @@
+.journey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;
+}
+
+/*
+ * Pinned to the top of the window for as long as the section lasts. The paper
+ * runs the full width behind it, so what scrolls under is hidden edge to edge,
+ * and a hairline appears under it once the car has set off.
+ */
+.bar {
+  --pos: 0;
+  --node: 30px;
+  --car-w: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: var(--col);
+  padding: 14px 0 10px;
+  /* close under the title above it, as in the file; a little nearer the
+     first block below than a full section gap */
+  margin-top: calc(24px - var(--gap) - 14px);
+  margin-bottom: calc(var(--gap) * -0.35);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 50%;
+  width: 100vw;
+  translate: -50% 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--sand) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 300ms ease;
+}
+
+.bar[data-started='true']::before {
+  border-bottom-color: var(--border);
+}
+
+.road {
+  position: relative;
+}
+
+.stops {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  /* the first and last labels hang off their nodes toward the column edges */
+  min-width: 0;
+}
+
+.stop:first-child { align-items: flex-start; }
+.stop:last-child { align-items: flex-end; }
+
+.stop:first-child .node { margin-left: 20px; }
+.stop:last-child .node { margin-right: 20px; }
+
+.node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1.5px solid #989892;
+  border-radius: 50%;
+  background: var(--sand);
+  font: 400 15px / 1 var(--font-body);
+  color: #989892;
+  transition:
+    border-color 300ms ease,
+    color 300ms ease,
+    background-color 300ms ease,
+    opacity 200ms ease;
+}
+
+.label {
+  font: 400 max(14px, calc(17 * var(--s))) / 1.5 var(--font-body);
+  color: #989892;
+  white-space: nowrap;
+  transition: color 300ms ease;
+}
+
+.stop[data-state='here'] .node {
+  border-color: #577F0F;
+  color: #577F0F;
+}
+
+.stop[data-state='here'] .label {
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+/* the car sits on the stop it is parked at */
+.stop[data-parked='true'] .node {
+  opacity: 0;
+}
+
+/* a stop the car has passed is ticked off: filled in the study's green */
+.stop[data-state='past'] .node {
+  border-color: #577F0F;
+  background: #577F0F;
+  color: #fff;
+}
+
+.stop[data-state='past'] .label {
+  color: var(--ink);
+}
+
+/*
+ * The road: dashed from the first node's centre to the last, with the part
+ * already driven drawn solid behind the car.
+ */
+.track {
+  position: absolute;
+  top: calc(var(--node) / 2);
+  left: calc(20px + var(--node) / 2);
+  right: calc(20px + var(--node) / 2);
+  height: 0;
+  border-top: 2px dashed #b9b8b2;
+}
+
+.travelled {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: calc(var(--pos) * 100%);
+  height: 2px;
+  background: #577F0F;
+  border-radius: 2px;
+}
+
+/* the car drives the road, its nose a little ahead of the point it marks */
+.car {
+  position: absolute;
+  z-index: 2;
+  /* the tyres (their bottoms at 34 of the drawing's 64 × 36) sit on the road */
+  top: calc(var(--node) / 2 + 1px - var(--car-w) * 34 / 64);
+  left: calc(20px + var(--node) / 2 + var(--pos) * (100% - 40px - var(--node)) - var(--car-w) / 2);
+  width: var(--car-w);
+  height: calc(var(--car-w) * 36 / 64);
+  pointer-events: none;
+}
+
+.bar[data-moving='true'] .car {
+  animation: drive 360ms ease-in-out infinite;
+}
+
+@keyframes drive {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1.5px; }
+}
+
+@media (max-width: 560px) {
+  .bar {
+    --node: 26px;
+    --car-w: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar[data-moving='true'] .car {
+    animation: none;
+  }
+}

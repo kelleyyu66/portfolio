@@ -1,31 +1,35 @@
 /*
- * Figma 380:43 — a 1440×13501 frame. Three measures run through it: a 680px
- * reading column, 1030px for cards and imagery, and a full-bleed band of water.
- * Everything is drawn on the Figma pixel grid and scales with --s.
+ * Figma 875:2849 — a 1440-wide frame with one 840px column down the middle.
+ * Everything is on the Figma pixel grid and scales with --s.
  */
 .page {
-  --col:  min(100% - 40px, max(544px, calc(720 * var(--s))));
-  --wide: min(100% - 40px, max(544px, calc(1030 * var(--s))));
-  --card: min(100% - 40px, max(544px, calc(832 * var(--s))));
-  /* section labels stay Google green here, even in the paper style */
-  --green: #53790E;
-  --gap:  max(56px, calc(80 * var(--s)));
-
-  /* the file's Body 2 and Body 3 lead at 1.6 and 1.5625 here; the home page
-     keeps the tighter leading it was measured against */
-  --type-body:  400 var(--size-body) / 1.6 var(--font-body);
-  --type-label: 400 var(--size-label) / 1.5625 var(--font-body);
+  --col: min(100% - 40px, max(544px, calc(840 * var(--s))));
+  --gap: max(56px, calc(80 * var(--s)));
+  /*
+   * Two colours for the whole study: the olive green carries labels and
+   * highlights, the portfolio's orange (--ember, --ember-deep) is the second
+   * voice, and a green-to-orange sweep is kept for the few "magic" moments.
+   */
+  --green: #577F0F;
+  --g-red: #D93025;
+  /* the plain grey every prototype and the brief sit on */
+  --g-wash: #e7e8e4;
+  --sky-wash: var(--g-wash);
+  /* the file's Body 2 leads at 1.5 */
+  --type-body: 400 var(--size-body) / 1.55 var(--font-body);
 
   padding-bottom: var(--gap);
 }
 
-/* the bottom rail scrolls to these, so leave each a little air off the top */
+/* the side rail scrolls to these, so leave each a little air off the top */
 .anchor {
   scroll-margin-top: max(16px, calc(32 * var(--s)));
 }
 
-.col  { width: var(--col);  margin-inline: auto; }
-.wide { width: var(--wide); margin-inline: auto; }
+.col {
+  width: var(--col);
+  margin-inline: auto;
+}
 
 .sections {
   display: flex;
@@ -36,67 +40,478 @@
   margin-top: var(--gap);
 }
 
-/* ---------- shared pieces ---------- */
-.block {
-  display: flex;
-  flex-direction: column;
-  gap: calc(30 * var(--s));
-}
-
-/* sections whose eyebrow doubles as the heading sit closer to what follows */
-.tight {
-  gap: calc(20 * var(--s));
-}
-
-.sectionHead {
-  display: flex;
-  flex-direction: column;
-  gap: calc(20 * var(--s));
-}
-
+/* ---------- type ---------- */
 .eyebrow {
-  font: var(--type-eyebrow);
-  letter-spacing: var(--tracking-label);
+  font: 600 max(14px, calc(16 * var(--s))) / 1.35 var(--font-body);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--green);
 }
 
-.eyebrowDark {
-  color: var(--deep-teal);
-}
-
 .heading {
-  font: var(--type-section);
+  font: 500 max(26px, calc(32 * var(--s))) / 1.2 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.005em;
   color: var(--charcoal);
+  /* break where the line runs out, only keeping a lone word off the last line */
+  text-wrap: pretty;
 }
 
 .subheading {
-  font: var(--type-subsection);
+  font: 500 max(21px, calc(24 * var(--s))) / 1.25 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
   color: var(--charcoal);
 }
 
 .copy {
   font: var(--type-body);
   color: var(--charcoal);
+  text-wrap: pretty;
 }
 
-.small {
-  font: var(--type-label);
-  /* small, but still reading text: the body face */
-  font-family: var(--font-body);
-  line-height: 1.6;
-  color: var(--charcoal);
-}
-
-.copy strong,
-.small strong {
+.copy strong {
   font-weight: 600;
 }
 
+/* ---------- blocks ---------- */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: max(20px, calc(30 * var(--s)));
+}
+
+.tight {
+  gap: 16px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: max(12px, calc(16 * var(--s)));
+}
+
+.centerHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.copyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(32px, calc(48 * var(--s)));
+  padding-top: max(24px, calc(56 * var(--s)));
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  text-align: center;
+}
+
+.title {
+  font: 700 max(32px, calc(40 * var(--s))) / 1.2 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--charcoal);
+}
+
+.subtitle {
+  font: var(--type-body);
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+
+.heroPhones {
+  --phone-w: min(240px, calc((100vw - 40px - 2 * max(24px, calc(60 * var(--s)))) / 3));
+  display: flex;
+  justify-content: center;
+  gap: max(24px, calc(60 * var(--s)));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heroPhone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(24px, calc(36 * var(--s)));
+  width: var(--phone-w);
+  /* the three rise in one after another as the page opens */
+  animation: rise 900ms var(--ease-ripple) both;
+}
+
+.heroPhone:nth-child(2) { animation-delay: 120ms; }
+.heroPhone:nth-child(3) { animation-delay: 240ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.heroCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.heroCaptionTitle {
+  font: 600 max(18px, calc(20 * var(--s))) / 1.35 var(--font-body);
+  color: var(--charcoal);
+}
+
+/* side by side down to a phone; then one under another, a little smaller */
+@media (max-width: 640px) {
+  .heroPhones {
+    --phone-w: min(220px, 70vw);
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+}
+
+/* ---------- the facts ---------- */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 20px max(16px, calc(24 * var(--s)));
+  margin: 0;
+  padding: max(28px, calc(40 * var(--s))) 0;
+  border-block: 1px solid var(--border);
+}
+
+.meta dt {
+  margin-bottom: 6px;
+  font: 600 max(14px, calc(16 * var(--s))) / 1.35 var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--green);
+}
+
+.meta dd {
+  margin: 0;
+  font: 400 var(--size-small) / 1.5 var(--font-body);
+  color: var(--charcoal);
+}
+
+@media (max-width: 640px) {
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- opportunity ---------- */
+.navCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: max(4px, calc(10 * var(--s))) 0;
+}
+
+/* each diagram is its own little grid; --du is one of its pixels */
+.navDiagram {
+  --du: min(1px, calc((100vw - 80px) / 2 / 250));
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: calc(var(--dw) * var(--du));
+  height: calc((var(--dh) + 30) * var(--du));
+}
+
+.navArt {
+  position: absolute;
+  left: calc(var(--x) * var(--du));
+  top: calc(var(--y) * var(--du));
+  width: calc(var(--w) * var(--du));
+  height: calc(var(--h) * var(--du));
+  max-width: none;
+}
+
+.navLetter,
+.navQuestion,
+.navNote {
+  position: absolute;
+  left: calc(var(--x) * var(--du));
+  top: calc(var(--y) * var(--du));
+  white-space: nowrap;
+}
+
+.navLetter {
+  font: 400 calc(15.6 * var(--du)) / 1.2 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: #555750;
+}
+
+.navQuestion {
+  font: 600 calc(15.6 * var(--du)) / 1.2 var(--font-body);
+  color: #65834e;
+}
+
+.navNote {
+  font: 500 max(10px, calc(12 * var(--du))) / 1.2 var(--font-body);
+  color: #65834e;
+}
+
+.navCaption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  font: 500 max(15px, calc(18 * var(--s))) / 1.28 var(--font-body);
+  color: var(--charcoal);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .navCompare {
+    grid-template-columns: 1fr;
+  }
+
+  .navDiagram {
+    --du: 1px;
+  }
+}
+
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--g-wash);
+}
+
+.briefText {
+  font: 500 max(18px, calc(20 * var(--s))) / 1.3 var(--font-body);
+  color: var(--charcoal);
+}
+
+/* the one word of the brief that carries the study's orange */
+.magical {
+  color: var(--ember-deep);
+}
+
+/* ---------- research ---------- */
+.heyGoogle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(24px, calc(40 * var(--s)));
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 var(--size-small) / 1.5 var(--font-body);
+  color: var(--charcoal);
+}
+
+.stats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statNumber {
+  min-width: 0.7em;
+  font: 500 max(28px, calc(32 * var(--s))) / 1.2 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--green);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.quote blockquote {
+  font: 500 var(--size-heading) / 1.25 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.quote figcaption {
+  font: 400 var(--size-small) / 1.5 var(--font-body);
+  color: var(--ink);
+}
+
+.model {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- two directions, side by side ---------- */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: max(20px, calc(30 * var(--s)));
+  margin: 0;
+}
+
+.optionMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(420px, calc(547 * var(--s)));
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--g-wash);
+}
+
+/* the screenshot itself carries the corners and the shadow, so they hug it */
+.optionShot {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 4px 14px rgb(0 0 0 / 0.1);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionTitle {
+  font: 500 max(16px, calc(18 * var(--s))) / 1.28 var(--font-body);
+  color: #292929;
+}
+
+.tradeoffs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 var(--size-small) / 1.5 var(--font-body);
+  color: #292929;
+}
+
+.tradeoffs li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 6px;
+}
+
+.tradeoffs li::before {
+  font: 700 18px / 1.15 var(--font-body);
+}
+
+.tradeoffs li[data-kind='pro']::before {
+  content: '+';
+  color: var(--green);
+}
+
+.tradeoffs li[data-kind='con']::before {
+  content: '–';
+  color: var(--g-red);
+}
+
+@media (max-width: 640px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.driver {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Ask Maps listening: a quiet voice wave in the study's orange */
+.wave {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 51px;
+  height: 40px;
+}
+
+.wave span {
+  flex: none;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--ember);
+  transform: scaleY(0.25);
+  transform-origin: center;
+}
+
+/*
+ * Speech has no beat: each bar runs its own loop at its own length, so the
+ * peaks never line up and the wave never repeats in a way you can spot. The
+ * loops hold low for a stretch now and then, like the pauses between words.
+ */
+.wave[data-on='true'] span {
+  animation: speak var(--d) ease-in-out var(--o) infinite;
+}
+
+@keyframes speak {
+  /* a gentle rise and fall around a resting height, never a full spike */
+  0%   { transform: scaleY(0.28); }
+  14%  { transform: scaleY(calc(0.28 + var(--a) * 0.38)); }
+  28%  { transform: scaleY(0.36); }
+  42%  { transform: scaleY(calc(0.28 + var(--a) * 0.26)); }
+  56%  { transform: scaleY(0.28); }
+  70%  { transform: scaleY(calc(0.28 + var(--a) * 0.32)); }
+  84%, 100% { transform: scaleY(0.28); }
+}
+
+/* ---------- so, what is magic ---------- */
+.magic {
+  padding-block: max(16px, calc(40 * var(--s)));
+}
+
+.magicAsk {
+  font: 500 max(16px, calc(18 * var(--s))) / 1.28 var(--font-body);
+  color: var(--charcoal);
+}
+
+.magicAnswer {
+  max-width: 672px;
+  /* centred, so the two lines are evened out */
+  text-wrap: balance;
+}
+
+/* ---------- reflections ---------- */
 .figure {
   display: flex;
   flex-direction: column;
-  gap: calc(16 * var(--s));
+  gap: 16px;
   margin: 0;
 }
 
@@ -106,403 +521,43 @@
   border-radius: 12px;
 }
 
-/* the everyday vs. road trip routes, drawn as one picture with its own captions */
-.navCompare {
-  margin: max(16px, calc(24 * var(--s))) 0 0;
-}
-
-/* about seven tenths of the column, centred: a diagram, not a hero image */
-.navCompare img {
-  display: block;
-  width: 72%;
-  height: auto;
-  margin-inline: auto;
-}
-
-@media (max-width: 560px) {
-  .navCompare img {
-    width: 100%;
-  }
-}
-
 .figure figcaption {
-  font: var(--type-label);
-  color: var(--ink);
+  font: 400 var(--size-small) / 1.5 var(--font-body);
+  color: #74746f;
   text-align: center;
 }
 
-/* a thin ember rule down the left, with the quote and its source left-aligned */
-.quote {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(16 * var(--s));
-  margin: 0;
-  padding-left: max(16px, calc(24 * var(--s)));
-  border-left: 2px solid var(--ember);
-  text-align: left;
-}
-
-.quote blockquote {
-  margin: 0;
-  font: var(--type-quote);
-  color: var(--charcoal);
-  text-wrap: pretty;
-}
-
-.quote figcaption {
-  font: var(--type-label);
-  color: var(--ink);
-}
-
-/* ---------- hero ---------- */
-/* the header itself is the shared one in styles/caseStudy.module.css */
-
-/* ---------- intro ---------- */
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: calc(30 * var(--s));
-}
-
-.lede {
-  font: var(--type-body);
-  color: var(--charcoal);
-}
-
-/* ---------- fun finding ---------- */
-/* on the wide measure: the story on the left, the two posters beside it */
-.funFinding {
-  display: flex;
-  align-items: center;
-  gap: calc(40 * var(--s));
-  padding: max(20px, calc(32 * var(--s))) max(24px, calc(40 * var(--s)));
-  border-radius: 12px;
-  background: rgb(241 243 236 / 0.9);
-}
-
-.funFindingText {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: calc(16 * var(--s));
-}
-
-.funFindingText .sectionHead {
-  gap: calc(12 * var(--s));
-}
-
-.posters {
-  display: flex;
-  flex: none;
-  gap: max(16px, calc(20 * var(--s)));
-}
-
-.poster {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(6 * var(--s));
-  margin: 0;
-}
-
-.poster figcaption {
-  font: var(--type-label);
-  color: var(--ink);
-}
-
-.poster img {
-  width: max(150px, calc(200 * var(--s)));
-  height: auto;
-  aspect-ratio: 200 / 283;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* too narrow for the posters beside the story: they go underneath */
-@media (max-width: 899px) {
-  .funFinding {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    padding: 24px 20px;
-  }
-
-  .posters {
-    justify-content: center;
-  }
-
-  .poster img {
-    width: min(200px, 40vw);
-  }
-}
-
-/* ---------- key insights ---------- */
-.insights {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(16 * var(--s));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.insight {
-  display: flex;
-  flex-direction: column;
-  gap: calc(12 * var(--s));
-  padding: calc(20 * var(--s)) calc(24 * var(--s));
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-}
-
-.insight img {
-  align-self: flex-start;
-  width: auto;
-  height: calc(24 * var(--s));
-  min-height: 20px;
-}
-
-.insight p {
-  /* a deliberately tighter block than the prose around it */
-  font: 400 var(--size-body) / 1.28 var(--font-body);
-  color: var(--charcoal);
-}
-
-.insight strong {
-  font-weight: 600;
-}
-
-/* ---------- the framework: heading, quote and the ice cream model ---------- */
-.framework,
-.finals,
-.learningsSection {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-/* Figma 435:426 */
-.framework { gap: calc(80 * var(--s)); }
-.finals { gap: calc(48 * var(--s)); }
-/* Figma 574:7165 — the matrix sits a full section gap below the learnings */
-.learningsSection { gap: var(--gap); }
-
-/* the model and the matrix sit on the reading column, like everything else */
-.model {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: var(--col);
-  margin-inline: auto;
-}
-
-.modelCard {
-  display: flex;
-  flex-direction: column;
-  container-type: inline-size;
-  gap: 12px;
-  /* extra air above and below the drawing */
-  padding: max(32px, calc(48 * var(--s))) 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-}
-
-.cardTitle {
-  font: var(--type-graph);
-  letter-spacing: var(--tracking-label);
-  color: var(--charcoal);
-  text-align: center;
-}
-
-/*
- * A 600 x 300 drawing: the cone on the left, a hairline from each of its three
- * parts, and that part's label beside the end of its line. --u is one unit of
- * the drawing; at the column's full width it is about a pixel.
- *
- * Each label is placed by its own line's height, so the name of a part always
- * sits level with the line pointing at it.
- */
-.modelBody {
-  --u: calc(1cqw / 6);
-
-  position: relative;
-  container-type: inline-size;
-  width: min(100%, 600px);
-  aspect-ratio: 600 / 300;
-  margin: max(12px, calc(24 * var(--s))) auto;
-}
-
-/* the illustration is 242 x 460; here 158 x 300 */
-.modelImage {
-  position: absolute;
-  top: 0;
-  left: calc(30 * var(--u));
-  width: calc(158 * var(--u));
-  height: calc(300 * var(--u));
-}
-
-.modelRule {
-  position: absolute;
-  height: 1px;
-  background: #b6b6b6;
-}
-
-/* the lines start on each part's edge and all end at 250 */
-.modelRule1 { top: calc(66 * var(--u));  left: calc(181 * var(--u)); width: calc(69 * var(--u)); }
-.modelRule2 { top: calc(134 * var(--u)); left: calc(200 * var(--u)); width: calc(50 * var(--u)); }
-.modelRule3 { top: calc(200 * var(--u)); left: calc(170 * var(--u)); width: calc(80 * var(--u)); }
-
-.modelKey {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-}
-
-.modelKey > div {
-  position: absolute;
-  left: calc(262 * var(--u));
-  width: calc(338 * var(--u));
-}
-
-/* half a title line above each rule, so the title is centred on it */
-.modelItem1 { top: calc(66 * var(--u) - 0.64 * var(--size-body)); }
-.modelItem2 { top: calc(134 * var(--u) - 0.64 * var(--size-body)); }
-.modelItem3 { top: calc(200 * var(--u) - 0.64 * var(--size-body)); }
-
-.modelKey dt {
-  font: 500 var(--size-body) / 1.28 var(--font-text);
-  color: var(--charcoal);
-}
-
-.modelKey dd {
-  margin: calc(4 * var(--u)) 0 0;
-  font: 400 var(--size-small) / 1.45 var(--font-body);
-  color: #5f6368;
-}
-
-/* the three parts keep the illustration's own colours */
-.sprinklesKey { color: #7f4591; }
-.scoopKey     { color: #cb4953; }
-.coneKey      { color: #bf4c00; }
-
-.modelCaption {
-  font: var(--type-label);
-  color: var(--charcoal);
-  text-align: center;
-}
-
-/* ---------- final designs ---------- */
-/*
- * The stack below holds a fixed 680px rather than scaling with the page, so
- * its head does too — otherwise the heading would sit inset from the panels
- * it introduces everywhere between 720px and 1440px of window.
- */
-.finalsHead {
-  width: var(--col, min(100% - 40px, 720px));
-  margin-inline: auto;
-}
-
-/*
- * Figma 787:2018 — the quiz attempts, between the stack's first two rows. No
- * frame of its own: it reads as part of the column, and the screens run the
- * full 680px like the panels above and below it. Drawn in the stack's fixed
- * pixels rather than --s, since it shares the panels' measure.
- */
-.iterationsCard {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.iterationsBlocks {
+.quotes {
   display: flex;
   flex-direction: column;
   gap: 40px;
 }
 
-.iterationsBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* the three screens are one picture, so they keep their own spacing at any
-   width; the extra margin takes heading-to-copy's 12 up to copy-to-screens' 24 */
-.iterationsShot {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 12px;
-}
-
-/* ---------- learnings ---------- */
 .learnings {
   display: flex;
   flex-direction: column;
-  gap: calc(30 * var(--s));
+  gap: max(28px, calc(36 * var(--s)));
 }
 
 .learnings > div {
   display: flex;
   flex-direction: column;
-  gap: calc(20 * var(--s));
+  gap: 12px;
 }
 
 .matrix {
-  width: var(--card);
-  margin-inline: auto;
+  display: flex;
+  justify-content: center;
 }
 
-/* ---------- small screens ---------- */
-@media (max-width: 899px) {
-  .insights {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- below the 680px reading column ---------- */
-@media (max-width: 680px) {
-
-  /* the model's labelled callouts stack under the illustration */
-  .modelBody {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    width: 100%;
-    height: auto;
-    aspect-ratio: auto;
+@media (prefers-reduced-motion: reduce) {
+  .heroPhone {
+    animation: none;
   }
 
-  .modelImage,
-  .modelKey,
-  .modelKey > div {
-    position: static;
-    width: auto;
-  }
-
-  .modelKey {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .modelImage {
-    height: 320px;
-  }
-
-  .modelKey {
-    gap: 20px;
-    width: 100%;
-  }
-
-  .modelKey dt { font: 500 var(--size-body) / 1.28 var(--font-text); }
-  .modelKey dd { margin: 6px 0 0; font: var(--type-label); }
-
-  .modelRule {
-    display: none;
+  /* a still wave, at each bar's own height */
+  .wave span {
+    animation: none !important;
+    transform: scaleY(calc(0.28 + var(--a) * 0.3));
   }
 }

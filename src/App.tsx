@@ -5,6 +5,7 @@ import HomeSplit from './pages/HomeSplit'
 import Placeholder from './pages/Placeholder'
 import CaseStudy from './pages/CaseStudy'
 import RoadTripJam from './pages/RoadTripJam'
+import RoadTripJamV1 from './pages/RoadTripJamV1'
 import Playbook from './pages/Playbook'
 import Recoolit from './pages/Recoolit'
 import PlantBased from './pages/PlantBased'
@@ -31,6 +32,8 @@ export default function App() {
         <Route path="work" element={<Placeholder title="work" />} />
         {/* written pages; the rest still use the template */}
         <Route path="work/road-trip-jam" element={<RoadTripJam />} />
+        {/* the study as it was before the redesign: unlisted, linked from nowhere */}
+        <Route path="work/road-trip-jam-v1" element={<RoadTripJamV1 />} />
         {/* the Road Trip Jam study was published under its old slug; keep that
             URL working for anyone who already has it */}
         <Route

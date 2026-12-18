@@ -1,0 +1,35 @@
+.dots {
+  display: inline-flex;
+  gap: 6px;
+  /* room above for the hop, so it never nudges the line below */
+  padding-top: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: hop 1.8s var(--ease-ripple) infinite paused;
+}
+
+.dot:nth-child(1) { background: #4285F4; }
+.dot:nth-child(2) { background: #EA4336; animation-delay: 0.12s; }
+.dot:nth-child(3) { background: #FABD05; animation-delay: 0.24s; }
+.dot:nth-child(4) { background: #34A853; animation-delay: 0.36s; }
+
+.dots[data-on='true'] .dot {
+  animation-play-state: running;
+}
+
+/* a quick hop up and a softer landing, then a rest before the next phrase */
+@keyframes hop {
+  0%   { transform: translateY(0); }
+  12%  { transform: translateY(-6px); }
+  24%  { transform: translateY(0); }
+  31%  { transform: translateY(-1.5px); }
+  38%, 100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+}
