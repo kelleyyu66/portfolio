@@ -212,8 +212,18 @@ export default function PaperFooter() {
       </div>
 
       <div className={styles.words}>
-        <p className={styles.line}>
-          Let’s build a <span className={styles.colorful}>more colorful</span> future together.
+        {/* the line glows orange round the pointer, only within the letters */}
+        <p
+          className={styles.line}
+          onPointerEnter={(e) => e.currentTarget.setAttribute('data-glow', '')}
+          onPointerLeave={(e) => e.currentTarget.removeAttribute('data-glow')}
+          onPointerMove={(e) => {
+            const box = e.currentTarget.getBoundingClientRect()
+            e.currentTarget.style.setProperty('--mx', `${e.clientX - box.left}px`)
+            e.currentTarget.style.setProperty('--my', `${e.clientY - box.top}px`)
+          }}
+        >
+          Let’s build a more colorful future together.
         </p>
         <div className={styles.contact}>
           <a className={styles.email} href="mailto:kelleyyu.x@gmail.com">

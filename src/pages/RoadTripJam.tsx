@@ -49,9 +49,12 @@ import styles from './RoadTripJam.module.css'
 /* the four beats the side rail steps through, in page order */
 const SECTIONS: NavSection[] = [
   { id: 'overview', label: 'Overview' },
-  { id: 'research', label: 'Research' },
-  { id: 'final-designs', label: 'Final designs' },
-  { id: 'reflections', label: 'Reflections' },
+  { id: 'problem', label: 'The problem' },
+  { id: 'research', label: 'Finding magic' },
+  { id: 'framework', label: 'Framework' },
+  { id: 'final-designs', label: 'The journey' },
+  { id: 'reflections', label: 'Impact' },
+  { id: 'learnings', label: 'Learnings' },
 ]
 
 /*
@@ -144,7 +147,7 @@ export default function RoadTripJam() {
         </dl>
 
         {/* ---------- problem and opportunity ---------- */}
-        <section className={`${styles.col} ${styles.block}`}>
+        <section id="problem" className={`${styles.col} ${styles.block} ${styles.anchor}`}>
           <Head eyebrow="The problem" heading="Road trips are collaborative and fluid. The tools are not." />
           <p className={styles.copy}>
             From piecing together scattered plans to coordinating spontaneous stops and sorting through shared
@@ -226,7 +229,7 @@ export default function RoadTripJam() {
           </ul>
         </section>
 
-        <section className={`${styles.col} ${styles.block}`}>
+        <section id="framework" className={`${styles.col} ${styles.block} ${styles.anchor}`}>
           <h2 className={styles.heading}>Turning messy insights into a design framework for magic.</h2>
           <p className={styles.copy}>
             With nine research insights spanning the road-trip journey, I saw a need for a shared framework to guide
@@ -497,7 +500,7 @@ export default function RoadTripJam() {
           </Quote>
         </div>
 
-        <section className={`${styles.col} ${styles.block}`}>
+        <section id="learnings" className={`${styles.col} ${styles.block} ${styles.anchor}`}>
           <p className={styles.eyebrow}>Learnings</p>
           <div className={styles.learnings}>
             <div>
