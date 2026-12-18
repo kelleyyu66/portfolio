@@ -4,30 +4,33 @@
  */
 .pond {
   --u: clamp(0.55px, calc(100vw / 1180), 1px);
-  /* the water starts a little way down, so the frog sits about on its far edge */
-  --fade: linear-gradient(transparent 14%, rgb(0 0 0 / 0.35) 36%, #000 60%);
+  /* where the water begins: a wavy band --wave tall, --wy down from the top */
+  --wy: calc(96 * var(--u));
+  --wave: calc(30 * var(--u));
+  --wave-path: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'><path fill='white' d='M-60 24C40 15 120 9 230 13C350 17 420 31 540 30C660 29 720 17 830 15C950 13 1010 27 1130 29C1240 31 1330 18 1500 21V90H-60Z'/></svg>");
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
   /* edge to edge of the window, whatever padding the page around it has */
   width: 100vw;
-  min-height: calc(300 * var(--u));
+  min-height: calc(340 * var(--u));
   margin: 0 calc(50% - 50vw);
-  padding: calc(88 * var(--u)) 20px calc(36 * var(--u));
+  padding: calc(150 * var(--u)) 20px calc(40 * var(--u));
   overflow: hidden;
   color: #1d1c1a;
   text-align: center;
 }
 
-/* the page's closing hairline, edge to edge, above where the water begins */
-.rule {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: rgb(29 28 26 / 0.12);
+/* the water, the drawn surface and its fallback alike, cut to the wavy edge */
+.pond::before,
+.pond > canvas {
+  -webkit-mask:
+    var(--wave-path) 0 var(--wy) / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--wy) + var(--wave) - 2px) / 100% 100% no-repeat;
+  mask:
+    var(--wave-path) 0 var(--wy) / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--wy) + var(--wave) - 2px) / 100% 100% no-repeat;
 }
 
 /* the water's own colours, for when there is no WebGL to draw it */
@@ -35,17 +38,52 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background: linear-gradient(#dce9f0, #b0cdeb 55%, #a5c2dc);
-  -webkit-mask: var(--fade);
-  mask: var(--fade);
+  z-index: -3;
+  background: linear-gradient(#dce9f0 30%, #b0cdeb 65%, #a5c2dc);
 }
 
-/* the drawn water, rising out of the paper rather than starting at a line */
 .pond > canvas {
+  z-index: -2;
+}
+
+/* a pool of pale light in the middle of the water, under the words, so they read clearly */
+.pond::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  -webkit-mask: var(--fade);
-  mask: var(--fade);
+  background: radial-gradient(
+    ellipse min(520px, 62vw) calc(170 * var(--u)) at 50% calc(100% - 116 * var(--u)),
+    rgb(246 249 251 / 0.92),
+    rgb(240 246 249 / 0.62) 45%,
+    rgb(232 241 246 / 0.22) 75%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/*
+ * The paper laid back over the top of the water: strong at the wavy edge and
+ * gone a little way down, so the pond still has an edge but fades into the
+ * page rather than starting at a hard line. It is cut to the same wave.
+ */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent var(--wy),
+    rgb(249 249 246 / 0.68) var(--wy),
+    rgb(249 249 246 / 0.3) calc(var(--wy) + 70 * var(--u)),
+    rgb(249 249 246 / 0) calc(var(--wy) + 160 * var(--u))
+  );
+  -webkit-mask:
+    var(--wave-path) 0 var(--wy) / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--wy) + var(--wave) - 2px) / 100% 100% no-repeat;
+  mask:
+    var(--wave-path) 0 var(--wy) / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--wy) + var(--wave) - 2px) / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 /* ---------- the words, in the middle of the water ---------- */
@@ -64,9 +102,9 @@
   letter-spacing: -0.005em;
 }
 
-/* the words in colour: the accent orange warming into the lotus's peachy pink */
+/* the words in colour: a light peach, from the accent's orange to the lotus's pink */
 .colorful {
-  background: linear-gradient(90deg, #d4501f, #e0664a 40%, #e07a7a 75%, #d9667f);
+  background: linear-gradient(90deg, #e8764b, #ee8763 45%, #ec8a78 80%, #e88282);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -119,9 +157,13 @@
   height: auto;
 }
 
-.frog     { left: 5%;  bottom: calc(40 * var(--u)); width: calc(132 * var(--u)); }
-.lily     { right: 20%; bottom: calc(38 * var(--u)); width: calc(94 * var(--u)); }
-.lilyStem { right: 4%;  bottom: calc(-50 * var(--u)); width: calc(176 * var(--u)); transform-origin: 47% 68%; }
+/*
+ * Held a set distance from the middle (so a wider window doesn't push them out
+ * to the edges), but never closer to the edge than a few percent.
+ */
+.frog     { left: max(4%, calc(50% - 500 * var(--u)));  bottom: calc(64 * var(--u));  width: calc(132 * var(--u)); }
+.lily     { right: max(18%, calc(50% - 380 * var(--u))); bottom: calc(52 * var(--u));  width: calc(94 * var(--u)); }
+.lilyStem { right: max(3%, calc(50% - 560 * var(--u)));  bottom: calc(-40 * var(--u)); width: calc(176 * var(--u)); transform-origin: 47% 68%; }
 
 /* everything on the water barely moves, each on its own clock */
 @media (prefers-reduced-motion: no-preference) {
@@ -149,8 +191,8 @@
  */
 .bubble {
   position: absolute;
-  left: calc(5% + 106 * var(--u));
-  bottom: calc(40 * var(--u) + 132 * var(--u) * 0.86);
+  left: calc(max(4%, calc(50% - 500 * var(--u))) + 106 * var(--u));
+  bottom: calc(64 * var(--u) + 132 * var(--u) * 0.86);
   padding: 7px 14px 8px;
   /* the frog's own soft olive line, not ink: it sits beside a painting */
   border: 1px solid #8a9a74;
@@ -196,7 +238,22 @@
   .pond {
     min-height: 0;
     place-items: start center;
-    padding: 64px 20px 160px;
+    padding: 104px 20px 150px;
+  }
+
+  /* the light pool follows the words to the top of the water */
+  .pond::after {
+    background: radial-gradient(
+      ellipse 82vw 120px at 50% 168px,
+      rgb(246 249 251 / 0.92),
+      rgb(240 246 249 / 0.62) 45%,
+      rgb(232 241 246 / 0.22) 75%,
+      transparent
+    );
+  }
+
+  .lily {
+    right: 32%;
   }
 
   .line {

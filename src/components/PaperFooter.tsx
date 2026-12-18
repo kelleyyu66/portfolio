@@ -11,7 +11,7 @@ import styles from './PaperFooter.module.css'
  * and the credit floating on it in the middle.
  *
  * The water fades up out of the paper; the frog and the plants sit in front of
- * that fade, whole and opaque. The frog blinks, hops when pointed at, and says
+ * that fade, whole and opaque. The frog blinks, and when pointed at says
  * goodbye in a single-line speech bubble while the pointer is on it. The koi
  * stay out for now.
  */
@@ -20,15 +20,15 @@ export default function PaperFooter() {
 
   return (
     <footer className={styles.pond}>
-      {/* the hairline that has always closed the page, now just above the water */}
-      <span className={styles.rule} aria-hidden="true" />
+      {/* the paper, washed over the top of the water, so the pond fades in below its wavy edge */}
+      <span className={styles.wash} aria-hidden="true" />
 
       {/* the water: the pond's whole box, and the pointer that ripples it */}
       <WaterSurface />
 
       {/* decoration only: nothing here is content */}
       <div className={styles.stage} aria-hidden="true">
-        <Frog className={`${styles.decor} ${styles.frog}`} onHoverChange={setFrogHovered} />
+        <Frog className={`${styles.decor} ${styles.frog}`} onHoverChange={setFrogHovered} hops={false} />
         <div className={styles.bubble} data-show={frogHovered || undefined}>
           thanks for hopping by!
           <svg className={styles.tail} viewBox="0 0 22 16">

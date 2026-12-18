@@ -8,6 +8,8 @@ type Props = {
   className?: string
   /** told when the pointer arrives and leaves, so the page can answer */
   onHoverChange?: (hovering: boolean) => void
+  /** whether pointing at it makes it hop; it always blinks */
+  hops?: boolean
 }
 
 const BLINK_MS = 140
@@ -32,7 +34,7 @@ const random = (min: number, max: number) => min + Math.random() * (max - min)
  * The frog and the pad are separately painted layers, so the frog can leave
  * the pad behind and the pad underneath is whole.
  */
-export default function Frog({ className = '', onHoverChange }: Props) {
+export default function Frog({ className = '', onHoverChange, hops = true }: Props) {
   const [blinking, setBlinking] = useState(false)
   const [hopping, setHopping] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -64,7 +66,7 @@ export default function Frog({ className = '', onHoverChange }: Props) {
   }
 
   const hop = () => {
-    if (hopping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!hops || hopping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     setHopping(true)
     later(ripple, LANDING_MS)
     later(() => setHopping(false), HOP_MS)
