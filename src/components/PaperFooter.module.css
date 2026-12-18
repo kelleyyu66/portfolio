@@ -73,9 +73,10 @@
   z-index: -1;
   background: linear-gradient(
     transparent var(--wy),
-    rgb(249 249 246 / 0.68) var(--wy),
-    rgb(249 249 246 / 0.3) calc(var(--wy) + 70 * var(--u)),
-    rgb(249 249 246 / 0) calc(var(--wy) + 160 * var(--u))
+    rgb(249 249 246 / 0.84) var(--wy),
+    rgb(249 249 246 / 0.6) calc(var(--wy) + 60 * var(--u)),
+    rgb(249 249 246 / 0.28) calc(var(--wy) + 140 * var(--u)),
+    rgb(249 249 246 / 0) calc(var(--wy) + 220 * var(--u))
   );
   -webkit-mask:
     var(--wave-path) 0 var(--wy) / 100% var(--wave) no-repeat,
@@ -102,12 +103,9 @@
   letter-spacing: -0.005em;
 }
 
-/* the words in colour: a light peach, from the accent's orange to the lotus's pink */
+/* the words in colour: the site's accent orange */
 .colorful {
-  background: linear-gradient(90deg, #e8764b, #ee8763 45%, #ec8a78 80%, #e88282);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #e4572e;
 }
 
 .email {
@@ -158,12 +156,97 @@
 }
 
 /*
- * Held a set distance from the middle (so a wider window doesn't push them out
- * to the edges), but never closer to the edge than a few percent.
+ * The frog with its lily pad beside it on the left, the koi and the lotus leaf
+ * on the right. Each side is held a set distance from the middle (so a wider
+ * window doesn't push them out to the edges), but never closer to the edge
+ * than a few percent.
  */
-.frog     { left: max(4%, calc(50% - 500 * var(--u)));  bottom: calc(64 * var(--u));  width: calc(132 * var(--u)); }
-.lily     { right: max(18%, calc(50% - 380 * var(--u))); bottom: calc(52 * var(--u));  width: calc(94 * var(--u)); }
-.lilyStem { right: max(3%, calc(50% - 560 * var(--u)));  bottom: calc(-40 * var(--u)); width: calc(176 * var(--u)); transform-origin: 47% 68%; }
+.stage {
+  --side: max(3%, calc(50% - 570 * var(--u)));
+}
+
+.frog     { cursor: pointer; left: var(--side);  bottom: calc(64 * var(--u));  width: calc(126 * var(--u)); }
+.lily     { left: calc(var(--side) + 158 * var(--u)); bottom: calc(46 * var(--u)); width: calc(90 * var(--u)); }
+.koi      { right: calc(var(--side) + 150 * var(--u)); bottom: calc(34 * var(--u)); width: calc(170 * var(--u)); }
+.lilyStem { right: calc(var(--side) - 56 * var(--u)); bottom: calc(-36 * var(--u)); width: calc(148 * var(--u)); transform-origin: 47% 68%; }
+
+/* ---------- the koi: three layers on the 526 x 330 canvas of the original art ---------- */
+.koi {
+  aspect-ratio: 526 / 330;
+  /* they notice the pointer on their resting spot; the turning layers let it through */
+  pointer-events: auto;
+}
+
+.koi > * {
+  pointer-events: none;
+}
+
+.koi img,
+.koi .fish,
+.koi .pair {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* each fish pivots on its own body, and the pair on the midpoint between them */
+.koiLeft  { transform-origin: 26.4% 53.3%; }
+.koiRight { transform-origin: 73.4% 33%; }
+
+.pair {
+  transform-origin: 49.9% 43.2%;
+}
+
+.pair,
+.koiLeft,
+.koiRight {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.koiRipple {
+  transition: opacity 900ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .koiLeft  { animation: bob 9s ease-in-out infinite; }
+  .koiRight { animation: bob 11s ease-in-out -4s infinite reverse; }
+
+  .koi[data-swim] .koiRipple { opacity: 0.3; }
+  .koi[data-swim] .pair { animation: orbit 4.6s cubic-bezier(0.3, 0.12, 0.7, 0.88) both; }
+  .koi[data-swim] .koiLeft { animation: headingLeft 4.6s ease-in-out both; }
+  .koi[data-swim] .koiRight { animation: headingRight 4.6s ease-in-out both; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(0.6%, -0.4%) rotate(1.5deg); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* each turns onto the circle as they set off, sways a little, and turns back to rest */
+@keyframes headingLeft {
+  0%   { transform: rotate(0deg); }
+  24%  { transform: rotate(-60deg); }
+  42%  { transform: rotate(-56deg); }
+  58%  { transform: rotate(-63deg); }
+  72%  { transform: rotate(-58deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes headingRight {
+  0%   { transform: rotate(0deg); }
+  24%  { transform: rotate(-83deg); }
+  42%  { transform: rotate(-79deg); }
+  58%  { transform: rotate(-86deg); }
+  72%  { transform: rotate(-81deg); }
+  100% { transform: rotate(0deg); }
+}
 
 /* everything on the water barely moves, each on its own clock */
 @media (prefers-reduced-motion: no-preference) {
@@ -191,8 +274,8 @@
  */
 .bubble {
   position: absolute;
-  left: calc(max(4%, calc(50% - 500 * var(--u))) + 106 * var(--u));
-  bottom: calc(64 * var(--u) + 132 * var(--u) * 0.86);
+  left: calc(var(--side) + 100 * var(--u));
+  bottom: calc(64 * var(--u) + 126 * var(--u) * 0.86);
   padding: 7px 14px 8px;
   /* the frog's own soft olive line, not ink: it sits beside a painting */
   border: 1px solid #8a9a74;
@@ -252,9 +335,6 @@
     );
   }
 
-  .lily {
-    right: 32%;
-  }
 
   .line {
     font-size: 19px;

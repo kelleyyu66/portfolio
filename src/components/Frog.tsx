@@ -8,8 +8,8 @@ type Props = {
   className?: string
   /** told when the pointer arrives and leaves, so the page can answer */
   onHoverChange?: (hovering: boolean) => void
-  /** whether pointing at it makes it hop; it always blinks */
-  hops?: boolean
+  /** what makes it hop: the pointer arriving (the old pond), a click (the footer), or nothing; it always blinks */
+  hopOn?: 'hover' | 'click' | 'never'
 }
 
 const BLINK_MS = 140
@@ -34,7 +34,7 @@ const random = (min: number, max: number) => min + Math.random() * (max - min)
  * The frog and the pad are separately painted layers, so the frog can leave
  * the pad behind and the pad underneath is whole.
  */
-export default function Frog({ className = '', onHoverChange, hops = true }: Props) {
+export default function Frog({ className = '', onHoverChange, hopOn = 'hover' }: Props) {
   const [blinking, setBlinking] = useState(false)
   const [hopping, setHopping] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -66,7 +66,7 @@ export default function Frog({ className = '', onHoverChange, hops = true }: Pro
   }
 
   const hop = () => {
-    if (!hops || hopping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (hopping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     setHopping(true)
     later(ripple, LANDING_MS)
     later(() => setHopping(false), HOP_MS)
@@ -94,9 +94,10 @@ export default function Frog({ className = '', onHoverChange, hops = true }: Pro
       data-hop={hopping || undefined}
       onPointerEnter={() => {
         blink()
-        hop()
+        if (hopOn === 'hover') hop()
         onHoverChange?.(true)
       }}
+      onClick={hopOn === 'click' ? hop : undefined}
       onPointerLeave={() => onHoverChange?.(false)}
     >
       <img className={styles.pad} src={pad} alt="" />
