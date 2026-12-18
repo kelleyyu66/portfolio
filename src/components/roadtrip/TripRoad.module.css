@@ -31,7 +31,8 @@
   position: absolute;
   inset: 0 50%;
   width: 100vw;
-  translate: -50% 0;
+  /* back over the window's centre when the study sits shifted right of it */
+  translate: calc(-50% - var(--shift, 0px)) 0;
   z-index: -1;
   background: color-mix(in srgb, var(--sand) 88%, transparent);
   backdrop-filter: blur(10px);
@@ -97,12 +98,14 @@
   transition: color 300ms ease;
 }
 
-.stop[data-state='here'] .node {
+.stop[data-state='here'] .node,
+.stop[data-state='past'] .node {
   border-color: var(--charcoal);
   color: var(--charcoal);
 }
 
-.stop[data-state='here'] .label {
+.stop[data-state='here'] .label,
+.stop[data-state='past'] .label {
   color: var(--charcoal);
   font-weight: 500;
 }
@@ -112,7 +115,7 @@
   opacity: 0;
 }
 
-/* a stop the car has passed goes back to grey, like the ones still ahead: only the current stage is dark */
+/* a stop the car has passed stays dark, outlined rather than filled: only the stages ahead are grey */
 
 /*
  * The road: dashed from the first node's centre to the last, with the part

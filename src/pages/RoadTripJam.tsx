@@ -449,11 +449,19 @@ export default function RoadTripJam() {
         <section className={`${styles.col} ${styles.centerHead} ${styles.magic}`}>
           <GoogleDots />
           <p className={styles.magicAsk}>So, what is magic?</p>
+          {/* one line at a time, each fading into the other; read whole by a screen reader */}
           <h2 className={`${styles.heading} ${styles.magicAnswer}`}>
-            Magic isn’t something AI creates. It’s something AI makes room for.
+            <span className="visually-hidden">Magic isn’t something AI creates. It’s something AI makes room for.</span>
+            <span className={styles.magicLine} aria-hidden="true">
+              Magic isn’t something AI creates.
+            </span>
+            <span className={styles.magicLine} aria-hidden="true">
+              It’s something AI makes room for.
+            </span>
           </h2>
           <p className={styles.copy}>
-            Spend less time coordinating, and more time discovering, connecting, and making memories together.
+            With Road Trip Jam, you and your friends can spend less time coordinating, and more time discovering,
+            connecting, and creating your next story together.
           </p>
         </section>
 

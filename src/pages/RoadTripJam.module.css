@@ -21,6 +21,17 @@
   padding-bottom: var(--gap);
 }
 
+/*
+ * Where the side nav shows, the study moves right by about half its width, so
+ * the column centres in the room beside the nav rather than in the window.
+ */
+@media (min-width: 1360px) {
+  .page {
+    --shift: calc(80 * var(--s));
+    padding-left: calc(2 * var(--shift));
+  }
+}
+
 /* the side rail scrolls to these, so leave each a little air off the top */
 .anchor {
   scroll-margin-top: max(16px, calc(32 * var(--s)));
@@ -121,7 +132,7 @@
 }
 
 .title {
-  font: 560 max(38px, calc(56 * var(--s))) / 1.08 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
+  font: 560 max(34px, calc(46 * var(--s))) / 1.1 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: -0.025em;
   color: var(--charcoal);
   text-wrap: balance;
@@ -526,9 +537,44 @@
 }
 
 .magicAnswer {
+  display: grid;
   max-width: 672px;
-  /* centred, so the two lines are evened out */
+}
+
+/*
+ * The two lines share one spot and take turns: each holds for about three and
+ * a half seconds, then cross-fades into the other over most of a second.
+ */
+.magicLine {
+  grid-area: 1 / 1;
   text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .magicLine {
+    opacity: 0;
+    animation: magicTurn 9s linear infinite;
+  }
+
+  .magicLine + .magicLine {
+    animation-delay: 4.5s;
+  }
+}
+
+/* opacity alone, eased within each fade, so one line thins out exactly as the other fills in */
+@keyframes magicTurn {
+  0%   { opacity: 0; animation-timing-function: ease-in-out; }
+  12%  { opacity: 1; }
+  50%  { opacity: 1; animation-timing-function: ease-in-out; }
+  62%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* with motion reduced, the two lines simply sit one above the other */
+@media (prefers-reduced-motion: reduce) {
+  .magicLine {
+    grid-area: auto;
+  }
 }
 
 /* ---------- reflections ---------- */
